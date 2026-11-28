@@ -1,0 +1,88 @@
+{
+  "id": "ice-skating-tour",
+  "month": "2026-12",
+  "category": "Seasonal",
+  "title": "Best Ice Skating Spot",
+  "subtitle": "Lace up and find the rink with the best atmosphere",
+  "dataSource": "muenchen.de · SWM · GeoPortal München",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "ice-eiszauber",
+      "name": "Münchner Eiszauber am Karlsplatz (Stachus)",
+      "district": "Altstadt-Lehel",
+      "lat": 48.139260,
+      "lng": 11.566077,
+      "maps_link": "Münchner Eiszauber",
+      "radiusM": 25,
+      "hint": "Big open-air rink (750 m²) right in the city centre, with a different program every day.",
+      "website": "https://www.muenchnereiszauber.de/"
+    },
+    {
+      "id": "ice-prinze",
+      "name": "Prinzregentenstadion",
+      "district": "Bogenhausen",
+      "lat": 48.140006,
+      "lng": 11.603548,
+      "maps_link": "https://maps.app.goo.gl/sjC2rC73PLHrR7AQ7",
+      "radiusM": 25,
+      "hint": "Open-air rink of the Stadtwerke München with music and floodlights.",
+      "website": "https://www.swm.de/baeder/eislaufen"
+    },
+    {
+      "id": "ice-ostpark",
+      "name": "Eis- und Funsportzentrum Ost",
+      "district": "Ramersdorf-Perlach",
+      "lat": 48.112167,
+      "lng": 11.632062,
+      "maps_link": "https://maps.app.goo.gl/23z3TPdS55RY6HW37",
+      "radiusM": 25,
+      "hint": "City-run open-air rink at the Ostpark.",
+      "website": "https://www.muenchen.de/freizeit/eislaufstadien/eis-und-funsportzentrum-ost"
+    },
+    {
+      "id": "ice-pasing",
+      "name": "Eis- und Funsportzentrum West",
+      "district": "Pasing-Obermenzing",
+      "lat": 48.141789,
+      "lng": 11.476614,
+      "maps_link": "https://maps.app.goo.gl/rXSyBGCqKsDG75TQ7",
+      "radiusM": 25,
+      "hint": "City-run open-air rink next to the Westbad.",
+      "website": "https://www.muenchen.de/freizeit/eislaufstadien/eis-und-funsportzentrum-west"
+    },
+    {
+      "id": "ice-sap-garden",
+      "name": "SAP Garden (public skating)",
+      "district": "Olympiapark",
+      "lat": 48.169935,
+      "lng": 11.540879,
+      "maps_link": "https://maps.app.goo.gl/nzhyugNmTom318Tn6",
+      "radiusM": 25,
+      "hint": "Indoor rinks in the Olympiapark, so it works in any weather.",
+      "website": "https://www.sapgarden.com/de/seiten/eissport-winter"
+    },
+    {
+      "id": "ice-werksviertel",
+      "name": "WinterWunderWerk im Werksviertel",
+      "district": "Berg am Laim",
+      "lat": 48.125562,
+      "lng": 11.605154,
+      "maps_link": "https://maps.app.goo.gl/HwnaDKqXmL6Xh5SNA",
+      "radiusM": 25,
+      "hint": "Winter market with an ice rink and five curling lanes on the Knödelplatz near Ostbahnhof.",
+      "website": "https://www.eventfabrik-muenchen.de/event-series/winterwunderwerk/"
+    },
+    {
+      "id": "ice-maibaum",
+      "name": "Christkindlmarkt unterm Maibaum am Luise-Kiesselbach-Platz",
+      "district": "Sendling-Westpark",
+      "lat": 48.111927,
+      "lng": 11.518532,
+      "maps_link": "https://maps.app.goo.gl/88Sv7vvMwxZSDj3u9",
+      "radiusM": 25,
+      "hint": "Winter village with a real-ice rink, new this season with a 70 m skate way.",
+      "website": "https://christkindlmarkt-maibaum.de/"
+    }
+  ]
+}

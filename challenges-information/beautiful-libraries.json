@@ -1,0 +1,66 @@
+{
+  "id": "beautiful-libraries",
+  "month": "2026-11",
+  "category": "Culture",
+  "title": "Most Beautiful Library",
+  "subtitle": "Find the most beautiful place to read in Munich",
+  "dataSource": "muenchen.de · Münchner Stadtbibliothek · stadt.muenchen.de",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "lib-bsb",
+      "name": "Bayerische Staatsbibliothek",
+      "district": "Maxvorstadt",
+      "lat": 48.147629,
+      "lng": 11.580381,
+      "maps_link": "https://maps.app.goo.gl/qS5B8aETtheKZvws8",
+      "radiusM": 25,
+      "hint": "Germany's largest academic universal library, in a historic building with a grand staircase.",
+      "website": "https://www.bsb-muenchen.de/"
+    },
+    {
+      "id": "lib-juristische",
+      "name": "Juristische Bibliothek im Neuen Rathaus",
+      "district": "Altstadt-Lehel",
+      "lat": 48.137508,
+      "lng": 11.576140,
+      "maps_link": "https://maps.app.goo.gl/imbdiiAJkbwRVHGx6",
+      "radiusM": 25,
+      "hint": "Often called Munich's 'Hogwarts': a reading room inside the City Hall with a gilded wrought-iron spiral staircase.",
+      "website": "https://www.muenchner-stadtbibliothek.de/juristische-bibliothek-im-rathaus"
+    },
+    {
+      "id": "lib-monacensia",
+      "name": "Monacensia im Hildebrandhaus",
+      "district": "Bogenhausen",
+      "lat": 48.143791,
+      "lng": 11.598986,
+      "maps_link": "https://maps.app.goo.gl/7xvfiWuSDcceM2LY6",
+      "radiusM": 25,
+      "hint": "The city's literary memory in a historic artist's villa.",
+      "website": "https://www.muenchner-stadtbibliothek.de/monacensia-im-hildebrandhaus"
+    },
+    {
+      "id": "lib-ijb",
+      "name": "Internationale Jugendbibliothek (Schloss Blutenburg)",
+      "district": "Pasing-Obermenzing",
+      "lat": 48.163601,
+      "lng": 11.456966,
+      "maps_link": "https://maps.app.goo.gl/LDBdCPzMgeyzYQtTA",
+      "radiusM": 25,
+      "hint": "The world's largest library for children's and youth literature, with over 500,000 books in more than 130 languages, in a castle.",
+      "website": "https://www.ijb.de/home"
+    },
+    {
+      "id": "lib-hp8",
+      "name": "Stadtbibliothek im Gasteig HP8",
+      "district": "Sendling",
+      "lat": 48.111861,
+      "lng": 11.553865,
+      "maps_link": "https://maps.app.goo.gl/9TnvjZ5vFPyRxwVe7",
+      "radiusM": 25,
+      "hint": "Interim home of the city library's central branch, in Halle E of the Gasteig HP8.",
+      "website": "https://www.gasteig.de/"
+    }
+  ]
+}

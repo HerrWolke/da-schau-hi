@@ -1,0 +1,88 @@
+{
+  "id": "wirtshaus-classics",
+  "month": "2026-11",
+  "category": "Food & Drink",
+  "title": "Most Authentic Bavarian Wirtshaus",
+  "subtitle": "Where does it still feel like real old Munich?",
+  "dataSource": "muenchen.de · München Tourismus · oktoberfest.de (Wirtshauswiesn)",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "wirt-augustiner",
+      "name": "Zum Augustiner (Augustiner Stammhaus)",
+      "district": "Altstadt-Lehel",
+      "lat": 48.138557,
+      "lng": 11.568886,
+      "maps_link": "https://maps.app.goo.gl/WjttECkXtLvH32Ez7",
+      "radiusM": 25,
+      "hint": "The Augustiner brewery was based here until 1885, and the Art Nouveau rooms are preserved.",
+      "website": "https://www.augustiner-restaurant.com/"
+    },
+    {
+      "id": "wirt-hofbraeuhaus",
+      "name": "Hofbräuhaus am Platzl",
+      "district": "Altstadt-Lehel",
+      "lat": 48.137809,
+      "lng": 11.579696,
+      "maps_link": "https://maps.app.goo.gl/wFa4eqz6r8cWoua76",
+      "radiusM": 25,
+      "hint": "On this site since 1607 and owned by the Bavarian state since 1852. The Schwemme seats about 1,000 people.",
+      "website": "https://www.hofbraeuhaus.de/"
+    },
+    {
+      "id": "wirt-schneider",
+      "name": "Schneider Bräuhaus im Tal",
+      "district": "Altstadt-Lehel",
+      "lat": 48.136587,
+      "lng": 11.578413,
+      "maps_link": "https://maps.app.goo.gl/a7WB6HMAbxAdVAWf9",
+      "radiusM": 25,
+      "hint": "The former Weisses Bräuhaus: Schneider wheat beer since 1872, known for its Kronfleisch.",
+      "website": "https://www.weisses-brauhaus-tal.de/"
+    },
+    {
+      "id": "wirt-andechser",
+      "name": "Andechser am Dom",
+      "district": "Altstadt-Lehel",
+      "lat": 48.138377,
+      "lng": 11.573626,
+      "maps_link": "https://maps.app.goo.gl/nL6ygGppmEtshQbQ6",
+      "radiusM": 25,
+      "hint": "Right by the Frauenkirche, styled after Kloster Andechs, with ceiling paintings and Gothic wood panelling.",
+      "website": "https://www.andechser-am-dom.de/"
+    },
+    {
+      "id": "wirt-bratwurstherzl",
+      "name": "Bratwurstherzl am Viktualienmarkt",
+      "district": "Altstadt-Lehel",
+      "lat": 48.135543,
+      "lng": 11.577515,
+      "maps_link": "https://maps.app.goo.gl/7CaX2D2uhDa6XJvr8",
+      "radiusM": 25,
+      "hint": "Here it's all about the sausage, right next to the Viktualienmarkt.",
+      "website": "https://www.bratwurstherzl.de/"
+    },
+    {
+      "id": "wirt-pschorr",
+      "name": "Der Pschorr",
+      "district": "Altstadt-Lehel",
+      "lat": 48.134959,
+      "lng": 11.575113,
+      "maps_link": "https://maps.app.goo.gl/D44L7xKsMKz4fVZg8",
+      "radiusM": 25,
+      "hint": "Hacker-Pschorr beer at the Viktualienmarkt, with beef from Murnau-Werdenfels cattle.",
+      "website": "https://www.der-pschorr.de/"
+    },
+    {
+      "id": "wirt-nockherberg",
+      "name": "Paulaner am Nockherberg",
+      "district": "Au-Haidhausen",
+      "lat": 48.121715,
+      "lng": 11.583236,
+      "maps_link": "https://maps.app.goo.gl/xGwwtqFBKecRYEfW8",
+      "radiusM": 25,
+      "hint": "Beer brewed on site, with two copper kettles right in the dining room.",
+      "website": "https://paulaner-nockherberg.com/en/"
+    }
+  ]
+}

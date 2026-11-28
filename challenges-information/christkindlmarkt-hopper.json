@@ -1,0 +1,99 @@
+{
+  "id": "christkindlmarkt-hopper",
+  "month": "2026-12",
+  "category": "Seasonal",
+  "title": "Coziest Christkindlmarkt",
+  "subtitle": "Hop between markets and find the coziest one",
+  "dataSource": "Landeshauptstadt München · GeoPortal Weihnachtsmärkte 2026",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "xmas-marienplatz",
+      "name": "Christkindlmarkt am Marienplatz",
+      "district": "Altstadt-Lehel",
+      "lat": 48.137395,
+      "lng": 11.575150,
+      "maps_link": "https://maps.app.goo.gl/ZHUvWyNxam9uweMa9",
+      "radiusM": 25,
+      "hint": "The City's own traditional market, with nativity stalls, crafts and Bavarian music.",
+      "website": "https://www.christkindlmarkt-muenchen.de/"
+    },
+    {
+      "id": "xmas-residenz",
+      "name": "Weihnachtsdorf im Kaiserhof der Residenz",
+      "district": "Altstadt-Lehel",
+      "lat": 48.141816,
+      "lng": 11.578389,
+      "maps_link": "https://maps.app.goo.gl/bQR9NMoWf37Wec4UA",
+      "radiusM": 25,
+      "hint": "Christmas village in the Residenz courtyard with a fairy-tale forest and puppet theatre.",
+      "website": "https://www.dasweihnachtsdorf.de"
+    },
+    {
+      "id": "xmas-mittelalter",
+      "name": "Mittelalterlicher Weihnachtsmarkt am Wittelsbacher Platz",
+      "district": "Maxvorstadt",
+      "lat": 48.143273,
+      "lng": 11.575812,
+      "maps_link": "https://maps.app.goo.gl/DCP4DGhs4VHuHB9w9",
+      "radiusM": 25,
+      "hint": "Medieval market with period stalls, costumes, crafts and hot drinks.",
+      "website": "https://www.mittelaltermarkt-muenchen.de/"
+    },
+    {
+      "id": "xmas-sendlinger-tor",
+      "name": "Christkindlmarkt am Sendlinger Tor",
+      "district": "Altstadt-Lehel",
+      "lat": 48.134056,
+      "lng": 11.567643,
+      "maps_link": "https://maps.app.goo.gl/7YATgYXm1jLtfVKY6",
+      "radiusM": 25,
+      "hint": "Small traditional market with nativities, crafts, food and music.",
+      "website": "https://www.sendlingertor.com"
+    },
+    {
+      "id": "xmas-pink",
+      "name": "Pink Christmas am Stephansplatz",
+      "district": "Ludwigsvorstadt-Isarvorstadt",
+      "lat": 48.131101,
+      "lng": 11.566740,
+      "maps_link": "https://maps.app.goo.gl/MvKCdhXUYK8EMW8F9",
+      "radiusM": 25,
+      "hint": "Munich's queer Christmas market, with light installations and stage shows.",
+      "website": "https://www.pink-christmas.de/"
+    },
+    {
+      "id": "xmas-chinaturm",
+      "name": "Weihnachtsmarkt am Chinesischen Turm",
+      "district": "Altstadt-Lehel",
+      "lat": 48.152212,
+      "lng": 11.592304,
+      "maps_link": "https://maps.app.goo.gl/Gd7ZzZkoSnfqjyb58",
+      "radiusM": 25,
+      "hint": "Christmas village in the Englischer Garten with carriage rides, horn players and carol singing.",
+      "website": "https://weihnachtsmarkt-chinaturm.de/"
+    },
+    {
+      "id": "xmas-tollwood",
+      "name": "Tollwood Winterfestival",
+      "district": "Ludwigsvorstadt-Isarvorstadt",
+      "lat": 48.134680,
+      "lng": 11.550971,
+      "maps_link": "https://maps.app.goo.gl/oGhwQLpAb9VGDMyL9",
+      "radiusM": 25,
+      "hint": "Alternative festival on the Theresienwiese with organic food, crafts, theatre and music.",
+      "website": "https://www.tollwood.de/"
+    },
+    {
+      "id": "xmas-haidhausen",
+      "name": "Haidhauser Weihnachtsmarkt am Weißenburger Platz",
+      "district": "Au-Haidhausen",
+      "lat": 48.128570,
+      "lng": 11.595742,
+      "maps_link": "https://maps.app.goo.gl/QKhrY8Pz3CpCXJha8",
+      "radiusM": 25,
+      "hint": "Small market with Christmas music, a kids' program and a South Tyrolean nativity scene.",
+      "website": "https://www.haidhauser-weihnachtsmarkt.de/"
+    }
+  ]
+}

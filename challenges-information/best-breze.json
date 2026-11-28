@@ -1,0 +1,76 @@
+{
+  "id": "best-breze",
+  "month": "2026-11",
+  "category": "Food & Drink",
+  "title": "Best Breze in Town",
+  "subtitle": "Crisp arms, soft belly: find Munich's best Brezn",
+  "dataSource": "Mit Vergnügen München · 11 Bäckereien mit den besten Brezn (2026)",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "breze-alof",
+      "name": "Bäckerei Alof",
+      "district": "Ludwigsvorstadt-Isarvorstadt",
+      "lat": 48.129797,
+      "lng": 11.569658,
+      "maps_link": "https://maps.app.goo.gl/6ZW4ZBAKpzP8iS6N6",
+      "radiusM": 25,
+      "hint": "Glockenbach bakery known for a classic Brezn: crisp arms, a crust that cracks, soft inside.",
+      "website": "https://www.baeckereialof.de/essen-im-alof"
+    },
+    {
+      "id": "breze-karnoll",
+      "name": "Karnoll's Back- und Kaffeestandl",
+      "district": "Altstadt-Lehel",
+      "lat": 48.134738,
+      "lng": 11.576641,
+      "maps_link": "https://maps.app.goo.gl/RJ7GKoU5cpKaiFEV7",
+      "radiusM": 25,
+      "hint": "Bakery stand at the Viktualienmarkt. Smells of fresh yeast; a good balance of soft and crisp.",
+      "website": "https://karnoll-standl.de/"
+    },
+    {
+      "id": "breze-ko",
+      "name": "K.O. Back-Kollektiv",
+      "district": "Schwabing-Freimann",
+      "lat": 48.169287,
+      "lng": 11.594091,
+      "maps_link": "https://maps.app.goo.gl/ATG1cgJBucRnJNUY8",
+      "radiusM": 25,
+      "hint": "Schwabing bakery with fresh Brezn and a nice mix of crunchy and soft."
+    },
+    {
+      "id": "breze-brantner",
+      "name": "Julius Brantner Brothandwerk",
+      "district": "Maxvorstadt",
+      "lat": 48.155480,
+      "lng": 11.575090,
+      "maps_link": "https://maps.app.goo.gl/X4UiG9emA3bMr9pg6",
+      "radiusM": 25,
+      "hint": "Traditional bread craftsmanship; the Brezn is one of the recommendations.",
+      "website": "https://julius-brantner.de/en/"
+    },
+    {
+      "id": "breze-schmidt",
+      "name": "Brotmanufaktur Schmidt",
+      "district": "Au-Haidhausen",
+      "lat": 48.132823,
+      "lng": 11.596282,
+      "maps_link": "https://maps.app.goo.gl/f5xJb272AcDMKMNw8",
+      "radiusM": 25,
+      "hint": "Old family recipe without additives: a rustic, chewy, crisp Brezn.",
+      "website": "https://web.bestesbrot.de/"
+    },
+    {
+      "id": "breze-gattinger",
+      "name": "Bäckerei Gattinger",
+      "district": "Sendling-Westpark",
+      "lat": 48.113038,
+      "lng": 11.520572,
+      "maps_link": "https://maps.app.goo.gl/LCTu2BLXPEb4oUzr8",
+      "radiusM": 25,
+      "hint": "Family craft bakery: an evenly baked Brezn with a fine crumb and crisp arms.",
+      "website": "https://www.baeckerei-gattinger.de/"
+    }
+  ]
+}

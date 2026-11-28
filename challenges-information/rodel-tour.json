@@ -1,0 +1,81 @@
+{
+  "id": "rodel-tour",
+  "month": "2026-12",
+  "category": "Seasonal",
+  "title": "Best Sledding Hill",
+  "subtitle": "When the snow comes, grab a sled and find Munich's best run",
+  "dataSource": "Landeshauptstadt München · Baureferat · Open Data (Spielplätze)",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "rodel-olympiaberg",
+      "name": "Olympiaberg – großer Rodelhang",
+      "district": "Olympiapark",
+      "lat": 48.170086,
+      "lng": 11.551456,
+      "maps_link": "https://maps.app.goo.gl/ngcB8ncqPeWYYHLz8",
+      "radiusM": 25,
+      "hint": "The longest and fastest runs in town on the roughly 50 m high Olympiaberg, plus smaller, flatter slopes lower down for kids. Trees are padded with straw bales."
+    },
+    {
+      "id": "rodel-luitpoldpark",
+      "name": "Luitpoldpark – Rodelberg",
+      "district": "Schwabing-West",
+      "lat": 48.171536,
+      "lng": 11.571533,
+      "maps_link": "https://maps.app.goo.gl/SA3dFNbibA41gNwQ8",
+      "radiusM": 25,
+      "hint": "The sledding run was built into the park from the start, and the descent is fun for adults too."
+    },
+    {
+      "id": "rodel-ostpark",
+      "name": "Ostpark – Rodelhügel",
+      "district": "Ramersdorf-Perlach",
+      "lat": 48.113958,
+      "lng": 11.640218,
+      "maps_link": "https://maps.app.goo.gl/gSsLYDUJF6zz6DJT6",
+      "radiusM": 25,
+      "hint": "One of Munich's most popular sledding slopes."
+    },
+    {
+      "id": "rodel-westpark",
+      "name": "Westpark Ost – Rodelhügel",
+      "district": "Sendling-Westpark",
+      "lat": 48.124519,
+      "lng": 11.528596,
+      "maps_link": "https://maps.app.goo.gl/MYNtfu8PMUVLE3UZ9",
+      "radiusM": 25,
+      "hint": "The Westpark has three descents of different difficulty, so there's something for every level."
+    },
+    {
+      "id": "rodel-pasing",
+      "name": "Pasinger Stadtpark – Rodelhügel",
+      "district": "Pasing-Obermenzing",
+      "lat": 48.128980,
+      "lng": 11.442124,
+      "maps_link": "https://maps.app.goo.gl/Ep4Zc7Hr1nV1LJy38",
+      "radiusM": 25,
+      "hint": "Sledding in the Pasing city park."
+    },
+    {
+      "id": "rodel-aubinger-lohe",
+      "name": "Aubinger Lohe – Rodelhang Teufelsberg",
+      "district": "Aubing-Lochhausen-Langwied",
+      "lat": 48.170921,
+      "lng": 11.400319,
+      "maps_link": "https://maps.app.goo.gl/HJcnoMZ4st21bNt68",
+      "radiusM": 25,
+      "hint": "Steeper descents on the former brickworks site, for experienced sledders."
+    },
+    {
+      "id": "rodel-riem",
+      "name": "Riemer Park – Rodelhang",
+      "district": "Trudering-Riem",
+      "lat": 48.131021,
+      "lng": 11.710899,
+      "maps_link": "https://maps.app.goo.gl/xTWu4WLQq5CyXf9A9",
+      "radiusM": 25,
+      "hint": "Sledding slopes on the north and south side of the hill in the Riemer Park."
+    }
+  ]
+}

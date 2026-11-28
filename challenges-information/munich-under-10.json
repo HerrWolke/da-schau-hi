@@ -1,0 +1,66 @@
+{
+  "id": "munich-under-10",
+  "month": "2026-12",
+  "category": "Budget",
+  "title": "Munich under €10",
+  "subtitle": "Five real Munich experiences with an official ticket price under a tenner.",
+  "dataSource": "Prices from the operators' own pages (Landeshauptstadt München, Jüdisches Museum, Botanischer Garten/SNSB, Bayerische Schlösserverwaltung, Studierendenwerk); coordinates: City of Munich address index",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "u10-valentin-musaeum",
+      "name": "Valentin-Karlstadt-Musäum (Isartor)",
+      "district": "Altstadt-Lehel",
+      "lat": 48.135229,
+      "lng": 11.581849,
+      "maps_link": "https://maps.app.goo.gl/jiYrCoQfsfWyXxQp6",
+      "radiusM": 25,
+      "hint": "Munich's quirkiest museum, inside the towers of the Isartor, about the comedians Karl Valentin and Liesl Karlstadt.",
+      "website": "https://www.valentin-karlstadt-musaeum.de/"
+    },
+    {
+      "id": "u10-juedisches-museum",
+      "name": "Jüdisches Museum München",
+      "district": "Altstadt-Lehel",
+      "lat": 48.134528,
+      "lng": 11.572335,
+      "maps_link": "https://maps.app.goo.gl/Rbc8d3YFWWrZJmsp8",
+      "radiusM": 25,
+      "hint": "Jewish history, art and culture in Munich, on St.-Jakobs-Platz next to the Ohel Jakob synagogue.",
+      "website": "https://www.juedisches-museum-muenchen.de/"
+    },
+    {
+      "id": "u10-botanischer-garten",
+      "name": "Botanischer Garten – Gewächshäuser",
+      "district": "Neuhausen-Nymphenburg",
+      "lat": 48.164546,
+      "lng": 11.501677,
+      "maps_link": "https://maps.app.goo.gl/kXXa7uUvuoV2Pq576",
+      "radiusM": 40,
+      "hint": "Tropics in December: palm, cactus and orchid houses.",
+      "website": "https://botmuc.snsb.de/"
+    },
+    {
+      "id": "u10-marstallmuseum",
+      "name": "Schlossanlage Nymphenburg - Marstallmuseum",
+      "district": "Neuhausen-Nymphenburg",
+      "lat": 48.156935,
+      "lng": 11.504800,
+      "maps_link": "https://maps.app.goo.gl/oy1i7JED4LPPGDuR9",
+      "radiusM": 150,
+      "hint": "Royal coaches and sleighs, including King Ludwig II's, plus the Nymphenburg porcelain museum, at Schloss Nymphenburg.",
+      "website": "https://www.schloss-nymphenburg.de/deutsch/marstall/index.htm"
+    },
+    {
+      "id": "u10-mensa-leopoldstrasse",
+      "name": "Mensa Leopoldstraße (as a guest)",
+      "district": "Maxvorstadt",
+      "lat": 48.156558,
+      "lng": 11.582515,
+      "maps_link": "https://maps.app.goo.gl/sVChYECRyBmgGQNi9",
+      "radiusM": 40,
+      "hint": "The main Studierendenwerk canteen by the Siegestor. Check the daily menu online before you go.",
+      "website": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_411_-de.html"
+    }
+  ]
+}

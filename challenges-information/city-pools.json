@@ -1,0 +1,77 @@
+{
+  "id": "city-pools",
+  "month": "2026-12",
+  "category": "Sport & Wellness",
+  "title": "Warm Water, Cold Days",
+  "subtitle": "Munich's public M-Bäder: from an Art Nouveau gem to a heated outdoor pool in December. Tip: free entry at all SWM pools on your birthday (with ID).",
+  "dataSource": "SWM (Stadtwerke München) bath pages and price lists, muenchen.de, muenchen.travel; coordinates: City of Munich address index",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "pool-volksbad",
+      "name": "Müller'sches Volksbad",
+      "district": "Au-Haidhausen",
+      "lat": 48.132573,
+      "lng": 11.588469,
+      "maps_link": "https://maps.app.goo.gl/y5xc2fN2igWFfSH97",
+      "radiusM": 40,
+      "hint": "Munich's first public indoor pool, Art Nouveau, opened 1901, right on the Isar. Pools of 31 m and 18 m, plus a Roman-Irish sweat bath.",
+      "website": "https://www.swm.de/baeder/muellersches-volksbad"
+    },
+    {
+      "id": "pool-nordbad",
+      "name": "Nordbad",
+      "district": "Schwabing-West",
+      "lat": 48.160351,
+      "lng": 11.563738,
+      "maps_link": "https://maps.app.goo.gl/ptcQ8gZ6Wc9aU3Zo9",
+      "radiusM": 40,
+      "hint": "Pool hall with columns and a grandstand: 33 m sports pool and an outdoor pool with a current channel.",
+      "website": "https://www.swm.de/baeder/nordbad"
+    },
+    {
+      "id": "pool-cosima",
+      "name": "Cosimawellenbad",
+      "district": "Bogenhausen",
+      "lat": 48.155041,
+      "lng": 11.628494,
+      "maps_link": "https://maps.app.goo.gl/cLCKnNV2YHNsJdZ47",
+      "radiusM": 40,
+      "hint": "Munich's only wave pool, plus a warm outdoor pool and a 900 m² sauna area.",
+      "website": "https://www.swm.de/baeder/cosimawellenbad"
+    },
+    {
+      "id": "pool-michaelibad",
+      "name": "Michaelibad",
+      "district": "Ramersdorf-Perlach",
+      "lat": 48.116822,
+      "lng": 11.636376,
+      "maps_link": "https://maps.app.goo.gl/LSXs7wwceCUNzfBz7",
+      "radiusM": 40,
+      "hint": "84 m adventure slide and a warm outdoor pool by the Ostpark.",
+      "website": "https://www.swm.de/baeder/michaelibad-hallenbad"
+    },
+    {
+      "id": "pool-olympia",
+      "name": "Olympia-Schwimmhalle",
+      "district": "Milbertshofen-Am Hart",
+      "lat": 48.174193,
+      "lng": 11.551740,
+      "maps_link": "https://maps.app.goo.gl/ryAhnXXnTn8KtqEi9",
+      "radiusM": 60,
+      "hint": "Swim under the tent roof of the 1972 Olympics: 50 m competition pool and a diving pool with a 10 m platform.",
+      "website": "https://www.swm.de/baeder/olympia-schwimmhalle"
+    },
+    {
+      "id": "pool-dantebad",
+      "name": "Dantebad (Winter-Warmfreibad)",
+      "district": "Neuhausen-Nymphenburg",
+      "lat": 48.167234,
+      "lng": 11.532100,
+      "maps_link": "https://maps.app.goo.gl/CTmCVswgMuMek6EH6",
+      "radiusM": 60,
+      "hint": "Heated outdoor pool, open in winter too: swim under the open sky while it's freezing.",
+      "website": "https://www.swm.de/baeder/freibaeder-muenchen/dantebad"
+    }
+  ]
+}

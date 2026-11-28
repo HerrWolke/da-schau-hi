@@ -1,0 +1,88 @@
+{
+  "id": "sonntagsmuseen",
+  "month": "2026-11",
+  "category": "Culture",
+  "title": "Best €1 Museum Sunday",
+  "subtitle": "World-class art and history for one euro",
+  "dataSource": "muenchen.de · Freier Eintritt und günstige Museumstage (Stand Juli 2026)",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "mus-alte-pinakothek",
+      "name": "Alte Pinakothek",
+      "district": "Maxvorstadt",
+      "lat": 48.148481,
+      "lng": 11.569933,
+      "maps_link": "https://maps.app.goo.gl/1HBpfG4bd6khJbSx8",
+      "radiusM": 25,
+      "hint": "Old masters in the Kunstareal.",
+      "website": "https://www.pinakothek.de/en/alte-pinakothek"
+    },
+    {
+      "id": "mus-pinakothek-moderne",
+      "name": "Pinakothek der Moderne",
+      "district": "Maxvorstadt",
+      "lat": 48.147514,
+      "lng": 11.572216,
+      "maps_link": "https://maps.app.goo.gl/8rnCfSJige7PvZABA",
+      "radiusM": 25,
+      "hint": "Four museums in one house: art, graphic art, architecture and design.",
+      "website": "https://www.pinakothek-der-moderne.de/en/"
+    },
+    {
+      "id": "mus-brandhorst",
+      "name": "Museum Brandhorst",
+      "district": "Maxvorstadt",
+      "lat": 48.148344,
+      "lng": 11.574149,
+      "maps_link": "https://maps.app.goo.gl/B4pScU1MeiwRCtwW8",
+      "radiusM": 25,
+      "hint": "Modern and contemporary art in the Kunstareal.",
+      "website": "https://www.museum-brandhorst.de/en/#"
+    },
+    {
+      "id": "mus-glyptothek",
+      "name": "Glyptothek",
+      "district": "Maxvorstadt",
+      "lat": 48.146438,
+      "lng": 11.565636,
+      "maps_link": "https://maps.app.goo.gl/mVctL4Aiu3u4PUaN8",
+      "radiusM": 25,
+      "hint": "Greek and Roman sculpture on the Königsplatz; Munich's oldest public museum.",
+      "website": "https://www.antike-am-koenigsplatz.mwn.de/en/"
+    },
+    {
+      "id": "mus-bnm",
+      "name": "Bayerisches Nationalmuseum",
+      "district": "Altstadt-Lehel",
+      "lat": 48.143273,
+      "lng": 11.591024,
+      "maps_link": "https://maps.app.goo.gl/ECVe985vuXzT7zpdA",
+      "radiusM": 25,
+      "hint": "Art and cultural history on Prinzregentenstraße.",
+      "website": "https://www.bayerisches-nationalmuseum.de/en"
+    },
+    {
+      "id": "mus-fuenf-kontinente",
+      "name": "Museum Fünf Kontinente",
+      "district": "Altstadt-Lehel",
+      "lat": 48.137681,
+      "lng": 11.585535,
+      "maps_link": "https://maps.app.goo.gl/G7aPb8emGbP3GJfP8",
+      "radiusM": 25,
+      "hint": "Cultures of the world on Maximilianstraße.",
+      "website": "https://www.museum-fuenf-kontinente.de/en"
+    },
+    {
+      "id": "mus-archaeologie",
+      "name": "Archäologische Staatssammlung",
+      "district": "Altstadt-Lehel",
+      "lat": 48.144370,
+      "lng": 11.591297,
+      "maps_link": "https://maps.app.goo.gl/k5oEoTg8TixJdoju7",
+      "radiusM": 25,
+      "hint": "Bavaria's state archaeology collection.",
+      "website": "https://www.archaeologie.bayern/en/"
+    }
+  ]
+}

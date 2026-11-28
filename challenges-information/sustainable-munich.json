@@ -1,0 +1,71 @@
+{
+  "id": "sustainable-munich",
+  "month": "2026-11",
+  "category": "Sustainability",
+  "title": "Good News: Sustainable Munich",
+  "subtitle": "Repair, reuse, make: find the most inspiring place",
+  "dataSource": "AWM (Abfallwirtschaftsbetrieb München) · stadt.muenchen.de · IN München event calendar",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "sus-halle2",
+      "name": "Halle 2 – Gebrauchtwarenkaufhaus der Stadt",
+      "district": "Pasing-Obermenzing",
+      "lat": 48.15322406764395,
+      "lng": 11.479306732667492,
+      "radiusM": 25,
+      "hint": "The city's own second-hand department store, run by the AWM, with about 1,000 m² of used goods. Mon 14:00–18:00, Tue–Fri 10:00–18:00, Sat 9:00–14:00. Cash or EC card.",
+      "website": "https://www.awm-muenchen.de/vermeiden/halle-2"
+    },
+    {
+      "id": "sus-hei",
+      "name": "Haus der Eigenarbeit (HEi)",
+      "district": "Au-Haidhausen",
+      "lat": 48.12884249812083,
+      "lng": 11.602255264389854,
+      "radiusM": 25,
+      "hint": "Open workshops for wood, metal, jewellery, ceramics, textiles and more. The HEi brought the Repair Café idea to Munich.",
+      "website": "https://stadt.muenchen.de/service/info/haus-der-eigenarbeit/1082082/"
+    },
+    {
+      "id": "sus-kap37",
+      "name": "Repair Café KAP 37",
+      "district": "Ludwigsvorstadt-Isarvorstadt",
+      "lat": 48.1241665418031,
+      "lng": 11.564876333192974,
+      "radiusM": 25,
+      "hint": "Repair Café on Mondays 17:00–20:00, e.g. 2 and 9 Nov 2026. Free; bring your broken item along.",
+      "website": "https://www.in-muenchen.de/?p=1079176"
+    },
+    {
+      "id": "sus-haidhausen",
+      "name": "Repair Café Haidhausen",
+      "district": "Au-Haidhausen",
+      "lat": 48.131154723312825,
+      "lng": 11.60523562245315,
+      "radiusM": 25,
+      "hint": "Repair Café on Wed 11 and 25 Nov 2026, 15:00–18:00. Free; bring your broken item along.",
+      "website": "https://www.in-muenchen.de/?p=1106254"
+    },
+    {
+      "id": "sus-neuperlach",
+      "name": "Repair Café Neuperlach",
+      "district": "Ramersdorf-Perlach",
+      "lat": 48.101261156916486,
+      "lng": 11.639866471792685,
+      "radiusM": 25,
+      "hint": "Repair Café in the parish hall of St. Stephan, Sat 14 Nov 2026, 10:00–13:00. Free; bring your broken item along.",
+      "website": "https://www.in-muenchen.de/events/repair-cafe-neuperlach.html"
+    },
+    {
+      "id": "sus-blumenau",
+      "name": "Repair Café im Nachbarschaftstreff Blumenau",
+      "district": "Hadern",
+      "lat": 48.12622283295248,
+      "lng": 11.476725483443467,
+      "radiusM": 25,
+      "hint": "Repair Café on Sat 21 Nov 2026, 14:00–17:00. Free; bring your broken item along.",
+      "website": "https://www.in-muenchen.de/?p=1098807"
+    }
+  ]
+}

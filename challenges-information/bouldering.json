@@ -1,0 +1,51 @@
+{
+  "id": "bouldering",
+  "month": "2026-12",
+  "category": "Sport",
+  "title": "Boulder Through the Winter",
+  "subtitle": "Indoor climbing when it's dark at 16:30 – from the DAV halls to the Boulderwelt.",
+  "dataSource": "Operators' websites (DAV Kletter- und Boulderzentren, Münchner Boulderwelten); coordinates: City of Munich address index",
+  "targetVisits": 2,
+  "spots": [
+    {
+      "id": "boulder-dav-thalkirchen",
+      "name": "DAV Kletter- und Boulderzentrum Thalkirchen",
+      "district": "Thalkirchen-Obersendling-Forstenried-Fürstenried-Solln",
+      "lat": 48.107062,
+      "lng": 11.545836,
+      "maps_link": "https://maps.app.goo.gl/SNErEy7fwWepzisi8",
+      "radiusM": 40,
+      "website": "https://www.kbthalkirchen.de/"
+    },
+    {
+      "id": "boulder-dav-freimann",
+      "name": "DAV Kletter- und Boulderzentrum Freimann",
+      "district": "Schwabing-Freimann",
+      "lat": 48.206942,
+      "lng": 11.618013,
+      "maps_link": "https://maps.app.goo.gl/RBXCVSap1FtKkFag6",
+      "radiusM": 40,
+      "website": "https://www.kbfreimann.de/"
+    },
+    {
+      "id": "boulder-boulderwelt-ost",
+      "name": "Boulderwelt München Ost",
+      "district": "Berg am Laim",
+      "lat": 48.125965,
+      "lng": 11.611029,
+      "maps_link": "https://maps.app.goo.gl/binAhe4Y9EdngNJu5",
+      "radiusM": 40,
+      "website": "https://www.boulderwelt-muenchen-ost.de/"
+    },
+    {
+      "id": "boulder-boulderwelt-west",
+      "name": "Boulderwelt München West",
+      "district": "Aubing-Lochhausen-Langwied",
+      "lat": 48.136531,
+      "lng": 11.420458,
+      "maps_link": "https://maps.app.goo.gl/Kug6gXebsZ9GUaX87",
+      "radiusM": 40,
+      "website": "https://www.boulderwelt-muenchen-west.de/"
+    }
+  ]
+}

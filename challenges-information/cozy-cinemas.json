@@ -1,0 +1,77 @@
+{
+  "id": "cozy-cinemas",
+  "month": "2026-12",
+  "category": "Culture",
+  "title": "Cozy Independent Cinemas",
+  "subtitle": "Swap the multiplex for Munich's tiny, historic, independent screens.",
+  "dataSource": "Cinema operators' websites; muenchen.travel; coordinates: City of Munich address index",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "kino-museum-lichtspiele",
+      "name": "Museum Lichtspiele",
+      "district": "Au-Haidhausen",
+      "lat": 48.131055,
+      "lng": 11.587403,
+      "maps_link": "https://maps.app.goo.gl/6i36dvwh9eGo1rpF8",
+      "radiusM": 25,
+      "hint": "Munich's oldest cinema, founded 1910 as Gabriels Tonbildtheater, with four individually designed screens. Cult classic: the Rocky Horror Picture Show every Fri and Sat at 23:00.",
+      "website": "https://www.museum-lichtspiele.de/"
+    },
+    {
+      "id": "kino-werkstattkino",
+      "name": "Werkstattkino",
+      "district": "Ludwigsvorstadt-Isarvorstadt",
+      "lat": 48.131017,
+      "lng": 11.572814,
+      "maps_link": "https://maps.app.goo.gl/fmTUGkkkD6dUvd5v9",
+      "radiusM": 25,
+      "hint": "Down a staircase from a tiny backyard on Fraunhoferstraße (rear building). Shows films you won't find anywhere else in Munich.",
+      "website": "https://werkstattkino.de/"
+    },
+    {
+      "id": "kino-theatiner",
+      "name": "Theatiner Filmtheater",
+      "district": "Altstadt-Lehel",
+      "lat": 48.141073,
+      "lng": 11.576725,
+      "maps_link": "https://maps.app.goo.gl/mgGjHknUxGBzpEbR9",
+      "radiusM": 25,
+      "hint": "Arthouse cinema since 13 Aug 1957, showing films in the original language with subtitles.",
+      "website": "http://www.theatiner-film.de/"
+    },
+    {
+      "id": "kino-city-atelier",
+      "name": "City & Atelier Kinos",
+      "district": "Ludwigsvorstadt-Isarvorstadt",
+      "lat": 48.137096,
+      "lng": 11.563556,
+      "maps_link": "https://maps.app.goo.gl/M87gwcLyahfoqL8s8",
+      "radiusM": 25,
+      "hint": "Two cinemas reached through a quiet backyard.",
+      "website": "https://www.city-kinos.de/en"
+    },
+    {
+      "id": "kino-monopol",
+      "name": "Monopol Kino",
+      "district": "Schwabing-West",
+      "lat": 48.162782,
+      "lng": 11.563557,
+      "maps_link": "https://maps.app.goo.gl/6QhsbZGGWW9eARfZ7",
+      "radiusM": 25,
+      "hint": "Arthouse cinema in a former bowling alley at the Nordbad.",
+      "website": "https://neokinos.de/monopol"
+    },
+    {
+      "id": "kino-arena",
+      "name": "Arena Filmtheater",
+      "district": "Ludwigsvorstadt-Isarvorstadt",
+      "lat": 48.130260,
+      "lng": 11.570128,
+      "maps_link": "https://maps.app.goo.gl/JbqWTbeEF4QtB66A8",
+      "radiusM": 25,
+      "hint": "Glockenbach institution, open since 1912 (as Arena Lichtspiele). Two very small screens; many films are shown in the original with subtitles.",
+      "website": "https://neokinos.de/arena"
+    }
+  ]
+}

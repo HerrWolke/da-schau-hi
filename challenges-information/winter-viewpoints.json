@@ -1,0 +1,84 @@
+{
+  "id": "winter-viewpoints",
+  "month": "2026-12",
+  "category": "Outdoor",
+  "title": "Munich from Above",
+  "subtitle": "Towers and hills with the best views over the city – on a clear day all the way to the Alps.",
+  "dataSource": "muenchen.de (official city portal), muenchen.travel; coordinates: City of Munich address index, Wikidata/Wikipedia for the Monopteros and Friedensengel",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "view-alter-peter",
+      "name": "Alter Peter (St. Peter tower)",
+      "district": "Altstadt-Lehel",
+      "lat": 48.136616,
+      "lng": 11.575576,
+      "maps_link": "https://maps.app.goo.gl/5eMqweFP7FctNNGf7",
+      "radiusM": 25,
+      "hint": "The classic Altstadt view straight onto the Rathaus and Frauenkirche, on foot only (no lift).",
+      "website": "https://alterpeter.de/turmbesteigung-alter-peter/"
+    },
+    {
+      "id": "view-frauenkirche",
+      "name": "Frauenkirche – Südturm",
+      "district": "Altstadt-Lehel",
+      "lat": 48.138794,
+      "lng": 11.572948,
+      "maps_link": "https://maps.app.goo.gl/LXRcd25Xg4A5iMB3A",
+      "radiusM": 25,
+      "hint": "About 90 steps, then a lift up to the glazed tower room at 80 m.",
+      "website": "https://www.muenchner-dom.de/"
+    },
+    {
+      "id": "view-rathausturm",
+      "name": "Neues Rathaus – tower",
+      "district": "Altstadt-Lehel",
+      "lat": 48.137559,
+      "lng": 11.576063,
+      "maps_link": "https://maps.app.goo.gl/Pyi9t9hfDU5dyy8o7",
+      "radiusM": 25,
+      "hint": "A lift takes you to the viewing platform at 85 m, directly opposite the Alter Peter.",
+      "website": "https://www.muenchen.de/sehenswuerdigkeiten/bauwerke-und-denkmaeler/neues-rathaus"
+    },
+    {
+      "id": "view-olympiaberg",
+      "name": "Olympiaberg (summit cross)",
+      "district": "Milbertshofen-Am Hart",
+      "lat": 48.169889818947624,
+      "lng": 11.551563484865424,
+      "radiusM": 60,
+      "hint": "Free. A hill about 56 m high (565 m above sea level) over the Olympiapark, with an all-round view and the Alps on clear days. Built from WWII rubble. A sledding hill when there's snow.",
+      "website": "https://www.muenchen.de/sehenswuerdigkeiten/aussichtspunkte/olympiaberg"
+    },
+    {
+      "id": "view-monopteros",
+      "name": "Monopteros",
+      "district": "Altstadt-Lehel",
+      "lat": 48.149875,
+      "lng": 11.590917,
+      "radiusM": 40,
+      "hint": "Free. A 16 m Greek-style round temple by Leo von Klenze (1833–37) on an artificial hill in the Englischer Garten. Looks over the meadows to Frauenkirche, Rathaus and Theatinerkirche.",
+      "website": "https://www.muenchen.de/sehenswuerdigkeiten/parks-und-gaerten/monopteros"
+    },
+    {
+      "id": "view-friedensengel",
+      "name": "Friedensengel – Prinzregent-Luitpold-Terrasse",
+      "district": "Bogenhausen",
+      "lat": 48.141389,
+      "lng": 11.596944,
+      "radiusM": 40,
+      "hint": "Free. The 38 m peace monument from 1899. Its terrace looks down Prinzregentenstraße towards the Haus der Kunst and the Bayerisches Nationalmuseum.",
+      "website": "https://www.muenchen.de/sehenswuerdigkeiten/aussichtspunkte/friedensengel"
+    },
+    {
+      "id": "view-luitpoldhuegel",
+      "name": "Luitpoldhügel (Luitpoldpark)",
+      "district": "Schwabing-West",
+      "lat": 48.172751604976646,
+      "lng": 11.57094005509799,
+      "radiusM": 60,
+      "hint": "Free. Schwabing's rubble hill, about 37 m high, listed by the city among Munich's freely accessible viewpoints.",
+      "website": "https://www.muenchen.de/sehenswuerdigkeiten/schoene-aussichtspunkte"
+    }
+  ]
+}

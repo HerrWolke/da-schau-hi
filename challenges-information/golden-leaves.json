@@ -1,0 +1,81 @@
+{
+  "id": "golden-leaves",
+  "month": "2026-11",
+  "category": "Seasonal",
+  "title": "The Last Golden Leaves",
+  "subtitle": "Catch Munich's autumn colours before they fall",
+  "dataSource": "muenchen.de · Herbst in München 2026",
+  "targetVisits": 3,
+  "spots": [
+    {
+      "id": "leaves-englischer-garten",
+      "name": "Englischer Garten",
+      "district": "Altstadt-Lehel",
+      "lat": 48.143678,
+      "lng": 11.587730,
+      "maps_link": "https://maps.app.goo.gl/bYKdPPh96Yv3UzGPA",
+      "radiusM": 25,
+      "hint": "The classic. A good autumn route goes from the Eisbachwelle past the Monopteros and the Chinesischer Turm to the Kleinhesseloher See."
+    },
+    {
+      "id": "leaves-nymphenburg",
+      "name": "Nymphenburger Schlosspark",
+      "district": "Neuhausen-Nymphenburg",
+      "lat": 48.158418,
+      "lng": 11.503261,
+      "maps_link": "https://maps.app.goo.gl/qsB6NijmBowMH1bP8",
+      "radiusM": 25,
+      "hint": "Start at the palace and walk into the park, for example to the Apollo temple on the shore of the Badenburger See."
+    },
+    {
+      "id": "leaves-maximiliansanlagen",
+      "name": "Maximiliansanlagen (at the Maximilianeum)",
+      "district": "Au-Haidhausen",
+      "lat": 48.136496,
+      "lng": 11.594325,
+      "maps_link": "https://maps.app.goo.gl/4BGJRE2vRAcfyJwa9",
+      "radiusM": 25,
+      "hint": "Park strip along the Isar slope. Walk from the Maximilianeum along old trees to the golden Friedensengel."
+    },
+    {
+      "id": "leaves-hirschgarten",
+      "name": "Hirschgarten",
+      "district": "Neuhausen-Nymphenburg",
+      "lat": 48.148776,
+      "lng": 11.512535,
+      "maps_link": "https://maps.app.goo.gl/UsfTeGLeAxHGqGsT8",
+      "radiusM": 25,
+      "hint": "Rustle through the leaves under old trees, on to the deer enclosure."
+    },
+    {
+      "id": "leaves-luitpoldpark",
+      "name": "Luitpoldpark",
+      "district": "Schwabing-West",
+      "lat": 48.171214,
+      "lng": 11.569945,
+      "maps_link": "https://maps.app.goo.gl/dEhzB9r5rdRQqwCq6",
+      "radiusM": 25,
+      "hint": "Schwabing's park with old trees and a hill with a view."
+    },
+    {
+      "id": "leaves-westpark",
+      "name": "Westpark (Mollsee)",
+      "district": "Sendling-Westpark",
+      "lat": 48.1249652,
+      "lng": 11.530346,
+      "maps_link": "https://maps.app.goo.gl/DCSugPz8b6tagvHZA",
+      "radiusM": 25,
+      "hint": "Laid out for an international garden show; in autumn the swamp cypresses on the shore of the Mollsee turn bright orange."
+    },
+    {
+      "id": "leaves-aubinger-lohe",
+      "name": "Aubinger Lohe",
+      "district": "Aubing-Lochhausen-Langwied",
+      "lat": 48.165913,
+      "lng": 11.390744,
+      "maps_link": "https://maps.app.goo.gl/ofWuNDQAeXPMs6mX8",
+      "radiusM": 25,
+      "hint": "A real forest on the western edge of the city, colourful in autumn."
+    }
+  ]
+}
