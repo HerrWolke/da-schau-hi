@@ -58,6 +58,7 @@ export interface PastMonth {
   totalVisits: number
   placesDiscovered: number
   kindlsGiven: number
+  /** The user's own one-line note: their favourite memory from that month's challenges. */
   highlight: string
 }
 

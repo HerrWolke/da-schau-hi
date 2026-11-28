@@ -5,194 +5,114 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Design tokens
+ * ─────────────
+ * 1. Palette: raw brand values. Never used directly in components.
+ * 2. Semantic: what components use (bg-surface, text-muted, rounded-card, p-card, …).
+ * 3. shadcn aliases: map shadcn/ui variables onto the semantic layer.
+ *
+ * Usage rules:
+ *   Colors & surfaces → 100% semantic (no bg-blue-500, no hex, no dark: utilities)
+ *   Radii & elevation → semantic (rounded-control / rounded-card / shadow-popover)
+ *   Macro spacing     → semantic for page rhythm and chrome (px-page, p-card, gap-section, h-topbar, max-w-content)
+ *   Micro layout      → raw Tailwind (flex, items-center, gap-2, mt-1.5)
+ * To re-theme, redefine the semantic layer only.
+ */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: oklch(0.922 0 0);
-  --code-bg: #f4f3ec;
-  --accent: oklch(0.97 0 0);
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* 1. Palette */
+  --palette-munich-blue: #005a9f;
+  --palette-munich-blue-deep: #003f70;
+  --palette-gold: #f5b700;
+  --palette-gold-ink: #3d2e00;
+  --palette-white: oklch(1 0 0);
+  --palette-slate-50: oklch(0.975 0.005 250);
+  --palette-slate-100: oklch(0.955 0.008 250);
+  --palette-slate-200: oklch(0.92 0.01 250);
+  --palette-slate-500: oklch(0.5 0.02 250);
+  --palette-slate-900: oklch(0.2 0.02 250);
+  --palette-green: oklch(0.6 0.15 155);
+  --palette-red: oklch(0.577 0.245 27.325);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* 2. Semantic: colors */
+  --surface: var(--palette-white);
+  --surface-muted: var(--palette-slate-100);
+  --backdrop: var(--palette-slate-200);
+  --foreground: var(--palette-slate-900);
+  --muted: var(--palette-slate-500);
+  --subtle: var(--palette-slate-200);
+  --brand: var(--palette-munich-blue);
+  --brand-strong: var(--palette-munich-blue-deep);
+  --on-brand: var(--palette-white);
+  --on-brand-muted: oklch(1 0 0 / 70%);
+  --reward: var(--palette-gold);
+  --on-reward: var(--palette-gold-ink);
+  --success: var(--palette-green);
+  --danger: var(--palette-red);
+  --on-danger: var(--palette-white);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-
-  --background: oklch(1 0 0);
-
-  --foreground: oklch(0.145 0 0);
-
-  --card: oklch(1 0 0);
-
-  --card-foreground: oklch(0.145 0 0);
-
-  --popover: oklch(1 0 0);
-
-  --popover-foreground: oklch(0.145 0 0);
-
-  --primary: oklch(0.205 0 0);
-
-  --primary-foreground: oklch(0.985 0 0);
-
-  --secondary: oklch(0.97 0 0);
-
-  --secondary-foreground: oklch(0.205 0 0);
-
-  --muted: oklch(0.97 0 0);
-
-  --muted-foreground: oklch(0.556 0 0);
-
-  --accent-foreground: oklch(0.205 0 0);
-
-  --destructive: oklch(0.577 0.245 27.325);
-
-  --input: oklch(0.922 0 0);
-
-  --ring: oklch(0.708 0 0);
-
-  --chart-1: oklch(0.87 0 0);
-
-  --chart-2: oklch(0.556 0 0);
-
-  --chart-3: oklch(0.439 0 0);
-
-  --chart-4: oklch(0.371 0 0);
-
-  --chart-5: oklch(0.269 0 0);
-
-  --radius: 0.625rem;
-
-  --sidebar: oklch(0.985 0 0);
-
-  --sidebar-foreground: oklch(0.145 0 0);
-
-  --sidebar-primary: oklch(0.205 0 0);
-
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-
-  --sidebar-accent: oklch(0.97 0 0);
-
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-
-  --sidebar-border: oklch(0.922 0 0);
-
-  --sidebar-ring: oklch(0.708 0 0)
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  /* 3. shadcn aliases */
+  --background: var(--surface);
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--foreground);
+  --muted-foreground: var(--muted);
+  --destructive: var(--danger);
+  --border: var(--subtle);
+  --input: var(--subtle);
+  --ring: var(--brand);
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+
+  /* Semantic colors → bg-surface, text-foreground, bg-brand, text-on-brand, bg-reward, … */
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-backdrop: var(--backdrop);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-on-brand: var(--on-brand);
+  --color-on-brand-muted: var(--on-brand-muted);
+  --color-reward: var(--reward);
+  --color-on-reward: var(--on-reward);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  /* Property-scoped so they don't clash with shadcn's bg-muted. */
+  --text-color-muted: var(--muted);
+  --border-color-subtle: var(--subtle);
+
+  /* Radii & elevation */
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-sheet: 1.5rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px oklch(0.2 0.02 250 / 6%), 0 1px 3px oklch(0.2 0.02 250 / 8%);
+  --shadow-bar: 0 2px 8px oklch(0.2 0.02 250 / 18%);
+  --shadow-popover: 0 12px 32px oklch(0.2 0.02 250 / 18%);
+  --shadow-shell: 0 24px 64px oklch(0.2 0.02 250 / 22%);
+
+  /* Macro spacing & chrome → px-page, p-card, gap-section, h-topbar, h-tabbar, max-w-content */
+  --spacing-page: 1rem;
+  --spacing-card: 1rem;
+  --spacing-section: 1.5rem;
+  --spacing-topbar: 3.5rem;
+  --spacing-tabbar: 4rem;
+  --container-content: 412px;
+
+  /* shadcn color utilities (used by src/components/ui) */
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -200,7 +120,7 @@ code {
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
+  --color-muted: var(--surface-muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
@@ -209,7 +129,6 @@ code {
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-foreground: var(--foreground);
   --color-background: var(--background);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -220,44 +139,16 @@ code {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
 @layer base {
   * {
-    @apply border-border outline-ring/50;}
-  body {
-    @apply bg-background text-foreground;}
+    @apply border-subtle outline-ring/50;
+  }
   html {
-    @apply font-sans;}}
+    @apply font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    /* Backdrop around the centered phone shell on desktop. */
+    @apply bg-backdrop text-foreground;
+  }
+}
