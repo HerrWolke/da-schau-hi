@@ -23,6 +23,10 @@ export interface Visit {
   source: 'gps' | 'manual' | 'demo'
   /** Compressed JPEG data URL, stored on-device only. */
   photo?: string
+  /** GPS visits: when you entered the spot's radius, and when you left it again.
+   *  Used to match gallery photos to the visit later. */
+  arrivedAt?: number
+  leftAt?: number
 }
 
 /** A bonus spot (outside challenges) passively detected this month. */

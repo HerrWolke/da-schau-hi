@@ -1,4 +1,6 @@
 import { createContext, useContext } from 'react'
+import type { LatLng } from '@/lib/geo'
+import type { GeoStatus } from '@/lib/location'
 import type { AppState, Visit } from './model'
 
 /** Which spot the check-in dialog is asking about, and what triggered it. */
@@ -6,6 +8,13 @@ export interface CheckInRequest {
   challengeId: string
   spotId: string
   source: Visit['source']
+  /** GPS/demo check-ins: when you entered the spot's radius. */
+  arrivedAt?: number
+}
+
+/** A fake position set from the Demo Drawer; overrides real GPS while set. */
+export interface SimulatedPosition extends LatLng {
+  label: string
 }
 
 export interface AppContextValue {
@@ -18,11 +27,23 @@ export interface AppContextValue {
   dropChallenge: (challengeId: string) => void
   /** Record a visit. Ignored if the spot is already visited or the challenge isn't active. */
   logVisit: (req: CheckInRequest & { photo?: string }) => void
+  /** Record leaving a spot's radius (sets leftAt on a GPS visit that has none yet). */
+  markLeft: (challengeId: string, spotId: string, at: number) => void
+  /** Silently note a bonus place (outside challenges) for the month-end recap. */
+  logDiscovery: (bonusSpotId: string) => void
+  /** Wipe this month's picks, visits and discoveries (demo tool). */
+  resetMonth: () => void
 
   /** The open check-in dialog, if any (not persisted). */
   checkIn: CheckInRequest | null
   openCheckIn: (req: CheckInRequest) => void
   closeCheckIn: () => void
+
+  /** Location tracking state (not persisted). */
+  geoStatus: GeoStatus
+  setGeoStatus: (status: GeoStatus) => void
+  simulated: SimulatedPosition | null
+  setSimulated: (pos: SimulatedPosition | null) => void
 }
 
 export const AppContext = createContext<AppContextValue | null>(null)

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ChevronRight, Plus } from 'lucide-react'
+import { ChevronRight, MapPinOff, Plus } from 'lucide-react'
 import { PickUpDrawer } from '@/components/PickUpDrawer'
 import { Pictogram } from '@/components/Pictogram'
 import { TallyRing, type TallyGroup } from '@/components/TallyRing'
+import { isNativeApp, openLocationSettings } from '@/lib/location'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import {
@@ -29,7 +30,7 @@ function goalCopy(done: number): { title: string; sub: string } {
 
 /** The active month: a ring for the monthly goal, unfinished challenges, then completed ones. */
 export function MonthDashboard() {
-  const { state } = useApp()
+  const { state, geoStatus } = useApp()
   const [pickingUp, setPickingUp] = useState(false)
   const active = activeChallenges(state)
   const inProgress = active.filter((a) => !a.completed)
@@ -70,6 +71,22 @@ export function MonthDashboard() {
           )}
         </div>
       </div>
+
+      {(state.picks.length > 0 && (geoStatus === 'denied' || geoStatus === 'unavailable')) && (
+        <div className="flex items-start gap-3 rounded-card bg-surface-muted p-card">
+          <MapPinOff className="mt-0.5 size-5 shrink-0 text-danger" />
+          <div className="text-sm">
+            <p className="font-semibold">Location is off, so visits won't be detected.</p>
+            {isNativeApp ? (
+              <button type="button" onClick={openLocationSettings} className="mt-1 font-semibold text-brand">
+                Open settings
+              </button>
+            ) : (
+              <p className="mt-0.5 text-muted">Allow location for this site, or log visits by hand.</p>
+            )}
+          </div>
+        </div>
+      )}
 
       {(inProgress.length > 0 || showPickUp) && (
         <div>

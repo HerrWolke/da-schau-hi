@@ -4,4 +4,8 @@
     <string name="title_activity_main">DaSchauHi</string>
     <string name="package_name">de.daschauhi.app</string>
     <string name="custom_url_scheme">de.daschauhi.app</string>
+    <!-- background-geolocation foreground-service notification -->
+    <string name="capacitor_background_geolocation_notification_channel_name">Visit detection</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_tracking</string>
+    <string name="capacitor_background_geolocation_notification_color">#005A9F</string>
 </resources>
