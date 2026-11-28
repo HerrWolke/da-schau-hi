@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getChallenge } from '@/data'
 import type { GeoStatus } from '@/lib/location'
 import { AppContext, type AppContextValue, type CheckInRequest, type SimulatedPosition } from './context'
-import { canPickUpMore, dealSpots, initialState, loadState, saveState, type AppState } from './model'
+import { activeChallenges, canPickUpMore, dealSpots, initialState, loadState, saveState, type AppState } from './model'
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AppState>(loadState)
   const [checkIn, setCheckIn] = useState<CheckInRequest | null>(null)
   const [geoStatus, setGeoStatus] = useState<GeoStatus>('off')
   const [simulated, setSimulated] = useState<SimulatedPosition | null>(null)
+  const [wrappedOpen, setWrappedOpen] = useState(false)
 
   useEffect(() => saveState(state), [state])
 
@@ -58,11 +59,37 @@ export function AppProvider({ children }: { children: ReactNode }) {
             ? s
             : { ...s, discoveries: [...s.discoveries, { bonusSpotId, at: Date.now(), kept: true }] },
         ),
+      toggleDiscoveryKept: (bonusSpotId) =>
+        setState((s) => ({
+          ...s,
+          discoveries: s.discoveries.map((d) => (d.bonusSpotId === bonusSpotId ? { ...d, kept: !d.kept } : d)),
+        })),
+      submitKindls: (kindls) =>
+        setState((s) => {
+          if (s.wrapped) return s
+          const given = new Set(kindls.map((k) => `${k.challengeId}:${k.spotId}`))
+          const submissions = activeChallenges(s).flatMap(({ challenge, visitedSpotIds }) =>
+            [...visitedSpotIds].map((spotId) => ({
+              challengeId: challenge.id,
+              spotId,
+              gotKindl: given.has(`${challenge.id}:${spotId}`),
+            })),
+          )
+          return {
+            ...s,
+            wrapped: { submittedAt: Date.now(), kindls },
+            communitySubmissions: [...s.communitySubmissions, ...submissions],
+          }
+        }),
       resetMonth: () => {
         setState(initialState())
         setSimulated(null)
         setCheckIn(null)
+        setWrappedOpen(false)
       },
+      wrappedOpen,
+      openWrapped: () => setWrappedOpen(true),
+      closeWrapped: () => setWrappedOpen(false),
       checkIn,
       openCheckIn: setCheckIn,
       closeCheckIn: () => setCheckIn(null),
@@ -71,7 +98,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       simulated,
       setSimulated,
     }),
-    [state, checkIn, geoStatus, simulated],
+    [state, checkIn, geoStatus, simulated, wrappedOpen],
   )
 
   return <AppContext value={value}>{children}</AppContext>

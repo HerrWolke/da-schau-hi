@@ -2,9 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { MapPin } from 'lucide-react'
 import { bonusSpots, type Challenge, type Spot } from '@/data'
 import { distanceM } from '@/lib/geo'
-import { notifyArrival, watchLocation, type Fix } from '@/lib/location'
+import { notifyArrival, onArrivalAction, watchLocation, type Fix } from '@/lib/location'
 import { useApp } from '@/state/context'
-import { activeChallenges } from '@/state/model'
+import { activeChallenges, challengeStatus } from '@/state/model'
 
 /** How long you have to stay within a spot's radius before the check-in opens (short for stage demos). */
 const DWELL_MS = 4000
@@ -110,8 +110,18 @@ export function GeoWatcher() {
       }
       prompted.current.add(key)
       setDwell(null)
-      openCheckIn({ challengeId: challenge.id, spotId: spot.id, source: simulated ? 'demo' : 'gps', arrivedAt })
-      notifyArrival(spot.name, challenge.title)
+      const source = simulated ? 'demo' : 'gps'
+      openCheckIn({ challengeId: challenge.id, spotId: spot.id, source, arrivedAt })
+      const count = activeChallenges(state).find((a) => a.challenge.id === challenge.id)?.visitedSpotIds.size ?? 0
+      notifyArrival({
+        spotName: spot.name,
+        challengeTitle: challenge.title,
+        challengeId: challenge.id,
+        spotId: spot.id,
+        source,
+        arrivedAt,
+        afterLog: challengeStatus(count + 1, challenge.targetVisits),
+      })
     }
     tickRef.current = tick
     tick()
@@ -121,6 +131,17 @@ export function GeoWatcher() {
       tickRef.current = () => undefined
     }
   }, [tracking])
+
+  // "Yes, log it" / "Not here" tapped on the notification: handled here, the app stays closed.
+  useEffect(
+    () =>
+      onArrivalAction(({ action, challengeId, spotId, source, arrivedAt }) => {
+        const { checkIn, logVisit, closeCheckIn } = appRef.current
+        if (action === 'yes') logVisit({ challengeId, spotId, source, arrivedAt })
+        if (checkIn?.challengeId === challengeId && checkIn.spotId === spotId) closeCheckIn()
+      }),
+    [],
+  )
 
   useEffect(() => {
     if (!discovered) return

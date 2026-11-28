@@ -19,7 +19,7 @@ interface TallyRingProps {
 /**
  * Segmented radial progress, like the tally strokes a Bavarian waiter marks on
  * your Bierdeckel. One segment per visit; groups get a wider gap between them.
- * Filled segments are brand blue, and a fully filled group turns gold.
+ * Filled segments use --progress (brand blue), and a fully filled group turns gold.
  */
 export function TallyRing({ groups, size, stroke, children, className, label }: TallyRingProps) {
   const r = (size - stroke) / 2
@@ -38,7 +38,7 @@ export function TallyRing({ groups, size, stroke, children, className, label }: 
   groups.forEach((g) => {
     const done = g.filled >= g.total
     for (let i = 0; i < g.total; i++) {
-      const color = i < g.filled ? (done ? 'var(--reward)' : 'var(--brand)') : 'var(--track)'
+      const color = i < g.filled ? (done ? 'var(--reward)' : 'var(--progress)') : 'var(--track)'
       segments.push({ offset: pos, color })
       const lastInGroup = i === g.total - 1
       pos += seg + (lastInGroup && multi ? bigGap : smallGap)

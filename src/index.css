@@ -30,6 +30,7 @@
   --palette-slate: #586a7e;
   --palette-mist: #edf3f8;
   --palette-haze: #d8e5f0;
+  --palette-sky: #8cc8ee;
   --palette-fog: #cfdce8;
   --palette-white: #ffffff;
   --palette-green: #1f8a5b;
@@ -43,6 +44,8 @@
   --muted: var(--palette-slate);
   --subtle: var(--palette-haze);
   --track: var(--palette-haze);
+  /* In-progress fill of tally rings */
+  --progress: var(--palette-munich-blue);
   --brand: var(--palette-munich-blue);
   --brand-strong: var(--palette-munich-blue-deep);
   --on-brand: var(--palette-white);
@@ -150,6 +153,20 @@
 @utility font-display {
   font-weight: 750;
   letter-spacing: -0.02em;
+}
+
+/* Inverse surface (deep Munich blue): re-points the semantic tokens, so text-muted,
+   border-subtle, TallyRing tracks etc. all just work on dark. Used by the Wrapped story. */
+@utility surface-inverse {
+  --surface: var(--palette-munich-blue-deep);
+  --surface-muted: color-mix(in oklab, var(--palette-white) 10%, transparent);
+  --foreground: var(--palette-white);
+  --muted: color-mix(in oklab, var(--palette-white) 74%, transparent);
+  --subtle: color-mix(in oklab, var(--palette-white) 18%, transparent);
+  --track: color-mix(in oklab, var(--palette-white) 20%, transparent);
+  --progress: var(--palette-sky);
+  background-color: var(--surface);
+  color: var(--foreground);
 }
 
 @utility bg-rauten {

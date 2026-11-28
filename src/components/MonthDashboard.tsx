@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { CURRENT_MONTH, monthName } from '@/data'
 import { Link } from '@tanstack/react-router'
 import { ChevronRight, MapPinOff, Plus } from 'lucide-react'
 import { PickUpDrawer } from '@/components/PickUpDrawer'
 import { Pictogram } from '@/components/Pictogram'
-import { TallyRing, type TallyGroup } from '@/components/TallyRing'
+import { KindlIcon } from '@/components/KindlIcon'
+import { TallyRing } from '@/components/TallyRing'
 import { isNativeApp, openLocationSettings } from '@/lib/location'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
@@ -11,6 +13,7 @@ import {
   activeChallenges,
   canPickUpMore,
   challengeStatus,
+  goalRingGroups,
   MONTHLY_GOAL,
   pickableChallenges,
   type ActiveChallenge,
@@ -30,7 +33,7 @@ function goalCopy(done: number): { title: string; sub: string } {
 
 /** The active month: a ring for the monthly goal, unfinished challenges, then completed ones. */
 export function MonthDashboard() {
-  const { state, geoStatus } = useApp()
+  const { state, geoStatus, openWrapped } = useApp()
   const [pickingUp, setPickingUp] = useState(false)
   const active = activeChallenges(state)
   const inProgress = active.filter((a) => !a.completed)
@@ -40,13 +43,7 @@ export function MonthDashboard() {
   const discoveries = state.discoveries.length
   const { title, sub } = goalCopy(done)
 
-  // One ring group per goal slot: completed first (gold), then unfinished (blue),
-  // padded with empty slots up to the goal. Bonus challenges keep growing the ring.
-  const groups: TallyGroup[] = [
-    ...completed.map((a) => ({ total: a.challenge.targetVisits, filled: a.challenge.targetVisits })),
-    ...inProgress.map((a) => ({ total: a.challenge.targetVisits, filled: a.visitedSpotIds.size })),
-  ]
-  while (groups.length < MONTHLY_GOAL) groups.push({ total: 3, filled: 0 }) // empty goal slot
+  const groups = goalRingGroups(active)
 
   const showPickUp = canPickUpMore(state)
   const allDone = inProgress.length === 0 && pickableChallenges(state).length === 0
@@ -134,6 +131,21 @@ export function MonthDashboard() {
           </ul>
         </div>
       )}
+
+      <button
+        type="button"
+        onClick={openWrapped}
+        className="surface-inverse flex w-full items-center gap-4 rounded-card bg-rauten p-card text-left transition-transform active:scale-[0.99]"
+      >
+        <KindlIcon className="size-10 shrink-0 text-reward" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-lg leading-tight">Your {monthName(CURRENT_MONTH)} Wrapped</span>
+          <span className="mt-0.5 block text-sm text-muted">
+            {state.wrapped ? 'Your recap and Kindl votes.' : 'Your month in review, and your Kindl votes to hand out.'}
+          </span>
+        </span>
+        <ChevronRight className="size-5 shrink-0 text-muted" />
+      </button>
 
       <PickUpDrawer open={pickingUp} onOpenChange={setPickingUp} />
     </section>

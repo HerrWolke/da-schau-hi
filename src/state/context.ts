@@ -31,8 +31,17 @@ export interface AppContextValue {
   markLeft: (challengeId: string, spotId: string, at: number) => void
   /** Silently note a bonus place (outside challenges) for the month-end recap. */
   logDiscovery: (bonusSpotId: string) => void
-  /** Wipe this month's picks, visits and discoveries (demo tool). */
+  /** Keep or remove a discovered place from the recap. */
+  toggleDiscoveryKept: (bonusSpotId: string) => void
+  /** Send the month-end Kindl vote: one anonymous record per visited spot. Once per month. */
+  submitKindls: (kindls: { challengeId: string; spotId: string }[]) => void
+  /** Wipe this month's picks, visits, discoveries and votes (demo tool). */
   resetMonth: () => void
+
+  /** The Month-End Wrapped story (not persisted). */
+  wrappedOpen: boolean
+  openWrapped: () => void
+  closeWrapped: () => void
 
   /** The open check-in dialog, if any (not persisted). */
   checkIn: CheckInRequest | null

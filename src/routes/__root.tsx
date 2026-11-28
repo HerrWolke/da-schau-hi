@@ -3,6 +3,7 @@ import { AppHeader } from '@/components/AppHeader'
 import { BottomNav } from '@/components/BottomNav'
 import { CheckInDialog } from '@/components/CheckInDialog'
 import { GeoWatcher } from '@/components/GeoWatcher'
+import { WrappedStory } from '@/components/wrapped/WrappedStory'
 import { AppProvider } from '@/state/AppProvider'
 
 export const Route = createRootRoute({
@@ -23,6 +24,7 @@ function RootLayout() {
       </div>
       <CheckInDialog />
       <GeoWatcher />
+      <WrappedStory />
     </AppProvider>
   )
 }

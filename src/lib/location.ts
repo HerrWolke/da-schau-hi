@@ -2,7 +2,7 @@
 // In the Android app: native background location (foreground service + notification),
 // so visits are detected with the phone in a pocket. Android "Fake GPS" mock
 // locations flow through here too. In a browser: navigator.geolocation.
-import {Capacitor, registerPlugin} from '@capacitor/core'
+import {Capacitor, registerPlugin, type PluginListenerHandle} from '@capacitor/core'
 import type {BackgroundGeolocationPlugin} from '@capacitor-community/background-geolocation'
 import {LocalNotifications} from '@capacitor/local-notifications'
 import type {LatLng} from './geo'
@@ -19,6 +19,35 @@ export const isNativeApp = Capacitor.isNativePlatform()
 const BackgroundGeolocation = registerPlugin<BackgroundGeolocationPlugin>('BackgroundGeolocation')
 /** High-importance channel so arrivals pop up as a heads-up banner, not just a silent shade entry. */
 const ARRIVALS_CHANNEL = 'arrivals'
+
+/** App-local native plugin (android/app/.../ArrivalNotificationsPlugin.java): arrival notification whose
+ *  "Yes, log it" / "Not here" buttons are handled in the background, without opening the app. */
+interface ArrivalNotificationsPlugin {
+    notify(options: {
+        id: number
+        title: string
+        body: string
+        challengeId: string
+        spotId: string
+        source: 'gps' | 'demo'
+        arrivedAt: number
+        loggedTitle: string
+        loggedBody: string
+    }): Promise<void>
+    drainPending(): Promise<{ actions: ArrivalAction[] }>
+    addListener(event: 'arrivalAction', cb: (a: ArrivalAction) => void): Promise<PluginListenerHandle>
+}
+
+/** The answer from a notification button. */
+export interface ArrivalAction {
+    action: 'yes' | 'no'
+    challengeId: string
+    spotId: string
+    source: 'gps' | 'demo'
+    arrivedAt: number
+}
+
+const ArrivalNotifications = registerPlugin<ArrivalNotificationsPlugin>('ArrivalNotifications')
 
 /** Start watching; returns a stop function. */
 export function watchLocation(onFix: (fix: Fix) => void, onStatus: (status: GeoStatus) => void): () => void {
@@ -41,23 +70,6 @@ function watchNative(onFix: (fix: Fix) => void, onStatus: (status: GeoStatus) =>
             visibility: 1,
             vibration: true,
         }).catch(() => undefined)
-        await LocalNotifications.registerActionTypes({
-            types: [
-                {
-                    id: 'location_reached',
-                    actions: [
-                        {
-                            id: 'not_now',
-                            title: 'Not now',
-                        },
-                        {
-                            id: 'yes',
-                            title: 'Yes'
-                        }
-                    ]
-                }
-            ]
-        });
         if (stopped) return
         const watcherId = await BackgroundGeolocation.addWatcher(
             {
@@ -113,23 +125,47 @@ export function openLocationSettings(): void {
     if (isNativeApp) void BackgroundGeolocation.openSettings()
 }
 
-/** Heads-up notification when a check-in is ready while the app is in the background. */
-export function notifyArrival(spotName: string, challengeTitle: string): void {
+export interface ArrivalNotice {
+    spotName: string
+    challengeTitle: string
+    challengeId: string
+    spotId: string
+    source: 'gps' | 'demo'
+    arrivedAt: number
+    /** Shown after "Yes, log it", e.g. "2 more visits to go". */
+    afterLog: string
+}
+
+/** Heads-up notification with Yes / Not here buttons when a check-in is ready while the app is in the background. */
+export function notifyArrival(n: ArrivalNotice): void {
     if (!isNativeApp || document.visibilityState === 'visible') return
-    void LocalNotifications.schedule({
-        notifications: [
-            {
-                id: Date.now() % 2_147_483_647,
-                title: `You're at ${spotName}!`,
-                body: `Tap to log your visit to ${challengeTitle}.`,
-                channelId: ARRIVALS_CHANNEL,
-                // Immediate notification: no exact alarm needed. Otherwise the plugin first opens the
-                // "Alarms & reminders" settings screen, which can't open in the background, and the alert stalls.
-                isExactNotification: false,
-                actionTypeId: 'location_reached',
-                smallIcon: 'ic_tracking',
-                iconColor: '#005A9F',
-            },
-        ],
+    void ArrivalNotifications.notify({
+        id: Date.now() % 1_000_000_000,
+        title: `You're at "${n.spotName}"!`,
+        body: `Did we catch that correctly? Just tap yes to log to "${n.challengeTitle}".`,
+        challengeId: n.challengeId,
+        spotId: n.spotId,
+        source: n.source,
+        arrivedAt: n.arrivedAt,
+        loggedTitle: `Logged: ${n.spotName}`,
+        loggedBody: `${n.challengeTitle}: ${n.afterLog}`,
     }).catch(() => undefined)
+}
+
+/** Subscribe to notification button answers (native only). Also replays answers given while the app was closed. */
+export function onArrivalAction(cb: (a: ArrivalAction) => void): () => void {
+    if (!isNativeApp) return () => undefined
+    let handle: PluginListenerHandle | undefined
+    let stopped = false
+    void ArrivalNotifications.addListener('arrivalAction', cb).then((h) => {
+        if (stopped) void h.remove()
+        else handle = h
+    })
+    void ArrivalNotifications.drainPending()
+        .then(({actions}) => actions.forEach(cb))
+        .catch(() => undefined)
+    return () => {
+        stopped = true
+        void handle?.remove()
+    }
 }

@@ -1,5 +1,5 @@
 // App state shape, persistence and pure helpers. No React in here.
-import { availableChallenges, CURRENT_MONTH, getChallenge, type Challenge } from '@/data'
+import { availableChallenges, CURRENT_MONTH, getChallenge, type Challenge, type CommunitySubmission } from '@/data'
 
 /** Most challenges you can pick at the start of a month (at least 1). */
 export const PICKS_PER_MONTH = 3
@@ -36,16 +36,34 @@ export interface Discovery {
   kept: boolean
 }
 
+/** Result of the month-end Kindl vote. */
+export interface WrappedResult {
+  submittedAt: number
+  kindls: { challengeId: string; spotId: string }[]
+}
+
 export interface AppState {
   version: 1
   month: string
   picks: ActivePick[]
   visits: Visit[]
   discoveries: Discovery[]
+  /** This month's Kindl vote, once sent. */
+  wrapped: WrappedResult | null
+  /** Anonymous votes sent from this phone (all months); merged into the community leaderboard. */
+  communitySubmissions: CommunitySubmission[]
 }
 
 export function initialState(): AppState {
-  return { version: 1, month: CURRENT_MONTH, picks: [], visits: [], discoveries: [] }
+  return {
+    version: 1,
+    month: CURRENT_MONTH,
+    picks: [],
+    visits: [],
+    discoveries: [],
+    wrapped: null,
+    communitySubmissions: [],
+  }
 }
 
 export function loadState(): AppState {
@@ -53,8 +71,10 @@ export function loadState(): AppState {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return initialState()
     const parsed = { ...initialState(), ...(JSON.parse(raw) as Partial<AppState>) }
-    // A new month starts fresh.
-    return parsed.month === CURRENT_MONTH ? parsed : initialState()
+    // A new month starts fresh, but community votes already sent stay counted.
+    return parsed.month === CURRENT_MONTH
+      ? parsed
+      : { ...initialState(), communitySubmissions: parsed.communitySubmissions }
   } catch {
     return initialState()
   }
@@ -125,4 +145,24 @@ export function pickableChallenges(state: AppState): Challenge[] {
 export function canPickUpMore(state: AppState): boolean {
   const inProgress = activeChallenges(state).filter((a) => !a.completed).length
   return state.picks.length > 0 && inProgress < MAX_IN_PROGRESS && pickableChallenges(state).length > 0
+}
+
+/** Münchner Kindl tokens for a challenge: 1 per 3 visited spots, at least 1 once you've visited any. */
+export function kindlTokens(visitedCount: number): number {
+  return visitedCount > 0 ? Math.max(1, Math.floor(visitedCount / 3)) : 0
+}
+
+/**
+ * Tally-ring groups for the monthly goal: completed challenges first (full),
+ * then unfinished ones (partial), padded with empty slots up to MONTHLY_GOAL.
+ */
+export function goalRingGroups(active: ActiveChallenge[]): { total: number; filled: number }[] {
+  const completed = active.filter((a) => a.completed)
+  const inProgress = active.filter((a) => !a.completed)
+  const groups = [
+    ...completed.map((a) => ({ total: a.challenge.targetVisits, filled: a.challenge.targetVisits })),
+    ...inProgress.map((a) => ({ total: a.challenge.targetVisits, filled: a.visitedSpotIds.size })),
+  ]
+  while (groups.length < MONTHLY_GOAL) groups.push({ total: 3, filled: 0 }) // empty goal slot
+  return groups
 }

@@ -25,6 +25,11 @@
 
         </activity>
 
+        <!-- "Yes, log it" / "Not here" buttons on arrival notifications (no app launch). -->
+        <receiver
+            android:name=".ArrivalActionReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -1,4 +1,5 @@
 import { MapPin, RotateCcw, Satellite } from 'lucide-react'
+import { KindlIcon } from '@/components/KindlIcon'
 import { bonusSpots } from '@/data'
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { Pictogram } from '@/components/Pictogram'
@@ -16,7 +17,7 @@ const statusText: Record<GeoStatus, string> = {
 
 /** Hidden stage tools, opened by tapping the DaSchauHi wordmark 3 times. */
 export function DemoDrawer({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const { state, geoStatus, simulated, setSimulated, resetMonth } = useApp()
+  const { state, geoStatus, simulated, setSimulated, resetMonth, openWrapped } = useApp()
   const active = activeChallenges(state)
   const discovered = new Set(state.discoveries.map((d) => d.bonusSpotId))
   // HackaTUM first, then the rest of the undiscovered bonus places.
@@ -106,6 +107,20 @@ export function DemoDrawer({ open, onOpenChange }: { open: boolean; onOpenChange
           )}
 
           {active.length === 0 && <p className="text-sm text-muted">Pick a challenge first to try check-ins.</p>}
+
+          {active.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                onOpenChange(false)
+                openWrapped()
+              }}
+              className="flex w-full items-center gap-3 rounded-control bg-surface-muted px-4 py-3 text-left text-sm font-semibold"
+            >
+              <KindlIcon className="size-5 text-brand" />
+              Jump to Month-End Wrapped
+            </button>
+          )}
 
           <button
             type="button"
