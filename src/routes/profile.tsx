@@ -1,10 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ShieldCheck } from 'lucide-react'
-import { seedHistory } from '@/data'
 import { BadgeList } from '@/features/profile/BadgeList'
+import { LifetimeHero } from '@/features/profile/LifetimeHero'
 import { lifetimeMetrics } from '@/features/profile/lifetime'
 import { MonthRecaps } from '@/features/profile/MonthRecaps'
-import { monthName, withCount } from '@/lib/format'
 import { useApp } from '@/state/context'
 
 export const Route = createFileRoute('/profile')({
@@ -14,19 +13,10 @@ export const Route = createFileRoute('/profile')({
 function ProfilePage() {
   const { state } = useApp()
   const metrics = lifetimeMetrics(state)
-  const firstMonth = seedHistory.map((past) => past.month).sort()[0]
 
   return (
     <section className="space-y-section">
-      <div>
-        <h1 className="font-display text-[28px] leading-[1.1]">
-          {firstMonth ? `Exploring since ${monthName(firstMonth)}` : 'Your first month'}
-        </h1>
-        <p className="mt-2 text-[15px] text-muted">
-          {withCount(metrics.totalCompleted, 'challenge')} done and {withCount(metrics.totalVisits, 'visit')} logged so
-          far.
-        </p>
-      </div>
+      <LifetimeHero />
 
       <div className="flex items-start gap-3 rounded-card bg-surface-muted p-card">
         <ShieldCheck className="mt-0.5 size-5 shrink-0 text-brand" />
