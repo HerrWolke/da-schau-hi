@@ -12,7 +12,6 @@ export function useMonthStats() {
     completed,
     visits: state.visits.length,
     keptPlaces: state.discoveries.filter((discovery) => discovery.kept).length,
-    photos: state.visits.filter((visit) => visit.photo).sort((earlier, later) => earlier.at - later.at),
     kindlsGiven: state.wrapped?.kindls.length ?? 0,
   }
 }

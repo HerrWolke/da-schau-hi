@@ -1,18 +1,32 @@
+import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
 import { isNativeApp } from './platform'
 
-export async function shareText(title: string, text: string): Promise<'shared' | 'copied' | 'cancelled'> {
+export type ShareOutcome = 'shared' | 'downloaded' | 'cancelled'
+
+/** Opens the share sheet with an image; browsers without file sharing download it instead. */
+export async function shareImage(dataUrl: string, fileName: string, title: string): Promise<ShareOutcome> {
   try {
     if (isNativeApp) {
-      await Share.share({ title, text, dialogTitle: title })
+      const { uri } = await Filesystem.writeFile({
+        path: fileName,
+        data: dataUrl.slice(dataUrl.indexOf(',') + 1),
+        directory: Directory.Cache,
+      })
+      await Share.share({ title, files: [uri], dialogTitle: title })
       return 'shared'
     }
-    if (navigator.share) {
-      await navigator.share({ title, text })
+    const blob = await (await fetch(dataUrl)).blob()
+    const file = new File([blob], fileName, { type: blob.type })
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title })
       return 'shared'
     }
-    await navigator.clipboard.writeText(text)
-    return 'copied'
+    const link = document.createElement('a')
+    link.href = dataUrl
+    link.download = fileName
+    link.click()
+    return 'downloaded'
   } catch {
     return 'cancelled'
   }

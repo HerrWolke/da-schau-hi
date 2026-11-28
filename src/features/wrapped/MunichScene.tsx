@@ -50,11 +50,17 @@ const longWayHome = (
   </g>
 )
 
-export function SceneCard({ scene, title, children }: { scene: 'viewfinder' | 'route'; title: string; children: ReactNode }) {
+type Scene = 'viewfinder' | 'route'
+
+export function MunichSkyline({ scene }: { scene: Scene }) {
+  return <Skyline accent={scene === 'viewfinder' ? viewfinder : longWayHome} />
+}
+
+export function SceneCard({ scene, title, children }: { scene: Scene; title: string; children: ReactNode }) {
   return (
     <div className="overflow-hidden rounded-card bg-brand bg-rauten text-on-brand">
       <div className="pt-card">
-        <Skyline accent={scene === 'viewfinder' ? viewfinder : longWayHome} />
+        <MunichSkyline scene={scene} />
       </div>
       <div className="p-card pt-3">
         <p className="font-display text-xl leading-tight">{title}</p>

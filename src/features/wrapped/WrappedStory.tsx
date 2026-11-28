@@ -87,7 +87,7 @@ function Story() {
             onOpenPhotos={(photos) => setLightbox({ photos, startIndex: 0 })}
           />
         )}
-        {slide === 3 && <ShareSlide />}
+        {slide === 3 && <ShareSlide visitPhotos={visitPhotos} />}
       </div>
 
       <div className="flex shrink-0 gap-3 border-t border-subtle px-page pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
