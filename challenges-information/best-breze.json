@@ -2,8 +2,9 @@
   "id": "best-breze",
   "month": "2026-11",
   "category": "Food & Drink",
-  "title": "Best Breze in Town",
+  "title": "Best Breze in town",
   "subtitle": "Crisp arms, soft belly: find Munich's best Brezn",
+  "question": "Where did you eat your favorite Breze?",
   "dataSource": "Mit Vergnügen München · 11 Bäckereien mit den besten Brezn (2026)",
   "targetVisits": 3,
   "spots": [

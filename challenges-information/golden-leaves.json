@@ -2,8 +2,9 @@
   "id": "golden-leaves",
   "month": "2026-11",
   "category": "Seasonal",
-  "title": "The Last Golden Leaves",
+  "title": "The last golden leaves",
   "subtitle": "Catch Munich's autumn colours before they fall",
+  "question": "Where did you have the most beautiful walk?",
   "dataSource": "muenchen.de · Herbst in München 2026",
   "targetVisits": 3,
   "spots": [

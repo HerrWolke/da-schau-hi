@@ -2,8 +2,9 @@
   "id": "sustainable-munich",
   "month": "2026-11",
   "category": "Sustainability",
-  "title": "Good News: Sustainable Munich",
-  "subtitle": "Repair, reuse, make: find the most inspiring place",
+  "title": "Good news: Sustainable Munich",
+  "subtitle": "Repair, reuse, make: Find the most inspiring place",
+  "question": "Where would you go again to make your life better and also more sustainable?",
   "dataSource": "AWM (Abfallwirtschaftsbetrieb München) · stadt.muenchen.de · IN München event calendar",
   "targetVisits": 3,
   "spots": [

@@ -2,8 +2,9 @@
   "id": "ice-skating-tour",
   "month": "2026-12",
   "category": "Seasonal",
-  "title": "Best Ice Skating Spot",
+  "title": "Least overcrowded ice skating rinks",
   "subtitle": "Lace up and find the rink with the best atmosphere",
+  "question": "What was the least overcrowded spot?",
   "dataSource": "muenchen.de · SWM · GeoPortal München",
   "targetVisits": 3,
   "spots": [

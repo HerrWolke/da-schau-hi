@@ -3,7 +3,8 @@
   "month": "2026-12",
   "category": "Budget",
   "title": "Munich under €10",
-  "subtitle": "Five real Munich experiences with an official ticket price under a tenner.",
+  "subtitle": "Five real Munich experiences with an official ticket price under ten euro",
+  "question": "Which was your favorite cheap Munich experience?",
   "dataSource": "Prices from the operators' own pages (Landeshauptstadt München, Jüdisches Museum, Botanischer Garten/SNSB, Bayerische Schlösserverwaltung, Studierendenwerk); coordinates: City of Munich address index",
   "targetVisits": 3,
   "spots": [

@@ -2,8 +2,9 @@
   "id": "christkindlmarkt-hopper",
   "month": "2026-12",
   "category": "Seasonal",
-  "title": "Coziest Christkindlmarkt",
-  "subtitle": "Hop between markets and find the coziest one",
+  "title": "Best decorated Christkindlmarkts",
+  "subtitle": "Hop between markets and find the prettiest one",
+  "question": "Which Christkindlmarkt had the best decorations?",
   "dataSource": "Landeshauptstadt München · GeoPortal Weihnachtsmärkte 2026",
   "targetVisits": 3,
   "spots": [

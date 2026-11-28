@@ -2,8 +2,9 @@
   "id": "beautiful-libraries",
   "month": "2026-11",
   "category": "Culture",
-  "title": "Most Beautiful Library",
+  "title": "Most beautiful library",
   "subtitle": "Find the most beautiful place to read in Munich",
+  "question": "What do you think was the most beautiful library?",
   "dataSource": "muenchen.de · Münchner Stadtbibliothek · stadt.muenchen.de",
   "targetVisits": 3,
   "spots": [

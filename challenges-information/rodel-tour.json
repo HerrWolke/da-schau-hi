@@ -2,8 +2,9 @@
   "id": "rodel-tour",
   "month": "2026-12",
   "category": "Seasonal",
-  "title": "Best Sledding Hill",
+  "title": "Best sledding hill",
   "subtitle": "When the snow comes, grab a sled and find Munich's best run",
+  "question": "What was your most fun ride down?",
   "dataSource": "Landeshauptstadt München · Baureferat · Open Data (Spielplätze)",
   "targetVisits": 3,
   "spots": [

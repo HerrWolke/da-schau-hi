@@ -2,8 +2,9 @@
   "id": "st-martin",
   "month": "2026-11",
   "category": "Seasonal",
-  "title": "St. Martin's Lanterns",
+  "title": "St. Martin's lanterns",
   "subtitle": "Grab a lantern and join a St. Martin procession",
+  "question": "Was yours worth a kindl?",
   "dataSource": "Erzbistum München und Freising · parishes · muenchen.de",
   "targetVisits": 1,
   "spots": [
@@ -31,8 +32,8 @@
       "id": "martin-bairische-musik",
       "name": "Laternenumzug der Münchner Schule für Bairische Musik",
       "district": "Bogenhausen",
-      "lat": 48.155734488089,
-      "lng": 11.609106996889887,
+      "lat": 48.155788,
+      "lng": 11.609118,
       "maps_link":"https://maps.app.goo.gl/wcVasGsz598QJHe87",
       "radiusM": 25,
       "website": "https://volkskultur-musikschule.de/tag/laternen-und-lieder/"
@@ -41,8 +42,8 @@
       "id": "martin-capistran",
       "name": "Ökumenische Martinsfeier St. Johann von Capistran",
       "district": "Bogenhausen",
-      "lat": 48.14069315670641,
-      "lng": 11.623960371390968,
+      "lat": 48.140922,
+      "lng": 11.623703,
       "maps_link":"https://maps.app.goo.gl/pwb9C3V827eTQPvTA",
       "radiusM": 25,
       "website": "https://www.cosmas-damian.de/2026/einladung-zur-martinsfeier-in-st-johann/"
@@ -51,9 +52,9 @@
       "id": "martin-st-matthaeus",
       "name": "Martinsumzug St. Matthäus",
       "district": "Feldmoching-Hasenbergl",
-      "lat": 48.207804921965625,
-      "lng": 11.550885696892779,
-      "maps_link": "https://maps.app.goo.gl/jpaGnHGhMZwU8uMc7"
+      "lat": 48.207830,
+      "lng": 11.550821,
+      "maps_link": "https://maps.app.goo.gl/jpaGnHGhMZwU8uMc7",
       "radiusM": 25,
       "website": "https://www.pv-pacem.de/aktuelles/artikel/news/martinsumzug-2026"
     },
@@ -61,8 +62,8 @@
       "id": "martin-st-lantpert",
       "name": "Ökumenische Martinsfeier St. Lantpert",
       "district": "Milbertshofen-Am Hart",
-      "lat": 48.180735947920695,
-      "lng": 11.582303925727247,
+      "lat": 48.180883,
+      "lng": 11.582336,
       "maps_link":"https://maps.app.goo.gl/gTWwoMNjySBwyiuWA",
       "radiusM": 25,
       "website": "https://www.evangelische-termine.de/veranstaltung_im_detail8306680.html"
@@ -71,8 +72,8 @@
       "id": "martin-versoehnungskirche",
       "name": "Martinsumzug Versöhnungskirche",
       "district": "Milbertshofen-Am Hart",
-      "lat": 48.20281263223985,
-      "lng": 11.568520683399795,
+      "lat": 48.202881,
+      "lng": 11.568478,
       "maps_link":"https://maps.app.goo.gl/K6Vx4VuTGvg91Qb36",
       "radiusM": 25,
       "website": "https://www2.erzbistum-muenchen.de/news/PV-Milbertshofen/St-Martin-im-PV-Milbertshofen-am-11-11-2026-und-15-11-2026-47235.news"

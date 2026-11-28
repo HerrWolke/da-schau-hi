@@ -2,8 +2,9 @@
   "id": "wirtshaus-classics",
   "month": "2026-11",
   "category": "Food & Drink",
-  "title": "Most Authentic Bavarian Wirtshaus",
+  "title": "Most authentic Bavarian Wirtshaus",
   "subtitle": "Where does it still feel like real old Munich?",
+  "question": "Which made you feel the most like you just time traveled to simpler times?",
   "dataSource": "muenchen.de · München Tourismus · oktoberfest.de (Wirtshauswiesn)",
   "targetVisits": 3,
   "spots": [

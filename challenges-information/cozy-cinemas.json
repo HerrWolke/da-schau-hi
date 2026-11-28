@@ -2,8 +2,9 @@
   "id": "cozy-cinemas",
   "month": "2026-12",
   "category": "Culture",
-  "title": "Cozy Independent Cinemas",
-  "subtitle": "Swap the multiplex for Munich's tiny, historic, independent screens.",
+  "title": "Most romantic cinema",
+  "subtitle": "Swap the multiplex for Munich's tiny, historic, independent screens",
+  "question": "Which cinema was the most romantic one?",
   "dataSource": "Cinema operators' websites; muenchen.travel; coordinates: City of Munich address index",
   "targetVisits": 3,
   "spots": [

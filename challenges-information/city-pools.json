@@ -2,8 +2,9 @@
   "id": "city-pools",
   "month": "2026-12",
   "category": "Sport & Wellness",
-  "title": "Warm Water, Cold Days",
-  "subtitle": "Munich's public M-Bäder: from an Art Nouveau gem to a heated outdoor pool in December. Tip: free entry at all SWM pools on your birthday (with ID).",
+  "title": "Best place to swim in winter",
+  "subtitle": "Munich's public M-Bäder: from an Art Nouveau gem to a heated outdoor pool in December",
+  "question": "Which swimming spot did you like the most?",
   "dataSource": "SWM (Stadtwerke München) bath pages and price lists, muenchen.de, muenchen.travel; coordinates: City of Munich address index",
   "targetVisits": 3,
   "spots": [

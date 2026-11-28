@@ -2,8 +2,9 @@
   "id": "bouldering",
   "month": "2026-12",
   "category": "Sport",
-  "title": "Boulder Through the Winter",
-  "subtitle": "Indoor climbing when it's dark at 16:30 – from the DAV halls to the Boulderwelt.",
+  "title": "Most creative boulder routes",
+  "subtitle": "From tricky technique problems to big dynamic moves - rate the routes that make you think",
+  "question": "Which indoor boulder spot had the most creative routes?",
   "dataSource": "Operators' websites (DAV Kletter- und Boulderzentren, Münchner Boulderwelten); coordinates: City of Munich address index",
   "targetVisits": 2,
   "spots": [

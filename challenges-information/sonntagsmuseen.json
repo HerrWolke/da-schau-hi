@@ -2,8 +2,9 @@
   "id": "sonntagsmuseen",
   "month": "2026-11",
   "category": "Culture",
-  "title": "Best €1 Museum Sunday",
-  "subtitle": "World-class art and history for one euro",
+  "title": "Best €1 museum",
+  "subtitle": "World-class art and history for just one euro on Sundays",
+  "question": "Which would you recommend to your friends as a must go?",
   "dataSource": "muenchen.de · Freier Eintritt und günstige Museumstage (Stand Juli 2026)",
   "targetVisits": 3,
   "spots": [

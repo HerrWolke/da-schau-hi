@@ -2,8 +2,9 @@
   "id": "winter-viewpoints",
   "month": "2026-12",
   "category": "Outdoor",
-  "title": "Munich from Above",
-  "subtitle": "Towers and hills with the best views over the city – on a clear day all the way to the Alps.",
+  "title": "Best hillside view",
+  "subtitle": "Towers and hills with the best views over the city - on a clear day all the way to the Alps",
+  "question": "Where would you go on the next clear day?",
   "dataSource": "muenchen.de (official city portal), muenchen.travel; coordinates: City of Munich address index, Wikidata/Wikipedia for the Monopteros and Friedensengel",
   "targetVisits": 3,
   "spots": [
