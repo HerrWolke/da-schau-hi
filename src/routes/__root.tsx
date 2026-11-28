@@ -1,6 +1,7 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
 import { AppHeader } from '@/components/AppHeader'
 import { BottomNav } from '@/components/BottomNav'
+import { AppProvider } from '@/state/AppProvider'
 
 export const Route = createRootRoute({
   component: RootLayout,
@@ -9,14 +10,16 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   return (
-    // Phone shell: full-bleed on mobile, centered 412px column on desktop.
-    <div className="mx-auto flex min-h-dvh w-full flex-col bg-surface sm:max-w-content sm:shadow-shell">
-      <AppHeader />
-      <main className="flex-1 px-page py-section">
-        <Outlet />
-      </main>
-      <BottomNav />
-    </div>
+    <AppProvider>
+      {/* Phone shell: full-bleed on mobile, centered column on desktop. */}
+      <div className="mx-auto flex min-h-dvh w-full flex-col bg-surface sm:max-w-content sm:shadow-shell">
+        <AppHeader />
+        <main className="flex-1 px-page py-section">
+          <Outlet />
+        </main>
+        <BottomNav />
+      </div>
+    </AppProvider>
   )
 }
 

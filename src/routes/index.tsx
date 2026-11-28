@@ -1,15 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { ChallengePicker } from '@/components/ChallengePicker'
+import { MonthDashboard } from '@/components/MonthDashboard'
+import { useApp } from '@/state/context'
 
 export const Route = createFileRoute('/')({
   component: DashboardPage,
 })
 
-// Placeholder: onboarding picker + dashboard arrive in step 3.
 function DashboardPage() {
-  return (
-    <section className="space-y-2">
-      <h1 className="text-2xl font-bold tracking-tight">Servus! 👋</h1>
-      <p className="text-sm text-muted">Your December challenges will live here.</p>
-    </section>
-  )
+  const { state } = useApp()
+  return state.picks.length === 0 ? <ChallengePicker /> : <MonthDashboard />
 }

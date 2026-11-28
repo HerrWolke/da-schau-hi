@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -21,36 +21,41 @@
  */
 
 :root {
-  /* 1. Palette */
+  /* 1. Palette: Munich blue & gold, cool "Weiß-Blau" neutrals */
   --palette-munich-blue: #005a9f;
   --palette-munich-blue-deep: #003f70;
   --palette-gold: #f5b700;
-  --palette-gold-ink: #3d2e00;
-  --palette-white: oklch(1 0 0);
-  --palette-slate-50: oklch(0.975 0.005 250);
-  --palette-slate-100: oklch(0.955 0.008 250);
-  --palette-slate-200: oklch(0.92 0.01 250);
-  --palette-slate-500: oklch(0.5 0.02 250);
-  --palette-slate-900: oklch(0.2 0.02 250);
-  --palette-green: oklch(0.6 0.15 155);
-  --palette-red: oklch(0.577 0.245 27.325);
+  --palette-gold-ink: #3a2c00;
+  --palette-ink: #0e2a47;
+  --palette-slate: #586a7e;
+  --palette-mist: #edf3f8;
+  --palette-haze: #d8e5f0;
+  --palette-fog: #cfdce8;
+  --palette-white: #ffffff;
+  --palette-green: #1f8a5b;
+  --palette-red: #c8102e;
 
   /* 2. Semantic: colors */
   --surface: var(--palette-white);
-  --surface-muted: var(--palette-slate-100);
-  --backdrop: var(--palette-slate-200);
-  --foreground: var(--palette-slate-900);
-  --muted: var(--palette-slate-500);
-  --subtle: var(--palette-slate-200);
+  --surface-muted: var(--palette-mist);
+  --backdrop: var(--palette-fog);
+  --foreground: var(--palette-ink);
+  --muted: var(--palette-slate);
+  --subtle: var(--palette-haze);
+  --track: var(--palette-haze);
   --brand: var(--palette-munich-blue);
   --brand-strong: var(--palette-munich-blue-deep);
   --on-brand: var(--palette-white);
-  --on-brand-muted: oklch(1 0 0 / 70%);
+  --on-brand-muted: color-mix(in oklab, var(--palette-white) 88%, transparent);
   --reward: var(--palette-gold);
   --on-reward: var(--palette-gold-ink);
   --success: var(--palette-green);
+  --on-success: var(--palette-white);
   --danger: var(--palette-red);
   --on-danger: var(--palette-white);
+
+  /* Bavarian Rautenmuster (lozenges), drawn as a quiet texture on brand surfaces */
+  --pattern-rauten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M14 0 28 8 14 16 0 8Z' fill='%23ffffff' fill-opacity='0.055'/%3E%3C/svg%3E");
 
   /* 3. shadcn aliases */
   --background: var(--surface);
@@ -74,7 +79,7 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
 
   /* Semantic colors → bg-surface, text-foreground, bg-brand, text-on-brand, bg-reward, … */
   --color-surface: var(--surface);
@@ -88,6 +93,8 @@
   --color-reward: var(--reward);
   --color-on-reward: var(--on-reward);
   --color-success: var(--success);
+  --color-track: var(--track);
+  --color-on-success: var(--on-success);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
   /* Property-scoped so they don't clash with shadcn's bg-muted. */
@@ -137,6 +144,17 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Display type: Archivo at normal width, heavy and tightly tracked, for headings and numerals. */
+@utility font-display {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+@utility bg-rauten {
+  background-image: var(--pattern-rauten);
+  background-size: 28px 16px;
 }
 
 @layer base {
