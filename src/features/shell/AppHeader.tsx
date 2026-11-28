@@ -20,7 +20,7 @@ export function AppHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-brand bg-rauten pt-[env(safe-area-inset-top)] text-on-brand shadow-bar">
+    <header className="sticky top-0 z-40 bg-brand bg-rauten pt-[env(safe-area-inset-top)] text-on-brand shadow-bar [view-transition-name:app-header]">
       <div className="flex h-topbar items-center justify-between px-page">
         <button type="button" onClick={onWordmarkTap} className="flex flex-col text-left leading-none select-none">
           <Wordmark className="text-xl leading-none" />

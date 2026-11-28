@@ -89,9 +89,11 @@ function CheckInBody({ request }: { request: CheckInRequest }) {
                 type="button"
                 onClick={() => setPhoto(undefined)}
                 aria-label="Remove photo"
-                className="absolute top-2 right-2 flex size-8 items-center justify-center rounded-pill bg-foreground/70 text-on-brand"
+                className="absolute top-0 right-0 flex size-11 items-center justify-center"
               >
-                <X className="size-4" />
+                <span className="flex size-8 items-center justify-center rounded-pill bg-foreground/70 text-on-brand">
+                  <X className="size-4" />
+                </span>
               </button>
             </div>
           ) : (

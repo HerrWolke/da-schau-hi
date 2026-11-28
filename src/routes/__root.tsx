@@ -2,6 +2,7 @@ import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
 import { CheckInDialog } from '@/features/checkin/CheckInDialog'
 import { AppHeader } from '@/features/shell/AppHeader'
 import { BottomNav } from '@/features/shell/BottomNav'
+import { useTabSwipe } from '@/features/shell/useTabSwipe'
 import { GeoWatcher } from '@/features/tracking/GeoWatcher'
 import { WrappedStory } from '@/features/wrapped/WrappedStory'
 import { AppProvider } from '@/state/AppProvider'
@@ -12,11 +13,12 @@ export const Route = createRootRoute({
 })
 
 function RootLayout() {
+  const swipeHandlers = useTabSwipe()
   return (
     <AppProvider>
       <div className="mx-auto flex min-h-dvh w-full flex-col bg-surface sm:max-w-content sm:shadow-shell">
         <AppHeader />
-        <main className="flex-1 px-page py-section">
+        <main {...swipeHandlers} className="flex-1 px-page py-section [view-transition-name:tab-content]">
           <Outlet />
         </main>
         <BottomNav />
