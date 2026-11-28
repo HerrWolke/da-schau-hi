@@ -15,7 +15,6 @@
       "lng": 11.573901,
       "maps_link": "https://maps.app.goo.gl/QVzs7K78bRynWLzD6",
       "radiusM": 25,
-      "hint": "Mi 11 Nov 2026, 16:30. Martinsspiel in front of the Frauenkirche, then the lantern procession via Löwengrube and Ettstraße to St. Michael, with baked Martinsgänse for the kids. In bad weather there's no procession; the service is then held at 16:30 in St. Michael.",
       "website": "https://www.muenchen.de/veranstaltungen/freizeit/brauchtum/martinsumzug-der-muenchner-innenstadt"
     },
     {
@@ -26,58 +25,57 @@
       "lng": 11.584057,
       "maps_link": "https://maps.app.goo.gl/HHzLxybtQnTLyTqV6",
       "radiusM": 25,
-      "hint": "Fri 13 Nov 2026, 16:45. Martinsspiel in the church, then a procession across the Mariahilfplatz, ending at a fire bowl with punch and Martinsgänse.",
-      "website": "https://www.erzbistum-muenchen.de/ueber-das-erzbistum/pressebereich/pressemitteilungen/2026-pm/laternenzuege-erinnern-an-sankt-martin"
+      "website": "https://www.erzbistum-muenchen.de/glaube-und-spiritualitaet/kirchenjahr/sankt-martin"
     },
     {
       "id": "martin-bairische-musik",
       "name": "Laternenumzug der Münchner Schule für Bairische Musik",
       "district": "Bogenhausen",
-      "lat": 48.15567157842799,
-      "lng": 11.609013657327727,
+      "lat": 48.155734488089,
+      "lng": 11.609106996889887,
+      "maps_link":"https://maps.app.goo.gl/wcVasGsz598QJHe87",
       "radiusM": 25,
-      "hint": "Mon 9 Nov 2026, 16:15, about 60 minutes. Lantern procession with St. Martin songs, for children and families. No registration needed; bring a lantern and warm clothes.",
-      "website": "https://volksmusikkalender.de/events/muenchen-sankt-martinsfest/"
+      "website": "https://volkskultur-musikschule.de/tag/laternen-und-lieder/"
     },
     {
       "id": "martin-capistran",
       "name": "Ökumenische Martinsfeier St. Johann von Capistran",
       "district": "Bogenhausen",
-      "lat": 48.13954092327663,
-      "lng": 11.624311935635712,
+      "lat": 48.14069315670641,
+      "lng": 11.623960371390968,
+      "maps_link":"https://maps.app.goo.gl/pwb9C3V827eTQPvTA",
       "radiusM": 25,
-      "hint": "Mon 9 Nov 2026, 17:00 sharp. Devotion with St. Martin at the church, then a lantern procession to the Nazareth kindergarten (Barbarossastraße 3) with punch and Martin cookies.",
-      "website": "https://evangelische-termine.de/veranstaltung_im_detail8085131.html"
+      "website": "https://www.cosmas-damian.de/2026/einladung-zur-martinsfeier-in-st-johann/"
     },
     {
       "id": "martin-st-matthaeus",
       "name": "Martinsumzug St. Matthäus",
       "district": "Feldmoching-Hasenbergl",
-      "lat": 48.20768939440963,
-      "lng": 11.550978613877765,
+      "lat": 48.207804921965625,
+      "lng": 11.550885696892779,
+      "maps_link": "https://maps.app.goo.gl/jpaGnHGhMZwU8uMc7"
       "radiusM": 25,
-      "hint": "Tue 10 Nov 2026, from 17:30. Lantern procession with St. Martin songs, then hot children's punch and gingerbread. Registration via the parish's online form; kids under 6 come with a parent.",
-      "website": "https://pv-pacem.de/aktuelles/artikel/news/martinsumzug-2026"
+      "website": "https://www.pv-pacem.de/aktuelles/artikel/news/martinsumzug-2026"
     },
     {
       "id": "martin-st-lantpert",
       "name": "Ökumenische Martinsfeier St. Lantpert",
       "district": "Milbertshofen-Am Hart",
-      "lat": 48.18090962602251,
-      "lng": 11.581729131067746,
+      "lat": 48.180735947920695,
+      "lng": 11.582303925727247,
+      "maps_link":"https://maps.app.goo.gl/gTWwoMNjySBwyiuWA",
       "radiusM": 25,
-      "hint": "Sun 15 Nov 2026, 17:00. Ecumenical service with a Martinsspiel and a lantern procession, starting at St. Lantpert.",
-      "website": "https://muenchenentdeckt.de/martinsumzuege-muenchen-2026/"
+      "website": "https://www.evangelische-termine.de/veranstaltung_im_detail8306680.html"
     },
     {
       "id": "martin-versoehnungskirche",
       "name": "Martinsumzug Versöhnungskirche",
       "district": "Milbertshofen-Am Hart",
-      "lat": 48.20268433749078,
-      "lng": 11.568499751497937,
+      "lat": 48.20281263223985,
+      "lng": 11.568520683399795,
+      "maps_link":"https://maps.app.goo.gl/K6Vx4VuTGvg91Qb36",
       "radiusM": 25,
-      "hint": "Sun 15 Nov 2026, 17:00. St. Martin's story and songs with trumpet, about 800 m with lanterns through the park, then a Martinsfeuer and pastries to share back at the church.",
-      "website": "https://muenchenentdeckt.de/martinsumzuege-muenchen-2026/"
+      "website": "https://www2.erzbistum-muenchen.de/news/PV-Milbertshofen/St-Martin-im-PV-Milbertshofen-am-11-11-2026-und-15-11-2026-47235.news"
     }
   ]
 }
