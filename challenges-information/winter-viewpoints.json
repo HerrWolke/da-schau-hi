@@ -44,41 +44,41 @@
       "id": "view-olympiaberg",
       "name": "Olympiaberg (summit cross)",
       "district": "Milbertshofen-Am Hart",
-      "lat": 48.169889818947624,
-      "lng": 11.551563484865424,
+      "lat": 48.170101,
+      "lng": 11.551349,
+      "maps_link": "https://maps.app.goo.gl/s8KAe3YVaT9gqox59",
       "radiusM": 60,
-      "hint": "Free. A hill about 56 m high (565 m above sea level) over the Olympiapark, with an all-round view and the Alps on clear days. Built from WWII rubble. A sledding hill when there's snow.",
-      "website": "https://www.muenchen.de/sehenswuerdigkeiten/aussichtspunkte/olympiaberg"
+      "hint": "Free. A hill about 56 m high (565 m above sea level) over the Olympiapark, with an all-round view and the Alps on clear days. Built from WWII rubble."
     },
     {
       "id": "view-monopteros",
       "name": "Monopteros",
       "district": "Altstadt-Lehel",
-      "lat": 48.149875,
-      "lng": 11.590917,
+      "lat": 48.149989,
+      "lng": 11.590931,
+      "maps_link": "https://maps.app.goo.gl/2BDgKoEXtDC2EErCA",
       "radiusM": 40,
-      "hint": "Free. A 16 m Greek-style round temple by Leo von Klenze (1833–37) on an artificial hill in the Englischer Garten. Looks over the meadows to Frauenkirche, Rathaus and Theatinerkirche.",
-      "website": "https://www.muenchen.de/sehenswuerdigkeiten/parks-und-gaerten/monopteros"
+      "hint": "Free. A 16 m Greek-style round temple by Leo von Klenze (1833–37) on an artificial hill in the Englischer Garten. Looks over the meadows to Frauenkirche, Rathaus and Theatinerkirche."
     },
     {
       "id": "view-friedensengel",
       "name": "Friedensengel – Prinzregent-Luitpold-Terrasse",
       "district": "Bogenhausen",
-      "lat": 48.141389,
-      "lng": 11.596944,
+      "lat": 48.141562,
+      "lng": 11.597003,
+      "maps_link": "https://maps.app.goo.gl/DzGPEJCgUW6UtVxs5",
       "radiusM": 40,
-      "hint": "Free. The 38 m peace monument from 1899. Its terrace looks down Prinzregentenstraße towards the Haus der Kunst and the Bayerisches Nationalmuseum.",
-      "website": "https://www.muenchen.de/sehenswuerdigkeiten/aussichtspunkte/friedensengel"
+      "hint": "Free. The 38 m peace monument from 1899. Its terrace looks down Prinzregentenstraße towards the Haus der Kunst and the Bayerisches Nationalmuseum."
     },
     {
       "id": "view-luitpoldhuegel",
       "name": "Luitpoldhügel (Luitpoldpark)",
       "district": "Schwabing-West",
-      "lat": 48.172751604976646,
-      "lng": 11.57094005509799,
+      "lat": 48.172565,
+      "lng": 11.570642,
+      "maps_link": "https://maps.app.goo.gl/pdJJ2aHjuqRRSddk6",
       "radiusM": 60,
-      "hint": "Free. Schwabing's rubble hill, about 37 m high, listed by the city among Munich's freely accessible viewpoints.",
-      "website": "https://www.muenchen.de/sehenswuerdigkeiten/schoene-aussichtspunkte"
+      "hint": "Free. Schwabing's rubble hill, about 37 m high, listed by the city among Munich's freely accessible viewpoints."
     }
   ]
 }
