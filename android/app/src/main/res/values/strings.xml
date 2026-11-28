@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DaSchauHi</string>
+    <string name="title_activity_main">DaSchauHi</string>
+    <string name="package_name">de.daschauhi.app</string>
+    <string name="custom_url_scheme">de.daschauhi.app</string>
+</resources>
