@@ -136,6 +136,10 @@
 @utility font-display {
   font-weight: 750;
   letter-spacing: -0.02em;
+  /* shadcn titles carry font-medium, which is emitted later and would win */
+  &[data-slot] {
+    font-weight: 750;
+  }
 }
 
 /* Deep-blue surface: re-points the semantic tokens so every component works on dark. */

@@ -1,19 +1,28 @@
-import { communitySeed, getSpot, type CommunityVote, type CommunitySubmission, type Spot } from '@/data'
+import {
+  communitySeed,
+  type Challenge,
+  type CommunitySubmission,
+  type CommunityVote,
+  type Spot,
+} from '@/data'
 
 export const MIN_VISITS_TO_RANK = 5
 
-export interface RankedSpot {
-  challengeId: string
+export interface SpotStanding {
+  challenge: Challenge
   spot: Spot
   totalVisits: number
   kindls: number
   kindlShare: number
+  ranked: boolean
 }
 
 const spotKey = (challengeId: string, spotId: string) => `${challengeId}:${spotId}`
 
+export const standingKey = (standing: SpotStanding) => spotKey(standing.challenge.id, standing.spot.id)
+
 /** Seed totals plus every anonymous Wrapped vote sent from this phone. */
-function communityTotals(submissions: CommunitySubmission[]): CommunityVote[] {
+function communityTotals(submissions: CommunitySubmission[]): Map<string, CommunityVote> {
   const totals = new Map(communitySeed.map((vote) => [spotKey(vote.challengeId, vote.spotId), { ...vote }]))
   for (const { challengeId, spotId, gotKindl } of submissions) {
     const key = spotKey(challengeId, spotId)
@@ -22,19 +31,35 @@ function communityTotals(submissions: CommunitySubmission[]): CommunityVote[] {
     if (gotKindl) total.kindls += 1
     totals.set(key, total)
   }
-  return [...totals.values()]
+  return totals
 }
 
-/** Ranked by the share of visits that earned a Kindl, so small gems can beat the crowded classics. */
-export function rankSpots(submissions: CommunitySubmission[], challengeIds: string[]): RankedSpot[] {
-  return communityTotals(submissions)
-    .filter((total) => challengeIds.includes(total.challengeId) && total.totalVisits >= MIN_VISITS_TO_RANK)
-    .flatMap((total) => {
-      const spot = getSpot(total.challengeId, total.spotId)
-      if (!spot) return []
-      return [{ ...total, spot, kindlShare: total.kindls / total.totalVisits }]
-    })
-    .sort((first, second) => second.kindlShare - first.kindlShare || second.totalVisits - first.totalVisits)
+function byStanding(first: SpotStanding, second: SpotStanding): number {
+  if (first.ranked !== second.ranked) return first.ranked ? -1 : 1
+  const shareDifference = first.ranked ? second.kindlShare - first.kindlShare : 0
+  return shareDifference || second.totalVisits - first.totalVisits
+}
+
+/** Rated spots first, by the share of visits that earned a Kindl, so small gems can beat the crowded classics. */
+export function spotStandings(submissions: CommunitySubmission[], challenges: Challenge[]): SpotStanding[] {
+  const totals = communityTotals(submissions)
+  return challenges
+    .flatMap((challenge) =>
+      challenge.spots.map((spot) => {
+        const total = totals.get(spotKey(challenge.id, spot.id))
+        const totalVisits = total?.totalVisits ?? 0
+        const kindls = total?.kindls ?? 0
+        return {
+          challenge,
+          spot,
+          totalVisits,
+          kindls,
+          kindlShare: totalVisits > 0 ? kindls / totalVisits : 0,
+          ranked: totalVisits >= MIN_VISITS_TO_RANK,
+        }
+      }),
+    )
+    .sort(byStanding)
 }
 
 export function gaveKindl(submissions: CommunitySubmission[], challengeId: string, spotId: string): boolean {

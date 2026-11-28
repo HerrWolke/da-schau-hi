@@ -2,6 +2,7 @@ import { Check, Navigation } from 'lucide-react'
 import type { Spot } from '@/data'
 import { Button } from '@/components/ui/button'
 import { formatDay } from '@/lib/format'
+import { mapsLinkTarget, mapsUrl } from '@/lib/maps'
 import { cn } from '@/lib/utils'
 import type { Visit } from '@/state/model'
 
@@ -56,8 +57,8 @@ function SpotRow({ spot, visit, onLog }: { spot: Spot; visit?: Visit; onLog?: (s
             )
           )}
           <a
-            href={`https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}`}
-            target="_blank"
+            href={mapsUrl(spot)}
+            target={mapsLinkTarget}
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-sm font-medium text-brand"
           >
