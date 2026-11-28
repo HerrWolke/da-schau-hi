@@ -37,7 +37,6 @@ export interface Achievement {
   id: string
   title: string
   description: string
-  icon: string
   metric: AchievementMetric
   /** Ascending thresholds, e.g. [1, 5, 15]. */
   tiers: number[]

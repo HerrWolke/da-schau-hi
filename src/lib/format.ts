@@ -22,3 +22,10 @@ export function pluralWord(count: number, singular: string, plural = `${singular
 export function withCount(count: number, singular: string, plural?: string): string {
   return `${count} ${pluralWord(count, singular, plural)}`
 }
+
+/** shiftMonth("2026-01", -1) → "2025-12" */
+export function shiftMonth(month: string, delta: number): string {
+  const [year, monthIndex] = month.split('-').map(Number)
+  const shifted = new Date(year, monthIndex - 1 + delta, 1)
+  return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, '0')}`
+}

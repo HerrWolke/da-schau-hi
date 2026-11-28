@@ -4,7 +4,6 @@
       "id": "challenge-collector",
       "title": "Challenge Collector",
       "description": "Complete monthly challenges",
-      "icon": "🏅",
       "metric": "totalCompleted",
       "tiers": [
         1,
@@ -16,7 +15,6 @@
       "id": "stammgast-streak",
       "title": "Stammgast Streak",
       "description": "Complete at least one challenge every month in a row",
-      "icon": "🔥",
       "metric": "monthlyStreak",
       "tiers": [
         1,
@@ -28,7 +26,6 @@
       "id": "hat-trick",
       "title": "Hat-Trick Month",
       "description": "Complete several challenges in a single month",
-      "icon": "🎩",
       "metric": "maxInOneMonth",
       "tiers": [
         1,
@@ -40,7 +37,6 @@
       "id": "kindl-kingmaker",
       "title": "Kindl Kingmaker",
       "description": "Hand out Münchner Kindl tokens to spots you loved",
-      "icon": "👑",
       "metric": "kindlKingmaker",
       "tiers": [
         1,
