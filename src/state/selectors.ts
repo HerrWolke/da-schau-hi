@@ -47,9 +47,14 @@ export function pickableChallenges(state: AppState): Challenge[] {
   return offeredChallenges(state).filter((challenge) => !picked.has(challenge.id))
 }
 
-export function canPickUpMore(state: AppState): boolean {
+/** Onboarding is over and fewer than the maximum challenges are still unfinished. */
+export function hasFreeSlot(state: AppState): boolean {
   const inProgress = activeChallenges(state).filter((active) => !active.completed).length
-  return state.picks.length > 0 && inProgress < MAX_IN_PROGRESS && pickableChallenges(state).length > 0
+  return state.picks.length > 0 && inProgress < MAX_IN_PROGRESS
+}
+
+export function canPickUpMore(state: AppState): boolean {
+  return hasFreeSlot(state) && pickableChallenges(state).length > 0
 }
 
 export function kindlTokens(visitedCount: number): number {

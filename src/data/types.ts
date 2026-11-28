@@ -10,11 +10,17 @@ export interface Spot {
   hint: string
 }
 
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter'
+
 export interface Challenge {
   id: string
   /** "YYYY-MM", or "evergreen" for every month. */
   month: string
   category: string
+  /** Vibes for Explore filters and search, e.g. "Cafés", "Views". */
+  tags?: string[]
+  /** Evergreen challenges that only make sense in some seasons; dated ones derive it from their month. */
+  seasons?: Season[]
   title: string
   subtitle: string
   dataSource: string

@@ -1,29 +1,19 @@
 import type { ReactNode } from 'react'
-import { Check } from 'lucide-react'
-import { Pictogram } from '@/components/Pictogram'
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
-import type { Challenge } from '@/data'
-import { monthLabel, withCount } from '@/lib/format'
+import { withCount } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import {
-  challengeMatches,
-  filterCount,
-  noFilters,
-  timeframeOf,
-  timeframes,
-  toggled,
-  type ExploreFilters,
-  type Timeframe,
-} from './filters'
+import { filterCount, noFilters, seasons, toggled, type ExploreFilters } from './filters'
 
 interface FilterSheetProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   filters: ExploreFilters
   onFiltersChange: (filters: ExploreFilters) => void
-  challenges: Challenge[]
   districts: string[]
+  vibes: string[]
+  /** Earliest and latest month a dated challenge ran in. */
+  monthBounds: { min: string; max: string }
   resultCount: number
 }
 
@@ -32,24 +22,12 @@ export function FilterSheet({
   onOpenChange,
   filters,
   onFiltersChange,
-  challenges,
   districts,
+  vibes,
+  monthBounds,
   resultCount,
 }: FilterSheetProps) {
-  const listedChallenges = challenges.filter((challenge) =>
-    challengeMatches(challenge, { ...filters, challengeIds: [] }),
-  )
-
-  function toggleTimeframe(timeframe: Timeframe) {
-    const nextTimeframes = toggled(filters.timeframes, timeframe)
-    const stillListed = (challengeId: string) =>
-      challenges.some(
-        (challenge) =>
-          challenge.id === challengeId &&
-          (nextTimeframes.length === 0 || nextTimeframes.includes(timeframeOf(challenge))),
-      )
-    onFiltersChange({ ...filters, timeframes: nextTimeframes, challengeIds: filters.challengeIds.filter(stillListed) })
-  }
+  const hasRange = filters.fromMonth !== '' || filters.toMonth !== ''
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange} showSwipeHandle>
@@ -59,7 +37,7 @@ export function FilterSheet({
           {filterCount(filters) > 0 && (
             <button
               type="button"
-              onClick={() => onFiltersChange(noFilters)}
+              onClick={() => onFiltersChange({ ...noFilters, premiseId: filters.premiseId })}
               className="-my-2 py-2 text-sm font-semibold text-brand"
             >
               Clear all
@@ -68,48 +46,61 @@ export function FilterSheet({
         </DrawerHeader>
 
         <div className="min-h-0 flex-1 space-y-section overflow-y-auto px-page pt-4 pb-6">
-          <FilterGroup title="When">
-            <div className="flex flex-wrap gap-2">
-              {timeframes.map((timeframe) => (
-                <TogglePill
-                  key={timeframe.id}
-                  pressed={filters.timeframes.includes(timeframe.id)}
-                  onClick={() => toggleTimeframe(timeframe.id)}
+          <FilterGroup title="Vibe">
+            <PillRow
+              options={vibes.map((vibe) => ({ id: vibe, label: vibe }))}
+              selected={filters.vibes}
+              onToggle={(vibe) => onFiltersChange({ ...filters, vibes: toggled(filters.vibes, vibe) })}
+            />
+          </FilterGroup>
+
+          <FilterGroup title="Season">
+            <PillRow
+              options={seasons}
+              selected={filters.seasons}
+              onToggle={(season) => onFiltersChange({ ...filters, seasons: toggled(filters.seasons, season) })}
+            />
+          </FilterGroup>
+
+          <FilterGroup
+            title="Month range"
+            action={
+              hasRange && (
+                <button
+                  type="button"
+                  onClick={() => onFiltersChange({ ...filters, fromMonth: '', toMonth: '' })}
+                  className="-my-2 py-2 text-sm font-semibold text-brand"
                 >
-                  {timeframe.label}
-                </TogglePill>
-              ))}
+                  Reset
+                </button>
+              )
+            }
+          >
+            <div className="flex gap-3">
+              <MonthField
+                label="From"
+                value={filters.fromMonth}
+                min={monthBounds.min}
+                max={filters.toMonth || monthBounds.max}
+                onChange={(fromMonth) => onFiltersChange({ ...filters, fromMonth })}
+              />
+              <MonthField
+                label="To"
+                value={filters.toMonth}
+                min={filters.fromMonth || monthBounds.min}
+                max={monthBounds.max}
+                onChange={(toMonth) => onFiltersChange({ ...filters, toMonth })}
+              />
             </div>
+            <p className="mt-2 text-sm text-muted">Year-round challenges are always included.</p>
           </FilterGroup>
 
           <FilterGroup title="District">
-            <div className="flex flex-wrap gap-2">
-              {districts.map((district) => (
-                <TogglePill
-                  key={district}
-                  pressed={filters.districts.includes(district)}
-                  onClick={() => onFiltersChange({ ...filters, districts: toggled(filters.districts, district) })}
-                >
-                  {district}
-                </TogglePill>
-              ))}
-            </div>
-          </FilterGroup>
-
-          <FilterGroup title="Challenge">
-            <ul className="row-list">
-              {listedChallenges.map((challenge) => (
-                <li key={challenge.id}>
-                  <ChallengeOption
-                    challenge={challenge}
-                    checked={filters.challengeIds.includes(challenge.id)}
-                    onToggle={() =>
-                      onFiltersChange({ ...filters, challengeIds: toggled(filters.challengeIds, challenge.id) })
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
+            <PillRow
+              options={districts.map((district) => ({ id: district, label: district }))}
+              selected={filters.districts}
+              onToggle={(district) => onFiltersChange({ ...filters, districts: toggled(filters.districts, district) })}
+            />
           </FilterGroup>
         </div>
 
@@ -123,54 +114,74 @@ export function FilterSheet({
   )
 }
 
-function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
+function FilterGroup({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section>
-      <h3 className="mb-2.5 font-display text-base">{title}</h3>
+      <div className="mb-2.5 flex items-baseline justify-between">
+        <h3 className="font-display text-base">{title}</h3>
+        {action}
+      </div>
       {children}
     </section>
   )
 }
 
-export function TogglePill({ pressed, onClick, children }: { pressed: boolean; onClick: () => void; children: ReactNode }) {
+function PillRow<Id extends string>({
+  options,
+  selected,
+  onToggle,
+}: {
+  options: { id: Id; label: string }[]
+  selected: Id[]
+  onToggle: (id: Id) => void
+}) {
   return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={cn(
-        'rounded-pill border px-3.5 py-2 text-sm font-semibold transition-colors',
-        pressed ? 'border-brand bg-brand text-on-brand' : 'border-subtle bg-surface text-foreground',
-      )}
-    >
-      {children}
-    </button>
+    <div className="flex flex-wrap gap-2">
+      {options.map((option) => {
+        const pressed = selected.includes(option.id)
+        return (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={pressed}
+            onClick={() => onToggle(option.id)}
+            className={cn(
+              'rounded-pill border px-3.5 py-2 text-sm font-semibold transition-colors',
+              pressed ? 'border-brand bg-brand text-on-brand' : 'border-subtle bg-surface text-foreground',
+            )}
+          >
+            {option.label}
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
-function ChallengeOption({ challenge, checked, onToggle }: { challenge: Challenge; checked: boolean; onToggle: () => void }) {
-  const when = challenge.month === 'evergreen' ? 'Every month' : monthLabel(challenge.month)
+function MonthField({
+  label,
+  value,
+  min,
+  max,
+  onChange,
+}: {
+  label: string
+  value: string
+  min: string
+  max: string
+  onChange: (month: string) => void
+}) {
   return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={checked}
-      onClick={onToggle}
-      className="tap-row flex items-center gap-3 py-3"
-    >
-      <Pictogram category={challenge.category} className="size-6 shrink-0 text-brand" />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate leading-snug font-semibold">{challenge.title}</span>
-        <span className="block text-sm text-muted">{when}</span>
-      </span>
-      <span
-        className={cn(
-          'flex size-6 shrink-0 items-center justify-center rounded-control border-2',
-          checked ? 'border-brand bg-brand text-on-brand' : 'border-subtle',
-        )}
-      >
-        {checked && <Check className="size-4" strokeWidth={3} />}
-      </span>
-    </button>
+    <label className="min-w-0 flex-1">
+      <span className="mb-1 block text-sm text-muted">{label}</span>
+      <input
+        type="month"
+        value={value}
+        min={min}
+        max={max}
+        onChange={(event) => onChange(event.target.value)}
+        className="h-11 w-full rounded-control border border-subtle bg-surface px-3 text-base text-foreground"
+      />
+    </label>
   )
 }

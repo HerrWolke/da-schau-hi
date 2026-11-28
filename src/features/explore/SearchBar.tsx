@@ -18,8 +18,8 @@ export function SearchBar({ query, onQueryChange, activeFilters, onOpenFilters }
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
-          placeholder="Spot, district or challenge"
-          aria-label="Search spots, districts and challenges"
+          placeholder="Vibe, challenge, district or spot"
+          aria-label="Search by vibe, challenge, district or spot"
           className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (

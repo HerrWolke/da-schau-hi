@@ -1,36 +1,44 @@
 import { Map as MapIcon } from 'lucide-react'
 import { KindlIcon } from '@/components/KindlIcon'
 import { Pictogram } from '@/components/Pictogram'
-import { buttonVariants } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
-import { monthLabel, withCount } from '@/lib/format'
+import { withCount } from '@/lib/format'
 import { mapsLinkTarget, mapsUrl } from '@/lib/maps'
 import { useApp } from '@/state/context'
-import { timeframeOf } from './filters'
-import { KindlShareRing } from './KindlShareRing'
 import { gaveKindl, MIN_VISITS_TO_RANK, type SpotStanding } from './leaderboard'
+import { RankBadge } from './StandingRow'
+import { kindlVotesCopy } from './votes'
 
 interface SpotSheetProps {
   standing: SpotStanding | null
   open: boolean
   onOpenChange: (open: boolean) => void
+  onOpenPremise: (challengeId: string) => void
 }
 
-export function SpotSheet({ standing, open, onOpenChange }: SpotSheetProps) {
+export function SpotSheet({ standing, open, onOpenChange, onOpenPremise }: SpotSheetProps) {
   return (
     <Drawer open={open} onOpenChange={onOpenChange} showSwipeHandle>
       <DrawerContent className="mx-auto max-w-content rounded-t-sheet">
-        {standing && <SpotDetail standing={standing} />}
+        {standing && (
+          <SpotDetail
+            standing={standing}
+            onOpenPremise={(challengeId) => {
+              onOpenChange(false)
+              onOpenPremise(challengeId)
+            }}
+          />
+        )}
       </DrawerContent>
     </Drawer>
   )
 }
 
-function SpotDetail({ standing }: { standing: SpotStanding }) {
+function SpotDetail({ standing, onOpenPremise }: { standing: SpotStanding; onOpenPremise: (challengeId: string) => void }) {
   const { state } = useApp()
   const { spot, challenge } = standing
   const yourKindl = gaveKindl(state.communitySubmissions, challenge.id, spot.id)
-  const ranThen = timeframeOf(challenge) === 'past' ? ` (ran in ${monthLabel(challenge.month)})` : ''
 
   return (
     <div className="overflow-y-auto px-page pb-[calc(1rem+env(safe-area-inset-bottom))]">
@@ -38,42 +46,52 @@ function SpotDetail({ standing }: { standing: SpotStanding }) {
         <DrawerTitle className="font-display text-2xl leading-tight">{spot.name}</DrawerTitle>
         <DrawerDescription className="text-[15px] text-muted">{spot.district}</DrawerDescription>
       </DrawerHeader>
-
-      <p className="mt-3 flex items-center gap-2 text-sm font-semibold">
-        <Pictogram category={challenge.category} className="size-5 shrink-0 text-brand" />
-        <span>
-          {challenge.title}
-          <span className="font-normal text-muted">{ranThen}</span>
-        </span>
-      </p>
       <p className="mt-3 text-[15px]">{spot.hint}</p>
 
-      <div className="mt-section flex items-center gap-4 border-y border-subtle py-4">
-        <KindlShareRing standing={standing} size={96} stroke={8} numberClassName="text-xl" />
-        <div className="min-w-0 text-sm">
+      <div className="mt-section rounded-card bg-surface-muted p-card">
+        <p className="flex items-center gap-2 font-semibold">
+          <Pictogram category={challenge.category} className="size-5 shrink-0 text-brand" />
+          {challenge.title}
+        </p>
+        <p className="mt-1 text-sm text-muted">{challenge.subtitle}</p>
+
+        <div className="mt-4 flex items-center gap-3">
           {standing.ranked ? (
             <>
-              <p className="font-display text-lg leading-tight">
-                {standing.kindls} of {standing.totalVisits} visitors gave it a Kindl
-              </p>
-              <p className="mt-1 text-muted">Ranked by Kindl share, not crowd size.</p>
+              <RankBadge rank={standing.premiseRank} className="size-12 text-2xl" />
+              <div className="min-w-0 text-sm">
+                <p className="font-display text-lg leading-tight">#{standing.premiseRank} in this challenge</p>
+                <p className="mt-0.5 flex items-center gap-1.5">
+                  <KindlIcon className="size-4 shrink-0 text-reward" />
+                  {kindlVotesCopy(standing)}
+                </p>
+              </div>
             </>
           ) : (
-            <>
+            <div className="text-sm">
               <p className="font-display text-lg leading-tight">Not rated yet</p>
-              <p className="mt-1 text-muted">
-                A spot needs {MIN_VISITS_TO_RANK} visits before its Kindl share counts. This one has{' '}
-                {withCount(standing.totalVisits, 'visit')} so far.
+              <p className="mt-0.5 text-muted">
+                A spot gets a rank after {MIN_VISITS_TO_RANK} visits. This one has {withCount(standing.totalVisits, 'visit')}{' '}
+                so far.
               </p>
-            </>
-          )}
-          {yourKindl && (
-            <p className="mt-2 flex items-center gap-1.5 font-semibold">
-              <KindlIcon className="size-4 text-reward" />
-              You gave it a Kindl
-            </p>
+            </div>
           )}
         </div>
+        {standing.ranked && (
+          <p className="mt-3 text-sm text-muted">
+            Explorers get one Kindl for every three spots they visit, so winning over even one visitor in three makes a
+            spot a favourite.
+          </p>
+        )}
+        {yourKindl && (
+          <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold">
+            <KindlIcon className="size-4 text-reward" />
+            You gave it a Kindl
+          </p>
+        )}
+        <Button variant="ghost" className="mt-2 -ml-2 h-10 px-2 text-[15px] font-semibold text-brand" onClick={() => onOpenPremise(challenge.id)}>
+          See the whole challenge
+        </Button>
       </div>
 
       <a

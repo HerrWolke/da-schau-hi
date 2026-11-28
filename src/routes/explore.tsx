@@ -1,62 +1,73 @@
 import { useMemo, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { archivedChallenges } from '@/data'
+import { archivedChallenges, CURRENT_MONTH, getChallenge, type Challenge } from '@/data'
 import { Button } from '@/components/ui/button'
 import { ActiveFilters } from '@/features/explore/ActiveFilters'
 import { Favourites } from '@/features/explore/Favourites'
 import { FilterSheet } from '@/features/explore/FilterSheet'
 import {
   challengeMatches,
+  datedMonths,
   districtsOf,
   explorableChallenges,
   filterCount,
+  isNarrowed,
   noFilters,
+  premiseHasVibe,
+  premiseMatchesSearch,
   searchText,
   standingMatches,
+  vibesOf,
+  type ExploreFilters,
 } from '@/features/explore/filters'
-import { spotStandings, type SpotStanding } from '@/features/explore/leaderboard'
-import { PastChallenges } from '@/features/explore/PastChallenges'
+import { MIN_VISITS_TO_RANK, spotStandings, type SpotStanding } from '@/features/explore/leaderboard'
+import { PremiseList } from '@/features/explore/PremiseCard'
 import { SearchBar } from '@/features/explore/SearchBar'
 import { SpotSheet } from '@/features/explore/SpotSheet'
+import { monthName } from '@/lib/format'
 import { useApp } from '@/state/context'
-import { offeredChallenges } from '@/state/selectors'
 
 export const Route = createFileRoute('/explore')({
   component: ExplorePage,
 })
 
-const RECOMMENDED_PER_CHALLENGE = 3
-
 function ExplorePage() {
   const { state } = useApp()
   const [query, setQuery] = useState('')
-  const [filters, setFilters] = useState(noFilters)
+  const [filters, setFilters] = useState<ExploreFilters>(noFilters)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [selectedSpot, setSelectedSpot] = useState<SpotStanding | null>(null)
   const [spotOpen, setSpotOpen] = useState(false)
 
   const challenges = useMemo(() => explorableChallenges(), [])
-  const districts = useMemo(() => districtsOf(challenges), [challenges])
   const standings = useMemo(
     () => spotStandings(state.communitySubmissions, challenges),
     [state.communitySubmissions, challenges],
   )
+  const districts = useMemo(() => districtsOf(challenges), [challenges])
+  const vibes = useMemo(() => vibesOf(challenges, standings), [challenges, standings])
+  const months = datedMonths(challenges)
 
   const search = searchText(query)
-  const narrowed = search !== '' || filters.districts.length > 0
+  const narrowed = isNarrowed(filters, search)
+  const focused = filters.premiseId ? getChallenge(filters.premiseId) : undefined
   const matching = standings.filter(
     (standing) => (standing.ranked || narrowed) && standingMatches(standing, filters, search),
   )
+  const ratedOf = (challengeId: string) =>
+    standings.filter((standing) => standing.ranked && standing.challenge.id === challengeId)
 
-  const offeredIds = new Set(offeredChallenges(state).map((challenge) => challenge.id))
-  const favourites = matching.filter((standing) => offeredIds.has(standing.challenge.id))
-  const pastGroups = archivedChallenges()
-    .filter((challenge) => challengeMatches(challenge, filters))
-    .flatMap((challenge) => {
-      const spots = matching.filter((standing) => standing.challenge.id === challenge.id)
-      if (narrowed && spots.length === 0) return []
-      return [{ challenge, recommended: spots.slice(0, RECOMMENDED_PER_CHALLENGE) }]
-    })
+  let premises: Challenge[] = []
+  if (focused) premises = [focused]
+  else if (search || filters.vibes.length > 0) {
+    premises = challenges.filter(
+      (challenge) =>
+        challengeMatches(challenge, filters) &&
+        premiseHasVibe(challenge, filters.vibes) &&
+        (!search || premiseMatchesSearch(challenge, search)) &&
+        (filters.districts.length === 0 || matching.some((standing) => standing.challenge.id === challenge.id)),
+    )
+  }
   const resultsKey = JSON.stringify([search, filters])
 
   function openSpot(standing: SpotStanding) {
@@ -64,9 +75,10 @@ function ExplorePage() {
     setSpotOpen(true)
   }
 
-  function clearAll() {
+  function openPremise(challengeId: string) {
     setQuery('')
-    setFilters(noFilters)
+    setFilters({ ...noFilters, premiseId: challengeId })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -82,23 +94,54 @@ function ExplorePage() {
         <ActiveFilters filters={filters} onFiltersChange={setFilters} />
       </div>
 
-      {favourites.length === 0 && pastGroups.length === 0 ? (
+      {matching.length === 0 && premises.length === 0 ? (
         <div className="py-8 text-center">
           <p className="font-display text-lg">Nothing matches{query ? ` “${query.trim()}”` : ' these filters'}</p>
-          <p className="mt-1 text-sm text-muted">Try another name or district, or loosen the filters.</p>
-          <Button variant="secondary" className="mt-4 h-10 px-4" onClick={clearAll}>
+          <p className="mt-1 text-sm text-muted">Try a vibe like views or cafés, a district, or loosen the filters.</p>
+          <Button
+            variant="secondary"
+            className="mt-4 h-10 px-4"
+            onClick={() => {
+              setQuery('')
+              setFilters(noFilters)
+            }}
+          >
             Clear search and filters
           </Button>
         </div>
       ) : (
         <>
-          <Favourites key={`favourites:${resultsKey}`} standings={favourites} onOpenSpot={openSpot} />
-          <PastChallenges
-            key={`past:${resultsKey}`}
-            groups={pastGroups}
-            ranked={!narrowed}
-            onOpenSpot={openSpot}
+          <PremiseList
+            key={`premises:${resultsKey}`}
+            title={focused ? undefined : 'Challenges'}
+            challenges={premises}
+            ratedOf={ratedOf}
+            focused={focused !== undefined}
+            onOpenPremise={openPremise}
           />
+          <Favourites
+            key={`spots:${resultsKey}`}
+            title={focused ? 'Ranked by Munich locals' : narrowed ? 'Spots' : 'Munich’s favourites'}
+            intro={
+              narrowed
+                ? undefined
+                : `Ranked by how many visitors handed one of their few Kindl to a spot, not by crowd size. A spot needs ${MIN_VISITS_TO_RANK} visits to be rated.`
+            }
+            standings={matching}
+            showPremise={!focused}
+            onOpenSpot={openSpot}
+            onOpenPremise={openPremise}
+          />
+          {!narrowed && (
+            <PremiseList
+              title="Past challenges"
+              intro={`Missed one? Bring it back for ${monthName(CURRENT_MONTH)}.`}
+              challenges={archivedChallenges()}
+              ratedOf={ratedOf}
+              focused={false}
+              onOpenPremise={openPremise}
+            />
+          )}
         </>
       )}
 
@@ -107,11 +150,12 @@ function ExplorePage() {
         onOpenChange={setFiltersOpen}
         filters={filters}
         onFiltersChange={setFilters}
-        challenges={challenges}
         districts={districts}
+        vibes={vibes}
+        monthBounds={{ min: months[0] ?? CURRENT_MONTH, max: CURRENT_MONTH }}
         resultCount={matching.length}
       />
-      <SpotSheet standing={selectedSpot} open={spotOpen} onOpenChange={setSpotOpen} />
+      <SpotSheet standing={selectedSpot} open={spotOpen} onOpenChange={setSpotOpen} onOpenPremise={openPremise} />
     </div>
   )
 }

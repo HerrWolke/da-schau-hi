@@ -15,6 +15,10 @@ export interface SpotStanding {
   kindls: number
   kindlShare: number
   ranked: boolean
+  /** Position among the rated spots of the same challenge. */
+  premiseRank?: number
+  /** Rated, fewer visitors than most, yet a higher Kindl share than most. */
+  hiddenGem: boolean
 }
 
 const spotKey = (challengeId: string, spotId: string) => `${challengeId}:${spotId}`
@@ -40,10 +44,15 @@ function byStanding(first: SpotStanding, second: SpotStanding): number {
   return shareDifference || second.totalVisits - first.totalVisits
 }
 
+const median = (values: number[]) => {
+  const sorted = [...values].sort((first, second) => first - second)
+  return sorted[Math.floor(sorted.length / 2)] ?? 0
+}
+
 /** Rated spots first, by the share of visits that earned a Kindl, so small gems can beat the crowded classics. */
 export function spotStandings(submissions: CommunitySubmission[], challenges: Challenge[]): SpotStanding[] {
   const totals = communityTotals(submissions)
-  return challenges
+  const standings: SpotStanding[] = challenges
     .flatMap((challenge) =>
       challenge.spots.map((spot) => {
         const total = totals.get(spotKey(challenge.id, spot.id))
@@ -56,10 +65,23 @@ export function spotStandings(submissions: CommunitySubmission[], challenges: Ch
           kindls,
           kindlShare: totalVisits > 0 ? kindls / totalVisits : 0,
           ranked: totalVisits >= MIN_VISITS_TO_RANK,
+          hiddenGem: false,
         }
       }),
     )
     .sort(byStanding)
+
+  const rated = standings.filter((standing) => standing.ranked)
+  const typicalVisits = median(rated.map((standing) => standing.totalVisits))
+  const typicalShare = median(rated.map((standing) => standing.kindlShare))
+  const ratedPerChallenge = new Map<string, number>()
+  for (const standing of rated) {
+    const rank = (ratedPerChallenge.get(standing.challenge.id) ?? 0) + 1
+    ratedPerChallenge.set(standing.challenge.id, rank)
+    standing.premiseRank = rank
+    standing.hiddenGem = standing.totalVisits < typicalVisits && standing.kindlShare >= typicalShare
+  }
+  return standings
 }
 
 export function gaveKindl(submissions: CommunitySubmission[], challengeId: string, spotId: string): boolean {
