@@ -1,0 +1,30 @@
+[
+  { "challengeId": "christkindlmarkt-hopper", "spotId": "xmas-pink", "totalVisits": 100, "kindls": 30 },
+  { "challengeId": "christkindlmarkt-hopper", "spotId": "xmas-marienplatz", "totalVisits": 200, "kindls": 50 },
+  { "challengeId": "christkindlmarkt-hopper", "spotId": "xmas-mittelalter", "totalVisits": 80, "kindls": 22 },
+  { "challengeId": "christkindlmarkt-hopper", "spotId": "xmas-tollwood", "totalVisits": 150, "kindls": 33 },
+  { "challengeId": "christkindlmarkt-hopper", "spotId": "xmas-chinaturm", "totalVisits": 60, "kindls": 13 },
+  { "challengeId": "christkindlmarkt-hopper", "spotId": "xmas-haidhausen", "totalVisits": 3, "kindls": 2 },
+
+  { "challengeId": "wirtshaus-classics", "spotId": "wh-augustiner-braeustuben", "totalVisits": 90, "kindls": 31 },
+  { "challengeId": "wirtshaus-classics", "spotId": "wh-hofbraeuhaus", "totalVisits": 240, "kindls": 36 },
+  { "challengeId": "wirtshaus-classics", "spotId": "wh-schneider", "totalVisits": 70, "kindls": 19 },
+  { "challengeId": "wirtshaus-classics", "spotId": "wh-wirtshaus-au", "totalVisits": 40, "kindls": 14 },
+  { "challengeId": "wirtshaus-classics", "spotId": "wh-andechser", "totalVisits": 55, "kindls": 12 },
+
+  { "challengeId": "sonntagsmuseen", "spotId": "mus-brandhorst", "totalVisits": 64, "kindls": 21 },
+  { "challengeId": "sonntagsmuseen", "spotId": "mus-alte-pinakothek", "totalVisits": 110, "kindls": 29 },
+  { "challengeId": "sonntagsmuseen", "spotId": "mus-lenbachhaus", "totalVisits": 75, "kindls": 24 },
+  { "challengeId": "sonntagsmuseen", "spotId": "mus-nationalmuseum", "totalVisits": 30, "kindls": 11 },
+  { "challengeId": "sonntagsmuseen", "spotId": "mus-glyptothek", "totalVisits": 4, "kindls": 3 },
+
+  { "challengeId": "winter-viewpoints", "spotId": "view-olympiaberg", "totalVisits": 85, "kindls": 27 },
+  { "challengeId": "winter-viewpoints", "spotId": "view-monopteros", "totalVisits": 130, "kindls": 30 },
+  { "challengeId": "winter-viewpoints", "spotId": "view-alter-peter", "totalVisits": 95, "kindls": 34 },
+  { "challengeId": "winter-viewpoints", "spotId": "view-friedensengel", "totalVisits": 45, "kindls": 9 },
+
+  { "challengeId": "kaffee-kuchen", "spotId": "cafe-kreutzkamm", "totalVisits": 58, "kindls": 23 },
+  { "challengeId": "kaffee-kuchen", "spotId": "cafe-frischhut", "totalVisits": 120, "kindls": 36 },
+  { "challengeId": "kaffee-kuchen", "spotId": "cafe-luitpold", "totalVisits": 66, "kindls": 15 },
+  { "challengeId": "kaffee-kuchen", "spotId": "cafe-tambosi", "totalVisits": 40, "kindls": 8 }
+]

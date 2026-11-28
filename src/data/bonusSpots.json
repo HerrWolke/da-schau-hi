@@ -1,0 +1,66 @@
+[
+  {
+    "id": "bonus-tum-garching",
+    "name": "TUM Campus Garching (HackaTUM)",
+    "district": "Garching",
+    "lat": 48.2624,
+    "lng": 11.6680,
+    "radiusM": 30
+  },
+  {
+    "id": "bonus-allianz-arena",
+    "name": "Allianz Arena",
+    "district": "Fröttmaning",
+    "lat": 48.2188,
+    "lng": 11.6247,
+    "radiusM": 30
+  },
+  {
+    "id": "bonus-bmw-welt",
+    "name": "BMW Welt",
+    "district": "Milbertshofen",
+    "lat": 48.1772,
+    "lng": 11.5562,
+    "radiusM": 30
+  },
+  {
+    "id": "bonus-viktualienmarkt",
+    "name": "Viktualienmarkt",
+    "district": "Altstadt",
+    "lat": 48.1351,
+    "lng": 11.5762,
+    "radiusM": 30
+  },
+  {
+    "id": "bonus-eisbach",
+    "name": "Eisbach Surf Wave",
+    "district": "Lehel",
+    "lat": 48.1434,
+    "lng": 11.5878,
+    "radiusM": 30
+  },
+  {
+    "id": "bonus-nymphenburg",
+    "name": "Schloss Nymphenburg",
+    "district": "Nymphenburg",
+    "lat": 48.1583,
+    "lng": 11.5033,
+    "radiusM": 30
+  },
+  {
+    "id": "bonus-deutsches-museum",
+    "name": "Deutsches Museum",
+    "district": "Isarvorstadt",
+    "lat": 48.1299,
+    "lng": 11.5834,
+    "radiusM": 30
+  },
+  {
+    "id": "bonus-feldherrnhalle",
+    "name": "Feldherrnhalle",
+    "district": "Altstadt",
+    "lat": 48.1419,
+    "lng": 11.5770,
+    "radiusM": 30
+  }
+]

@@ -1,0 +1,100 @@
+{
+  "badges": [
+    {
+      "id": "challenge-collector",
+      "title": "Challenge Collector",
+      "description": "Complete monthly challenges",
+      "icon": "🏅",
+      "metric": "totalCompleted",
+      "tiers": [
+        1,
+        5,
+        15
+      ]
+    },
+    {
+      "id": "stammgast-streak",
+      "title": "Stammgast Streak",
+      "description": "Complete at least one challenge every month in a row",
+      "icon": "🔥",
+      "metric": "monthlyStreak",
+      "tiers": [
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "hat-trick",
+      "title": "Hat-Trick Month",
+      "description": "Complete several challenges in a single month",
+      "icon": "🎩",
+      "metric": "maxInOneMonth",
+      "tiers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "kindl-kingmaker",
+      "title": "Kindl Kingmaker",
+      "description": "Hand out Münchner Kindl tokens to spots you loved",
+      "icon": "👑",
+      "metric": "kindlKingmaker",
+      "tiers": [
+        1,
+        5,
+        15
+      ]
+    }
+  ],
+  "seedHistory": [
+    {
+      "month": "2026-09",
+      "completed": [
+        {
+          "title": "Biergarten Season Finale"
+        },
+        {
+          "title": "Isar Riverside Walks"
+        }
+      ],
+      "totalVisits": 7,
+      "placesDiscovered": 2,
+      "kindlsGiven": 2,
+      "highlight": "Last sunny Maß at the Hirschgarten"
+    },
+    {
+      "month": "2026-10",
+      "completed": [
+        {
+          "title": "Golden Autumn Parks"
+        },
+        {
+          "title": "Bakery Breakfast Tour"
+        }
+      ],
+      "totalVisits": 8,
+      "placesDiscovered": 1,
+      "kindlsGiven": 2,
+      "highlight": "Foggy morning in the Westpark"
+    },
+    {
+      "month": "2026-11",
+      "completed": [
+        {
+          "challengeId": "kaffee-kuchen",
+          "title": "Kaffee & Kuchen Classics"
+        },
+        {
+          "title": "Hidden Courtyards"
+        }
+      ],
+      "totalVisits": 9,
+      "placesDiscovered": 3,
+      "kindlsGiven": 3,
+      "highlight": "Baumkuchen at Kreutzkamm on a rainy Sunday"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "christkindlmarkt-hopper",
+    "month": "2026-12",
+    "category": "Seasonal",
+    "title": "Christkindlmarkt Hopper",
+    "subtitle": "Warm up with Glühwein at three different Christmas markets",
+    "dataSource": "muenchen.de · Weihnachtsmärkte 2026",
+    "targetVisits": 3,
+    "spots": [
+      { "id": "xmas-marienplatz", "name": "Christkindlmarkt am Marienplatz", "district": "Altstadt", "lat": 48.1374, "lng": 11.5755, "radiusM": 25, "hint": "The classic under the Rathaus tower: go before 5pm to beat the crowds." },
+      { "id": "xmas-mittelalter", "name": "Mittelaltermarkt Wittelsbacherplatz", "district": "Maxvorstadt", "lat": 48.1426, "lng": 11.5766, "radiusM": 25, "hint": "Medieval market with fire pits and mead in clay cups." },
+      { "id": "xmas-pink", "name": "Pink Christmas Stephansplatz", "district": "Glockenbachviertel", "lat": 48.1340, "lng": 11.5690, "radiusM": 25, "hint": "Munich's queer Christmas market: the best playlist in town." },
+      { "id": "xmas-chinaturm", "name": "Weihnachtsmarkt am Chinesischen Turm", "district": "Englischer Garten", "lat": 48.1527, "lng": 11.5920, "radiusM": 25, "hint": "Fairy lights in the park and a curling lane next to the tower." },
+      { "id": "xmas-tollwood", "name": "Tollwood Winterfestival", "district": "Theresienwiese", "lat": 48.1310, "lng": 11.5490, "radiusM": 25, "hint": "Organic food tents, circus shows and handcrafted gifts." },
+      { "id": "xmas-residenz", "name": "Weihnachtsdorf im Kaiserhof der Residenz", "district": "Altstadt", "lat": 48.1410, "lng": 11.5785, "radiusM": 25, "hint": "Cozy village inside the palace courtyard, with a nativity scene." },
+      { "id": "xmas-haidhausen", "name": "Haidhauser Weihnachtsmarkt", "district": "Haidhausen", "lat": 48.1290, "lng": 11.5960, "radiusM": 25, "hint": "Neighbourhood market at Weißenburger Platz, loved by locals." },
+      { "id": "xmas-schwabing", "name": "Schwabinger Weihnachtsmarkt", "district": "Schwabing", "lat": 48.1617, "lng": 11.5862, "radiusM": 25, "hint": "Art stalls at Münchner Freiheit: pick up a gift from a local artist." }
+    ]
+  },
+  {
+    "id": "wirtshaus-classics",
+    "month": "evergreen",
+    "category": "Food & Drink",
+    "title": "Wirtshaus Classics",
+    "subtitle": "Schweinsbraten, Knödel and a Helles in Munich's historic taverns",
+    "dataSource": "Bayerischer Brauerbund · Traditionswirtshäuser",
+    "targetVisits": 3,
+    "spots": [
+      { "id": "wh-augustiner-braeustuben", "name": "Augustiner Bräustuben", "district": "Schwanthalerhöhe", "lat": 48.1395, "lng": 11.5420, "radiusM": 25, "hint": "Next to the brewery's horse stables. Order the Haxn." },
+      { "id": "wh-hofbraeuhaus", "name": "Hofbräuhaus am Platzl", "district": "Altstadt", "lat": 48.1376, "lng": 11.5799, "radiusM": 25, "hint": "Touristy, yes, but the Stammtisch regulars are the real show." },
+      { "id": "wh-schneider", "name": "Schneider Bräuhaus", "district": "Altstadt", "lat": 48.1361, "lng": 11.5786, "radiusM": 25, "hint": "Home of the Weißwurst breakfast. Before noon, of course." },
+      { "id": "wh-andechser", "name": "Andechser am Dom", "district": "Altstadt", "lat": 48.1383, "lng": 11.5739, "radiusM": 25, "hint": "Monastery beer right behind the Frauenkirche." },
+      { "id": "wh-wirtshaus-au", "name": "Wirtshaus in der Au", "district": "Au", "lat": 48.1290, "lng": 11.5880, "radiusM": 25, "hint": "Famous for its Knödel: there's a whole menu of them." },
+      { "id": "wh-loewenbraeukeller", "name": "Löwenbräukeller", "district": "Maxvorstadt", "lat": 48.1497, "lng": 11.5576, "radiusM": 25, "hint": "Look for the lion on the tower at Stiglmaierplatz." },
+      { "id": "wh-nockherberg", "name": "Paulaner am Nockherberg", "district": "Au", "lat": 48.1225, "lng": 11.5850, "radiusM": 25, "hint": "Where Starkbier season kicks off every spring." },
+      { "id": "wh-augustiner-keller", "name": "Augustiner-Keller", "district": "Maxvorstadt", "lat": 48.1446, "lng": 11.5510, "radiusM": 25, "hint": "Wood-panelled cellar rooms for winter, beer garden for summer." }
+    ]
+  },
+  {
+    "id": "sonntagsmuseen",
+    "month": "evergreen",
+    "category": "Culture",
+    "title": "Sunday Museum Sprint",
+    "subtitle": "€1 Sundays: see three museums for less than a Breze",
+    "dataSource": "Bayerische Staatsgemäldesammlungen · Sonntagseintritt",
+    "targetVisits": 3,
+    "spots": [
+      { "id": "mus-alte-pinakothek", "name": "Alte Pinakothek", "district": "Maxvorstadt", "lat": 48.1483, "lng": 11.5700, "radiusM": 25, "hint": "Dürer's self-portrait is in room II. Say hi." },
+      { "id": "mus-pinakothek-moderne", "name": "Pinakothek der Moderne", "district": "Maxvorstadt", "lat": 48.1471, "lng": 11.5720, "radiusM": 25, "hint": "Four museums under one rotunda: design, art, architecture, graphics." },
+      { "id": "mus-brandhorst", "name": "Museum Brandhorst", "district": "Maxvorstadt", "lat": 48.1482, "lng": 11.5745, "radiusM": 25, "hint": "The building with 36,000 coloured ceramic rods." },
+      { "id": "mus-lenbachhaus", "name": "Lenbachhaus", "district": "Maxvorstadt", "lat": 48.1468, "lng": 11.5637, "radiusM": 25, "hint": "Blue Rider paintings: Kandinsky, Marc, Münter." },
+      { "id": "mus-nationalmuseum", "name": "Bayerisches Nationalmuseum", "district": "Lehel", "lat": 48.1432, "lng": 11.5911, "radiusM": 25, "hint": "Don't miss the giant historic nativity collection in December." },
+      { "id": "mus-glyptothek", "name": "Glyptothek", "district": "Maxvorstadt", "lat": 48.1464, "lng": 11.5658, "radiusM": 25, "hint": "Ancient sculptures and a tiny café in the courtyard." },
+      { "id": "mus-fuenf-kontinente", "name": "Museum Fünf Kontinente", "district": "Lehel", "lat": 48.1371, "lng": 11.5866, "radiusM": 25, "hint": "World cultures on Maximilianstraße. Often overlooked, never boring." }
+    ]
+  },
+  {
+    "id": "winter-viewpoints",
+    "month": "evergreen",
+    "category": "Outdoors",
+    "title": "Winter Viewpoints",
+    "subtitle": "Catch the Alps on a clear Föhn day from Munich's best lookouts",
+    "dataSource": "OpenStreetMap · tourism=viewpoint (München)",
+    "targetVisits": 3,
+    "spots": [
+      { "id": "view-olympiaberg", "name": "Olympiaberg", "district": "Milbertshofen", "lat": 48.1690, "lng": 11.5510, "radiusM": 25, "hint": "A hill made of wartime rubble with a 360° view." },
+      { "id": "view-monopteros", "name": "Monopteros", "district": "Englischer Garten", "lat": 48.1497, "lng": 11.5918, "radiusM": 25, "hint": "Greek temple with the classic skyline postcard shot." },
+      { "id": "view-friedensengel", "name": "Friedensengel", "district": "Bogenhausen", "lat": 48.1430, "lng": 11.5950, "radiusM": 25, "hint": "Golden angel above the Isar. Best at sunset." },
+      { "id": "view-alter-peter", "name": "Alter Peter Tower", "district": "Altstadt", "lat": 48.1364, "lng": 11.5758, "radiusM": 25, "hint": "306 steps. On Föhn days you can see the Zugspitze." },
+      { "id": "view-luitpoldpark", "name": "Luitpoldhügel", "district": "Schwabing", "lat": 48.1700, "lng": 11.5730, "radiusM": 25, "hint": "A local sledding hill with a quiet view north." },
+      { "id": "view-bavaria", "name": "Bavaria Statue", "district": "Theresienwiese", "lat": 48.1302, "lng": 11.5468, "radiusM": 25, "hint": "Climb up inside her head: there's a window in it." },
+      { "id": "view-flaucher", "name": "Isar Flaucher", "district": "Thalkirchen", "lat": 48.1100, "lng": 11.5560, "radiusM": 25, "hint": "Gravel banks and wooden bridges, frosty and empty in winter." }
+    ]
+  },
+  {
+    "id": "kaffee-kuchen",
+    "month": "2026-11",
+    "category": "Food & Drink",
+    "title": "Kaffee & Kuchen Classics",
+    "subtitle": "Afternoon coffee and cake in Munich's traditional cafés",
+    "dataSource": "muenchen.de · Traditionscafés",
+    "targetVisits": 3,
+    "spots": [
+      { "id": "cafe-frischhut", "name": "Café Frischhut (Schmalznudel)", "district": "Altstadt", "lat": 48.1352, "lng": 11.5733, "radiusM": 25, "hint": "Fresh Schmalznudeln since 1973. Go early." },
+      { "id": "cafe-luitpold", "name": "Café Luitpold", "district": "Maxvorstadt", "lat": 48.1435, "lng": 11.5740, "radiusM": 25, "hint": "A palm garden under a glass roof." },
+      { "id": "cafe-rischart", "name": "Rischart am Marienplatz", "district": "Altstadt", "lat": 48.1371, "lng": 11.5768, "radiusM": 25, "hint": "Window seats upstairs look straight at the Glockenspiel." },
+      { "id": "cafe-kreutzkamm", "name": "Café Kreutzkamm", "district": "Altstadt", "lat": 48.1400, "lng": 11.5745, "radiusM": 25, "hint": "Famous Baumkuchen, baked layer by layer." },
+      { "id": "cafe-tambosi", "name": "Café Tambosi", "district": "Altstadt", "lat": 48.1424, "lng": 11.5778, "radiusM": 25, "hint": "Munich's oldest café, right on Odeonsplatz." },
+      { "id": "cafe-dallmayr", "name": "Dallmayr Café-Bistro", "district": "Altstadt", "lat": 48.1385, "lng": 11.5779, "radiusM": 25, "hint": "Coffee roasted in-house in the historic delicatessen." }
+    ]
+  }
+]
