@@ -57,6 +57,8 @@ export interface AppState {
   wrapped: WrappedResult | null
   /** Every vote sent from this phone, across months. */
   communitySubmissions: CommunitySubmission[]
+  /** Past challenges brought back from the archive for this month. */
+  activatedChallengeIds: string[]
 }
 
 export function initialState(): AppState {
@@ -68,6 +70,7 @@ export function initialState(): AppState {
     discoveries: [],
     wrapped: null,
     communitySubmissions: [],
+    activatedChallengeIds: [],
   }
 }
 

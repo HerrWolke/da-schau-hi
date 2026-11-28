@@ -1,4 +1,4 @@
-import { getChallenge } from '@/data'
+import { archivedChallenges, getChallenge } from '@/data'
 import { dealSpots, type AppState, type CheckInRequest, type KindlAward } from './model'
 import { activeChallenges, canPickUpMore } from './selectors'
 
@@ -73,4 +73,10 @@ export function submitKindls(state: AppState, kindls: KindlAward[]): AppState {
     wrapped: { submittedAt: Date.now(), kindls },
     communitySubmissions: [...state.communitySubmissions, ...submissions],
   }
+}
+
+export function activateChallenge(state: AppState, challengeId: string): AppState {
+  const isArchived = archivedChallenges().some((challenge) => challenge.id === challengeId)
+  if (!isArchived || state.activatedChallengeIds.includes(challengeId)) return state
+  return { ...state, activatedChallengeIds: [...state.activatedChallengeIds, challengeId] }
 }

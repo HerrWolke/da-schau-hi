@@ -1,4 +1,4 @@
-import { availableChallenges, getChallenge, type Challenge } from '@/data'
+import { archivedChallenges, availableChallenges, getChallenge, type Challenge } from '@/data'
 import { withCount } from '@/lib/format'
 import { MAX_IN_PROGRESS, MONTHLY_GOAL, type ActivePick, type AppState } from './model'
 
@@ -37,9 +37,14 @@ export function challengeStatus(visitedCount: number, target: number): string {
   return `${withCount(target - visitedCount, 'more visit')} to go`
 }
 
+export function offeredChallenges(state: AppState): Challenge[] {
+  const activated = archivedChallenges().filter((challenge) => state.activatedChallengeIds.includes(challenge.id))
+  return [...availableChallenges(), ...activated]
+}
+
 export function pickableChallenges(state: AppState): Challenge[] {
   const picked = new Set(state.picks.map((pick) => pick.challengeId))
-  return availableChallenges().filter((challenge) => !picked.has(challenge.id))
+  return offeredChallenges(state).filter((challenge) => !picked.has(challenge.id))
 }
 
 export function canPickUpMore(state: AppState): boolean {

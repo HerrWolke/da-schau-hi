@@ -11,12 +11,14 @@ interface TallyRingProps {
   size: number
   stroke: number
   label: string
+  /** "reward" paints every filled segment gold, e.g. for Kindl shares. */
+  tone?: 'progress' | 'reward'
   className?: string
   children?: ReactNode
 }
 
 /** Segmented ring like waiter tally strokes on a Bierdeckel: wide gaps between groups, gold when a group is full. */
-export function TallyRing({ groups, size, stroke, label, className, children }: TallyRingProps) {
+export function TallyRing({ groups, size, stroke, label, tone = 'progress', className, children }: TallyRingProps) {
   const radius = (size - stroke) / 2
   const circumference = 2 * Math.PI * radius
   const segmentCount = groups.reduce((sum, group) => sum + group.total, 0)
@@ -30,12 +32,12 @@ export function TallyRing({ groups, size, stroke, label, className, children }: 
   const segments: { offset: number; color: string }[] = []
   let position = 0
   for (const group of groups) {
-    const groupComplete = group.filled >= group.total
+    const groupGold = tone === 'reward' || group.filled >= group.total
     for (let index = 0; index < group.total; index++) {
       const filled = index < group.filled
       segments.push({
         offset: position,
-        color: filled ? (groupComplete ? 'var(--reward)' : 'var(--progress)') : 'var(--track)',
+        color: filled ? (groupGold ? 'var(--reward)' : 'var(--progress)') : 'var(--track)',
       })
       const lastInGroup = index === group.total - 1
       position += segmentLength + (lastInGroup && hasGroups ? groupGap : smallGap)

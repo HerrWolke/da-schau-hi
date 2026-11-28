@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { Check } from 'lucide-react'
-import { availableChallenges } from '@/data'
+import { CURRENT_MONTH } from '@/data'
 import { PictogramTile } from '@/components/Pictogram'
 import { Button } from '@/components/ui/button'
 import { pluralWord } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import { ASSIGNED_SPOTS_PER_CHALLENGE, PICKS_PER_MONTH } from '@/state/model'
+import { offeredChallenges } from '@/state/selectors'
 
 export function ChallengePicker() {
-  const { startMonth } = useApp()
-  const options = availableChallenges()
+  const { state, startMonth } = useApp()
+  const options = offeredChallenges(state)
   const maxPicks = Math.min(PICKS_PER_MONTH, options.length)
   const [selected, setSelected] = useState<string[]>([])
   const full = selected.length >= maxPicks
@@ -53,8 +54,11 @@ export function ChallengePicker() {
                   <span className="block text-[17px] leading-snug font-semibold">{challenge.title}</span>
                   <span className="mt-1 block text-sm text-muted">{challenge.subtitle}</span>
                   <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                    {challenge.month !== 'evergreen' && (
+                    {challenge.month === CURRENT_MONTH && (
                       <span className="rounded-pill bg-reward px-2 py-0.5 font-semibold text-on-reward">This month only</span>
+                    )}
+                    {challenge.month < CURRENT_MONTH && (
+                      <span className="rounded-pill bg-surface-muted px-2 py-0.5 font-semibold text-brand">From the archive</span>
                     )}
                     <span>{challenge.spots.length} spots</span>
                     <span>Source: {challenge.dataSource}</span>

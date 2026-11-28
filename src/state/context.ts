@@ -12,6 +12,7 @@ export interface AppContextValue {
   logDiscovery: (bonusSpotId: string) => void
   toggleDiscoveryKept: (bonusSpotId: string) => void
   submitKindls: (kindls: KindlAward[]) => void
+  activateChallenge: (challengeId: string) => void
   resetMonth: () => void
 
   checkIn: CheckInRequest | null
