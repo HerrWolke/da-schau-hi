@@ -11,19 +11,17 @@ import androidx.core.app.NotificationManagerCompat;
 
 import com.getcapacitor.JSObject;
 
-/** Handles "Yes, log it" / "Not here" taps on the arrival notification, without opening the app. */
 public class ArrivalActionReceiver extends BroadcastReceiver {
 
     @SuppressLint("MissingPermission")
     @Override
-    public void onReceive(Context ctx, Intent intent) {
+    public void onReceive(Context context, Intent intent) {
         String action = intent.getStringExtra("action");
         int notificationId = intent.getIntExtra("notificationId", 0);
-        NotificationManagerCompat manager = NotificationManagerCompat.from(ctx);
+        NotificationManagerCompat manager = NotificationManagerCompat.from(context);
 
         if ("yes".equals(action)) {
-            // Swap the prompt for a quiet confirmation that disappears on its own.
-            manager.notify(notificationId, new NotificationCompat.Builder(ctx, ArrivalNotificationsPlugin.CHANNEL_ID)
+            manager.notify(notificationId, new NotificationCompat.Builder(context, ArrivalNotificationsPlugin.CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_tracking)
                 .setColor(Color.parseColor("#005A9F"))
                 .setContentTitle(intent.getStringExtra("loggedTitle"))
@@ -43,6 +41,6 @@ public class ArrivalActionReceiver extends BroadcastReceiver {
         data.put("spotId", intent.getStringExtra("spotId"));
         data.put("source", intent.getStringExtra("source"));
         data.put("arrivedAt", intent.getLongExtra("arrivedAt", System.currentTimeMillis()));
-        ArrivalNotificationsPlugin.deliver(ctx, data);
+        ArrivalNotificationsPlugin.deliver(context, data);
     }
 }

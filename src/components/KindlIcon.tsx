@@ -1,7 +1,4 @@
-/**
- * The Münchner Kindl (the hooded monk from Munich's coat of arms) as a solid
- * pictogram on the same 24px grid as the challenge pictograms: hood, robe, raised hand.
- */
+/** The Münchner Kindl (hooded monk from Munich's coat of arms) on the same 24px pictogram grid. */
 export function KindlIcon({ className, outline = false }: { className?: string; outline?: boolean }) {
   return (
     <svg

@@ -5,23 +5,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design tokens
- * ─────────────
- * 1. Palette: raw brand values. Never used directly in components.
- * 2. Semantic: what components use (bg-surface, text-muted, rounded-card, p-card, …).
- * 3. shadcn aliases: map shadcn/ui variables onto the semantic layer.
- *
- * Usage rules:
- *   Colors & surfaces → 100% semantic (no bg-blue-500, no hex, no dark: utilities)
- *   Radii & elevation → semantic (rounded-control / rounded-card / shadow-popover)
- *   Macro spacing     → semantic for page rhythm and chrome (px-page, p-card, gap-section, h-topbar, max-w-content)
- *   Micro layout      → raw Tailwind (flex, items-center, gap-2, mt-1.5)
- * To re-theme, redefine the semantic layer only.
- */
+/* Palette → semantic tokens → shadcn aliases. Components use semantic tokens only;
+   raw Tailwind is fine for micro layout (flex, gap-2, mt-1.5). */
 
 :root {
-  /* 1. Palette: Munich blue & gold, cool "Weiß-Blau" neutrals */
   --palette-munich-blue: #005a9f;
   --palette-munich-blue-deep: #003f70;
   --palette-gold: #f5b700;
@@ -36,7 +23,7 @@
   --palette-green: #1f8a5b;
   --palette-red: #c8102e;
 
-  /* 2. Semantic: colors */
+
   --surface: var(--palette-white);
   --surface-muted: var(--palette-mist);
   --backdrop: var(--palette-fog);
@@ -44,7 +31,6 @@
   --muted: var(--palette-slate);
   --subtle: var(--palette-haze);
   --track: var(--palette-haze);
-  /* In-progress fill of tally rings */
   --progress: var(--palette-munich-blue);
   --brand: var(--palette-munich-blue);
   --brand-strong: var(--palette-munich-blue-deep);
@@ -57,10 +43,9 @@
   --danger: var(--palette-red);
   --on-danger: var(--palette-white);
 
-  /* Bavarian Rautenmuster (lozenges), drawn as a quiet texture on brand surfaces */
   --pattern-rauten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M14 0 28 8 14 16 0 8Z' fill='%23ffffff' fill-opacity='0.055'/%3E%3C/svg%3E");
 
-  /* 3. shadcn aliases */
+
   --background: var(--surface);
   --card: var(--surface);
   --card-foreground: var(--foreground);
@@ -84,7 +69,6 @@
   --font-heading: var(--font-sans);
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
 
-  /* Semantic colors → bg-surface, text-foreground, bg-brand, text-on-brand, bg-reward, … */
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-backdrop: var(--backdrop);
@@ -100,11 +84,11 @@
   --color-on-success: var(--on-success);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
-  /* Property-scoped so they don't clash with shadcn's bg-muted. */
+  /* Property-scoped: a plain --color-muted would clash with shadcn's bg-muted. */
   --text-color-muted: var(--muted);
   --border-color-subtle: var(--subtle);
 
-  /* Radii & elevation */
+
   --radius-control: 0.625rem;
   --radius-card: 1rem;
   --radius-sheet: 1.5rem;
@@ -114,7 +98,7 @@
   --shadow-popover: 0 12px 32px oklch(0.2 0.02 250 / 18%);
   --shadow-shell: 0 24px 64px oklch(0.2 0.02 250 / 22%);
 
-  /* Macro spacing & chrome → px-page, p-card, gap-section, h-topbar, h-tabbar, max-w-content */
+
   --spacing-page: 1rem;
   --spacing-card: 1rem;
   --spacing-section: 1.5rem;
@@ -122,7 +106,7 @@
   --spacing-tabbar: 4rem;
   --container-content: 412px;
 
-  /* shadcn color utilities (used by src/components/ui) */
+
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -149,14 +133,12 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Display type: Archivo at normal width, heavy and tightly tracked, for headings and numerals. */
 @utility font-display {
   font-weight: 750;
   letter-spacing: -0.02em;
 }
 
-/* Inverse surface (deep Munich blue): re-points the semantic tokens, so text-muted,
-   border-subtle, TallyRing tracks etc. all just work on dark. Used by the Wrapped story. */
+/* Deep-blue surface: re-points the semantic tokens so every component works on dark. */
 @utility surface-inverse {
   --surface: var(--palette-munich-blue-deep);
   --surface-muted: color-mix(in oklab, var(--palette-white) 10%, transparent);
@@ -167,6 +149,25 @@
   --progress: var(--palette-sky);
   background-color: var(--surface);
   color: var(--foreground);
+}
+
+@utility row-list {
+  border-block: 1px solid var(--subtle);
+  & > :not(:first-child) {
+    border-top: 1px solid var(--subtle);
+  }
+}
+
+@utility tap-row {
+  margin-inline: -0.5rem;
+  width: calc(100% + 1rem);
+  padding-inline: 0.5rem;
+  border-radius: var(--radius-control);
+  text-align: left;
+  transition: background-color 150ms;
+  &:active {
+    background-color: var(--surface-muted);
+  }
 }
 
 @utility bg-rauten {
@@ -183,7 +184,6 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    /* Backdrop around the centered phone shell on desktop. */
     @apply bg-backdrop text-foreground;
   }
 }

@@ -10,61 +10,53 @@ interface TallyRingProps {
   groups: TallyGroup[]
   size: number
   stroke: number
-  /** Content placed in the middle of the ring. */
-  children?: ReactNode
-  className?: string
   label: string
+  className?: string
+  children?: ReactNode
 }
 
-/**
- * Segmented radial progress, like the tally strokes a Bavarian waiter marks on
- * your Bierdeckel. One segment per visit; groups get a wider gap between them.
- * Filled segments use --progress (brand blue), and a fully filled group turns gold.
- */
-export function TallyRing({ groups, size, stroke, children, className, label }: TallyRingProps) {
-  const r = (size - stroke) / 2
-  const c = 2 * Math.PI * r
-  const n = groups.reduce((sum, g) => sum + g.total, 0)
-  // Tight gaps between visits, wide gaps between groups, like strokes on a beer mat.
+/** Segmented ring like waiter tally strokes on a Bierdeckel: wide gaps between groups, gold when a group is full. */
+export function TallyRing({ groups, size, stroke, label, className, children }: TallyRingProps) {
+  const radius = (size - stroke) / 2
+  const circumference = 2 * Math.PI * radius
+  const segmentCount = groups.reduce((sum, group) => sum + group.total, 0)
+  const hasGroups = groups.length > 1
   const smallGap = Math.max(2.5, size * 0.022)
-  const bigGap = Math.max(8, size * 0.1)
-  const multi = groups.length > 1
-  const gapCount = multi ? groups.length : 0
-  const totalGap = (n - gapCount) * smallGap + gapCount * bigGap
-  const seg = Math.max(0.01, (c - totalGap) / n)
+  const groupGap = Math.max(8, size * 0.1)
+  const groupGapCount = hasGroups ? groups.length : 0
+  const totalGap = (segmentCount - groupGapCount) * smallGap + groupGapCount * groupGap
+  const segmentLength = Math.max(0.01, (circumference - totalGap) / segmentCount)
 
   const segments: { offset: number; color: string }[] = []
-  let pos = 0
-  groups.forEach((g) => {
-    const done = g.filled >= g.total
-    for (let i = 0; i < g.total; i++) {
-      const color = i < g.filled ? (done ? 'var(--reward)' : 'var(--progress)') : 'var(--track)'
-      segments.push({ offset: pos, color })
-      const lastInGroup = i === g.total - 1
-      pos += seg + (lastInGroup && multi ? bigGap : smallGap)
+  let position = 0
+  for (const group of groups) {
+    const groupComplete = group.filled >= group.total
+    for (let index = 0; index < group.total; index++) {
+      const filled = index < group.filled
+      segments.push({
+        offset: position,
+        color: filled ? (groupComplete ? 'var(--reward)' : 'var(--progress)') : 'var(--track)',
+      })
+      const lastInGroup = index === group.total - 1
+      position += segmentLength + (lastInGroup && hasGroups ? groupGap : smallGap)
     }
-  })
+  }
+  const startOffset = (hasGroups ? groupGap : smallGap) / 2
 
   return (
-    <div
-      role="img"
-      aria-label={label}
-      className={cn('relative shrink-0', className)}
-      style={{ width: size, height: size }}
-    >
+    <div role="img" aria-label={label} className={cn('relative shrink-0', className)} style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        {segments.map((s, i) => (
+        {segments.map((segment, index) => (
           <circle
-            key={i}
+            key={index}
             cx={size / 2}
             cy={size / 2}
-            r={r}
+            r={radius}
             fill="none"
-            stroke={s.color}
+            stroke={segment.color}
             strokeWidth={stroke}
-            strokeDasharray={`${seg} ${c - seg}`}
-            // Shift by half a gap so the ring reads symmetric from 12 o'clock.
-            strokeDashoffset={-(s.offset + (multi ? bigGap : smallGap) / 2)}
+            strokeDasharray={`${segmentLength} ${circumference - segmentLength}`}
+            strokeDashoffset={-(segment.offset + startOffset)}
             className="transition-[stroke] duration-500"
           />
         ))}

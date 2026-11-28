@@ -7,7 +7,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // App-local plugins must be registered before the bridge starts.
+        // Must happen before super.onCreate, which starts the bridge.
         registerPlugin(ArrivalNotificationsPlugin.class);
         super.onCreate(savedInstanceState);
     }

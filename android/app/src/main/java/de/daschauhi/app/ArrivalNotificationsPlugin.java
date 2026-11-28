@@ -22,18 +22,12 @@ import org.json.JSONException;
 
 import java.lang.ref.WeakReference;
 
-/**
- * Arrival notification with "Yes, log it" / "Not here" buttons that work WITHOUT opening the app.
- *
- * The stock local-notifications plugin wires action buttons to an Activity (so tapping one launches
- * the app). Here the buttons go to {@link ArrivalActionReceiver}, a BroadcastReceiver, which forwards
- * the answer to JS (still running in the background thanks to the location foreground service).
- * If the app process was gone, the answer is queued and picked up via {@link #drainPending}.
- */
+// Arrival notification whose buttons are handled by a BroadcastReceiver, so they work without opening
+// the app (the stock local-notifications plugin wires action buttons to an Activity).
 @CapacitorPlugin(name = "ArrivalNotifications")
 public class ArrivalNotificationsPlugin extends Plugin {
 
-    static final String CHANNEL_ID = "arrivals"; // created from JS (high importance → heads-up)
+    static final String CHANNEL_ID = "arrivals"; // Created from JS.
     static final String EVENT = "arrivalAction";
     private static final String PREFS = "arrival_actions";
     private static final String PENDING_KEY = "pending";
@@ -45,18 +39,17 @@ public class ArrivalNotificationsPlugin extends Plugin {
         instance = new WeakReference<>(this);
     }
 
-    /** Post the arrival notification. */
-    @SuppressLint("MissingPermission") // POST_NOTIFICATIONS is requested from JS; notify() is a no-op without it.
+    @SuppressLint("MissingPermission") // POST_NOTIFICATIONS is requested from JS.
     @PluginMethod
     public void notify(PluginCall call) {
-        Context ctx = getContext();
+        Context context = getContext();
         int id = call.getInt("id", (int) (System.currentTimeMillis() % Integer.MAX_VALUE));
 
-        Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+        Intent open = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
         PendingIntent openApp = PendingIntent.getActivity(
-            ctx, id, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            context, id, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(ctx, CHANNEL_ID)
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_tracking)
             .setColor(Color.parseColor("#005A9F"))
             .setContentTitle(call.getString("title", ""))
@@ -66,31 +59,31 @@ public class ArrivalNotificationsPlugin extends Plugin {
             .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
             .setContentIntent(openApp)
             .setAutoCancel(true)
-            .addAction(0, call.getString("yesLabel", "Yes, log it"), actionIntent(ctx, call, id, "yes"))
-            .addAction(0, call.getString("noLabel", "Not here"), actionIntent(ctx, call, id, "no"));
+            .addAction(0, call.getString("yesLabel", "Yes, log it"), actionIntent(context, call, id, "yes"))
+            .addAction(0, call.getString("noLabel", "Not here"), actionIntent(context, call, id, "no"));
 
-        NotificationManagerCompat.from(ctx).notify(id, builder.build());
+        NotificationManagerCompat.from(context).notify(id, builder.build());
         call.resolve();
     }
 
-    /** Answers given while JS wasn't running; returned once, then cleared. */
+    /** Answers given while the app was closed; returned once. */
     @PluginMethod
     public void drainPending(PluginCall call) {
         SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        JSArray items;
+        JSArray answers;
         try {
-            items = new JSArray(prefs.getString(PENDING_KEY, "[]"));
-        } catch (JSONException e) {
-            items = new JSArray();
+            answers = new JSArray(prefs.getString(PENDING_KEY, "[]"));
+        } catch (JSONException corruptQueue) {
+            answers = new JSArray();
         }
         prefs.edit().remove(PENDING_KEY).apply();
         JSObject result = new JSObject();
-        result.put("actions", items);
+        result.put("actions", answers);
         call.resolve(result);
     }
 
-    private PendingIntent actionIntent(Context ctx, PluginCall call, int id, String action) {
-        Intent intent = new Intent(ctx, ArrivalActionReceiver.class)
+    private PendingIntent actionIntent(Context context, PluginCall call, int id, String action) {
+        Intent intent = new Intent(context, ArrivalActionReceiver.class)
             .putExtra("action", action)
             .putExtra("notificationId", id)
             .putExtra("challengeId", call.getString("challengeId"))
@@ -101,23 +94,21 @@ public class ArrivalNotificationsPlugin extends Plugin {
             .putExtra("loggedBody", call.getString("loggedBody", ""));
         int requestCode = id * 2 + ("yes".equals(action) ? 0 : 1);
         return PendingIntent.getBroadcast(
-            ctx, requestCode, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            context, requestCode, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** Called by the receiver: hand the answer to JS, or queue it if JS isn't alive. */
-    static void deliver(Context ctx, JSObject data) {
+    static void deliver(Context context, JSObject data) {
         ArrivalNotificationsPlugin plugin = instance.get();
         if (plugin != null && plugin.getBridge() != null && plugin.hasListeners(EVENT)) {
             plugin.notifyListeners(EVENT, data, true);
             return;
         }
-        SharedPreferences prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         try {
             JSONArray pending = new JSONArray(prefs.getString(PENDING_KEY, "[]"));
             pending.put(data);
             prefs.edit().putString(PENDING_KEY, pending.toString()).apply();
-        } catch (JSONException ignored) {
-            // Corrupt queue: drop it rather than crash the receiver.
+        } catch (JSONException corruptQueue) {
             prefs.edit().remove(PENDING_KEY).apply();
         }
     }

@@ -1,7 +1,4 @@
-/**
- * Downscale a camera photo to a small JPEG data URL so it fits in localStorage
- * (~30–60 KB each). Photos never leave the device.
- */
+/** Downscales a camera photo to a small JPEG data URL (~30–60 KB) that fits in localStorage. */
 export async function compressPhoto(file: File, maxSide = 640, quality = 0.6): Promise<string> {
   const bitmap = await createImageBitmap(file)
   const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))

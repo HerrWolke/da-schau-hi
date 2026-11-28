@@ -1,12 +1,11 @@
+import { PictogramTile } from '@/components/Pictogram'
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
-import { Pictogram } from '@/components/Pictogram'
 import { useApp } from '@/state/context'
-import { ASSIGNED_SPOTS_PER_CHALLENGE, pickableChallenges } from '@/state/model'
+import { ASSIGNED_SPOTS_PER_CHALLENGE } from '@/state/model'
+import { pickableChallenges } from '@/state/selectors'
 
-/** Bottom sheet for picking up one more challenge mid-month. */
 export function PickUpDrawer({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { state, addChallenge } = useApp()
-  const options = pickableChallenges(state)
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange} showSwipeHandle>
@@ -17,23 +16,21 @@ export function PickUpDrawer({ open, onOpenChange }: { open: boolean; onOpenChan
             You get {ASSIGNED_SPOTS_PER_CHALLENGE} random spots for it. Visit any 3 to complete it.
           </DrawerDescription>
         </DrawerHeader>
-        <ul className="mt-2 divide-y divide-subtle overflow-y-auto border-t border-subtle px-page pb-[calc(1rem+env(safe-area-inset-bottom))]">
-          {options.map((c) => (
-            <li key={c.id}>
+        <ul className="mt-2 row-list overflow-y-auto border-b-0 px-page pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          {pickableChallenges(state).map((challenge) => (
+            <li key={challenge.id}>
               <button
                 type="button"
                 onClick={() => {
-                  addChallenge(c.id)
+                  addChallenge(challenge.id)
                   onOpenChange(false)
                 }}
-                className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-control px-2 py-4 text-left transition-colors active:bg-surface-muted"
+                className="tap-row flex items-center gap-4 py-4"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-control bg-brand text-on-brand">
-                  <Pictogram category={c.category} className="size-7" />
-                </span>
+                <PictogramTile category={challenge.category} />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold leading-snug">{c.title}</span>
-                  <span className="mt-0.5 block text-sm text-muted">{c.subtitle}</span>
+                  <span className="block leading-snug font-semibold">{challenge.title}</span>
+                  <span className="mt-0.5 block text-sm text-muted">{challenge.subtitle}</span>
                 </span>
                 <span className="shrink-0 rounded-control bg-surface-muted px-3 py-1.5 text-sm font-semibold text-brand">
                   Add

@@ -1,8 +1,7 @@
-// Solid geometric pictograms on a 24px grid, in the spirit of Otl Aicher's
-// Munich '72 pictograms.
-
-// Unknown Fallback: Map Pin
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
+
+// Solid 24px-grid pictograms in the spirit of Otl Aicher's Munich '72 set. Unknown categories get a pin.
 
 const shapes: Record<string, ReactNode> = {
   // Christmas tree
@@ -52,6 +51,14 @@ const pin = (
     d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"
   />
 )
+
+export function PictogramTile({ category, className }: { category: string; className?: string }) {
+  return (
+    <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-control bg-brand text-on-brand', className)}>
+      <Pictogram category={category} className="size-7" />
+    </span>
+  )
+}
 
 export function Pictogram({ category, className }: { category: string; className?: string }) {
   return (

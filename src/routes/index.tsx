@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ChallengePicker } from '@/components/ChallengePicker'
-import { MonthDashboard } from '@/components/MonthDashboard'
+import { ChallengePicker } from '@/features/challenges/ChallengePicker'
+import { MonthDashboard } from '@/features/challenges/MonthDashboard'
 import { useApp } from '@/state/context'
 
 export const Route = createFileRoute('/')({

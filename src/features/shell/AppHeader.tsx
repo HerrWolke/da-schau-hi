@@ -1,18 +1,20 @@
 import { useRef, useState } from 'react'
-import { CURRENT_MONTH, monthLabel } from '@/data'
-import { DemoDrawer } from '@/components/DemoDrawer'
+import { CURRENT_MONTH } from '@/data'
 import { APP_TAGLINE, Wordmark } from '@/components/Wordmark'
+import { DemoDrawer } from '@/features/demo/DemoDrawer'
+import { monthLabel } from '@/lib/format'
+
+const TRIPLE_TAP_WINDOW_MS = 800
 
 export function AppHeader() {
   const [demoOpen, setDemoOpen] = useState(false)
-  const taps = useRef<number[]>([])
+  const tapTimes = useRef<number[]>([])
 
-  // Hidden demo tools: tap the wordmark 3 times quickly.
   const onWordmarkTap = () => {
     const now = Date.now()
-    taps.current = [...taps.current.filter((t) => now - t < 800), now]
-    if (taps.current.length >= 3) {
-      taps.current = []
+    tapTimes.current = [...tapTimes.current.filter((tapTime) => now - tapTime < TRIPLE_TAP_WINDOW_MS), now]
+    if (tapTimes.current.length >= 3) {
+      tapTimes.current = []
       setDemoOpen(true)
     }
   }

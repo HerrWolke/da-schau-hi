@@ -4,7 +4,6 @@ export const Route = createFileRoute('/profile')({
   component: ProfilePage,
 })
 
-// Placeholder: privacy banner, recaps and badges arrive in step 8.
 function ProfilePage() {
   return (
     <section className="space-y-2">

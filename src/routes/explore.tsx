@@ -4,7 +4,6 @@ export const Route = createFileRoute('/explore')({
   component: ExplorePage,
 })
 
-// Placeholder: community leaderboard + archive arrive in step 7.
 function ExplorePage() {
   return (
     <section className="space-y-2">

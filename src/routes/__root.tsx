@@ -1,9 +1,9 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
-import { AppHeader } from '@/components/AppHeader'
-import { BottomNav } from '@/components/BottomNav'
-import { CheckInDialog } from '@/components/CheckInDialog'
-import { GeoWatcher } from '@/components/GeoWatcher'
-import { WrappedStory } from '@/components/wrapped/WrappedStory'
+import { CheckInDialog } from '@/features/checkin/CheckInDialog'
+import { AppHeader } from '@/features/shell/AppHeader'
+import { BottomNav } from '@/features/shell/BottomNav'
+import { GeoWatcher } from '@/features/tracking/GeoWatcher'
+import { WrappedStory } from '@/features/wrapped/WrappedStory'
 import { AppProvider } from '@/state/AppProvider'
 
 export const Route = createRootRoute({
@@ -14,7 +14,6 @@ export const Route = createRootRoute({
 function RootLayout() {
   return (
     <AppProvider>
-      {/* Phone shell: full-bleed on mobile, centered column on desktop. */}
       <div className="mx-auto flex min-h-dvh w-full flex-col bg-surface sm:max-w-content sm:shadow-shell">
         <AppHeader />
         <main className="flex-1 px-page py-section">

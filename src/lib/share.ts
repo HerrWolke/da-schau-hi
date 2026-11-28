@@ -1,7 +1,6 @@
 import { Share } from '@capacitor/share'
-import { isNativeApp } from './location'
+import { isNativeApp } from './platform'
 
-/** Share via the native share sheet in the app, the Web Share API in browsers, or the clipboard. */
 export async function shareText(title: string, text: string): Promise<'shared' | 'copied' | 'cancelled'> {
   try {
     if (isNativeApp) {
@@ -15,7 +14,6 @@ export async function shareText(title: string, text: string): Promise<'shared' |
     await navigator.clipboard.writeText(text)
     return 'copied'
   } catch {
-    // The user closed the share sheet, or the clipboard was blocked.
     return 'cancelled'
   }
 }
