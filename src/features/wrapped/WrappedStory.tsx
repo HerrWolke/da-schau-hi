@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { X } from 'lucide-react'
+import { Lightbox } from '@/components/Lightbox'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
@@ -7,8 +8,10 @@ import { useApp } from '@/state/context'
 import { activeChallenges } from '@/state/selectors'
 import { KindlSlide, type KindlPicks } from './KindlSlide'
 import { PlacesSlide } from './PlacesSlide'
+import { photoCaption } from './PhotoCarousel'
 import { RecapSlide } from './RecapSlide'
 import { ShareSlide } from './ShareSlide'
+import { useVisitPhotos, type VisitPhoto } from './useVisitPhotos'
 
 const SLIDE_COUNT = 4
 const KINDL_SLIDE = 2
@@ -28,6 +31,9 @@ function Story() {
   const { state, closeWrapped, submitKindls } = useApp()
   const [slide, setSlide] = useState(0)
   const [kindlPicks, setKindlPicks] = useState<KindlPicks>({})
+  const visitPhotos = useVisitPhotos(state.visits)
+  const [lightbox, setLightbox] = useState<{ photos: VisitPhoto[]; startIndex: number } | null>(null)
+  const closeLightbox = useCallback(() => setLightbox(null), [])
   const awards = Object.entries(kindlPicks).flatMap(([challengeId, spotIds]) =>
     spotIds.map((spotId) => ({ challengeId, spotId })),
   )
@@ -66,9 +72,21 @@ function Story() {
         key={slide}
         className="min-h-0 flex-1 overflow-y-auto px-page pt-2 pb-section duration-300 animate-in fade-in slide-in-from-right-4 motion-reduce:animate-none"
       >
-        {slide === 0 && <RecapSlide />}
+        {slide === 0 && (
+          <RecapSlide
+            visitPhotos={visitPhotos}
+            onOpenPhoto={(startIndex) => setLightbox({ photos: visitPhotos.photos, startIndex })}
+          />
+        )}
         {slide === 1 && <PlacesSlide />}
-        {slide === KINDL_SLIDE && <KindlSlide picks={kindlPicks} onChange={setKindlPicks} />}
+        {slide === KINDL_SLIDE && (
+          <KindlSlide
+            picks={kindlPicks}
+            onChange={setKindlPicks}
+            photos={visitPhotos.photos}
+            onOpenPhotos={(photos) => setLightbox({ photos, startIndex: 0 })}
+          />
+        )}
         {slide === 3 && <ShareSlide />}
       </div>
 
@@ -86,6 +104,14 @@ function Story() {
           {primaryLabel}
         </Button>
       </div>
+
+      {lightbox && (
+        <Lightbox
+          photos={lightbox.photos.map((photo) => ({ key: photo.key, src: photo.full, caption: photoCaption(photo) }))}
+          startIndex={lightbox.startIndex}
+          onClose={closeLightbox}
+        />
+      )}
     </>
   )
 }

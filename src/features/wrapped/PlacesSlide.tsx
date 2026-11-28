@@ -3,6 +3,7 @@ import { getBonusSpot } from '@/data'
 import { formatDay } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
+import { SceneCard } from './MunichScene'
 import { SlideHeading } from './SlideHeading'
 
 export function PlacesSlide() {
@@ -19,7 +20,9 @@ export function PlacesSlide() {
         subtitle="Spots outside your challenges that you passed by. Keep the ones that belong in your recap."
       />
       {places.length === 0 ? (
-        <p className="text-muted">No new places this month. Next month, take the long way home.</p>
+        <SceneCard scene="route" title="No new places this time">
+          <p>Next month, take the long way home. Spots you pass outside your challenges show up here.</p>
+        </SceneCard>
       ) : (
         <ul className="row-list">
           {places.map(({ bonusSpotId, kept, at, spot }) => (

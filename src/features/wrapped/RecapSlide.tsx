@@ -4,11 +4,13 @@ import { TallyRing } from '@/components/TallyRing'
 import { formatDay, monthName, pluralWord } from '@/lib/format'
 import { MONTHLY_GOAL } from '@/state/model'
 import { goalRingGroups } from '@/state/selectors'
+import { RecapPhotos } from './RecapPhotos'
 import { SlideHeading } from './SlideHeading'
 import { useMonthStats } from './useMonthStats'
+import type { VisitPhotos } from './useVisitPhotos'
 
-export function RecapSlide() {
-  const { active, completed, visits, photos } = useMonthStats()
+export function RecapSlide({ visitPhotos, onOpenPhoto }: { visitPhotos: VisitPhotos; onOpenPhoto: (index: number) => void }) {
+  const { active, completed, visits } = useMonthStats()
   const done = completed.length
   const started = active.filter((entry) => !entry.completed && entry.visitedSpotIds.size > 0)
 
@@ -26,6 +28,8 @@ export function RecapSlide() {
           {done > MONTHLY_GOAL && `, +${done - MONTHLY_GOAL} bonus`}
         </p>
       </div>
+
+      <RecapPhotos visitPhotos={visitPhotos} onOpenPhoto={onOpenPhoto} />
 
       {(completed.length > 0 || started.length > 0) && (
         <ul className="row-list">
@@ -47,24 +51,6 @@ export function RecapSlide() {
           ))}
         </ul>
       )}
-
-      <div>
-        <h3 className="font-display text-lg">Your photos</h3>
-        {photos.length > 0 ? (
-          <div className="mt-2 grid grid-cols-3 gap-1.5">
-            {photos.slice(0, 9).map((visit) => (
-              <img
-                key={visit.challengeId + visit.spotId}
-                src={visit.photo}
-                alt=""
-                className="aspect-square w-full rounded-control object-cover"
-              />
-            ))}
-          </div>
-        ) : (
-          <p className="mt-1 text-sm text-muted">No photos this month. Snap one at your next check-in.</p>
-        )}
-      </div>
     </div>
   )
 }

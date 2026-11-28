@@ -22,6 +22,7 @@
   --palette-white: #ffffff;
   --palette-green: #1f8a5b;
   --palette-red: #c8102e;
+  --palette-night: #04111e;
 
 
   --surface: var(--palette-white);
@@ -42,6 +43,9 @@
   --on-success: var(--palette-white);
   --danger: var(--palette-red);
   --on-danger: var(--palette-white);
+  /* Behind full-screen photos. */
+  --scrim: var(--palette-night);
+  --on-scrim: var(--palette-white);
 
   --pattern-rauten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M14 0 28 8 14 16 0 8Z' fill='%23ffffff' fill-opacity='0.055'/%3E%3C/svg%3E");
 
@@ -84,6 +88,8 @@
   --color-on-success: var(--on-success);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
+  --color-scrim: var(--scrim);
+  --color-on-scrim: var(--on-scrim);
   /* Property-scoped: a plain --color-muted would clash with shadcn's bg-muted. */
   --text-color-muted: var(--muted);
   --border-color-subtle: var(--subtle);

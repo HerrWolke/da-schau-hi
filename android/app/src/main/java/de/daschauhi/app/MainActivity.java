@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Must happen before super.onCreate, which starts the bridge.
         registerPlugin(ArrivalNotificationsPlugin.class);
+        registerPlugin(VisitPhotosPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
