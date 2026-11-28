@@ -3,80 +3,133 @@ import { Link } from '@tanstack/react-router'
 import { ChevronRight, Plus } from 'lucide-react'
 import { PickUpDrawer } from '@/components/PickUpDrawer'
 import { Pictogram } from '@/components/Pictogram'
-import { TallyRing } from '@/components/TallyRing'
+import { TallyRing, type TallyGroup } from '@/components/TallyRing'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
-import { activeChallenges, canPickUpMore, challengeStatus, type ActiveChallenge } from '@/state/model'
+import {
+  activeChallenges,
+  canPickUpMore,
+  challengeStatus,
+  MONTHLY_GOAL,
+  pickableChallenges,
+  type ActiveChallenge,
+} from '@/state/model'
 
-/** The active month: one tally ring for the whole month, then a ring per challenge. */
+/** Headline + subline for the monthly goal. Past the goal, the hype escalates (in Bavarian). */
+function goalCopy(done: number): { title: string; sub: string } {
+  const left = MONTHLY_GOAL - done
+  if (done === 0) return { title: `${MONTHLY_GOAL} to go`, sub: `Complete ${MONTHLY_GOAL} challenges this month.` }
+  if (left > 1) return { title: `${left} to go`, sub: `${done} done. Keep it rolling.` }
+  if (left === 1) return { title: '1 to go!', sub: 'One more for your monthly goal.' }
+  if (left === 0) return { title: 'Goal reached!', sub: 'Every extra challenge is a bonus.' }
+  const bonus = -left
+  const word = bonus === 1 ? 'Sauber!' : bonus === 2 ? 'Respekt!' : 'Wahnsinn!'
+  return { title: `${word} +${bonus}`, sub: `${bonus} bonus ${bonus === 1 ? 'challenge' : 'challenges'} on top of your goal.` }
+}
+
+/** The active month: a ring for the monthly goal, unfinished challenges, then completed ones. */
 export function MonthDashboard() {
   const { state } = useApp()
   const [pickingUp, setPickingUp] = useState(false)
   const active = activeChallenges(state)
-  const done = active.filter((a) => a.completed).length
-  const visitsLeft = active.reduce((n, a) => n + Math.max(0, a.challenge.targetVisits - a.visitedSpotIds.size), 0)
+  const inProgress = active.filter((a) => !a.completed)
+  const completed = active.filter((a) => a.completed).sort((a, b) => (a.completedAt ?? 0) - (b.completedAt ?? 0))
+  const done = completed.length
   const visits = state.visits.length
   const discoveries = state.discoveries.length
+  const { title, sub } = goalCopy(done)
+
+  // One ring group per goal slot: completed first (gold), then unfinished (blue),
+  // padded with empty slots up to the goal. Bonus challenges keep growing the ring.
+  const groups: TallyGroup[] = [
+    ...completed.map((a) => ({ total: a.challenge.targetVisits, filled: a.challenge.targetVisits })),
+    ...inProgress.map((a) => ({ total: a.challenge.targetVisits, filled: a.visitedSpotIds.size })),
+  ]
+  while (groups.length < MONTHLY_GOAL) groups.push({ total: 3, filled: 0 }) // empty goal slot
+
+  const showPickUp = canPickUpMore(state)
+  const allDone = inProgress.length === 0 && pickableChallenges(state).length === 0
 
   return (
     <section className="space-y-section">
       <div className="flex items-center gap-5">
-        <TallyRing
-          size={120}
-          stroke={10}
-          groups={active.map((a) => ({ total: a.challenge.targetVisits, filled: a.visitedSpotIds.size }))}
-          label={`${visits} visits, ${done} of ${active.length} challenges complete`}
-        >
-          <span className="font-display text-4xl leading-none tabular-nums">{visits}</span>
-          <span className="mt-1 text-xs text-muted">{visits === 1 ? 'visit' : 'visits'}</span>
+        <TallyRing size={120} stroke={10} groups={groups} label={`${done} of ${MONTHLY_GOAL} challenges done this month`}>
+          <span className={cn('font-display text-4xl leading-none tabular-nums', done >= MONTHLY_GOAL && 'text-brand')}>
+            {done}
+          </span>
+          <span className="mt-1 text-xs text-muted">{done > MONTHLY_GOAL ? 'done' : `of ${MONTHLY_GOAL} done`}</span>
         </TallyRing>
         <div className="min-w-0">
-          <h1 className="font-display text-[28px] leading-none">
-            {done} of {active.length} done
-          </h1>
-          <p className="mt-1.5 text-sm text-muted">
-            {visitsLeft === 0
-              ? 'All challenges complete. Extra visits still go into your recap.'
-              : `${visitsLeft} more ${visitsLeft === 1 ? 'visit' : 'visits'} to finish your ${active.length === 1 ? 'challenge' : 'challenges'}.`}
-          </p>
-          {discoveries > 0 && (
+          <h1 className="font-display text-[28px] leading-none">{title}</h1>
+          <p className="mt-1.5 text-sm text-muted">{sub}</p>
+          {(visits > 0 || discoveries > 0) && (
             <p className="mt-1 text-sm text-muted">
-              {discoveries} new {discoveries === 1 ? 'place' : 'places'} discovered
+              {visits} {visits === 1 ? 'visit' : 'visits'}
+              {discoveries > 0 && `, ${discoveries} new ${discoveries === 1 ? 'place' : 'places'}`} so far
             </p>
           )}
         </div>
       </div>
 
-      <ul className="divide-y divide-subtle border-y border-subtle">
-        {active.map((a) => (
-          <li key={a.challenge.id}>
-            <ChallengeRow item={a} />
-          </li>
-        ))}
-        {canPickUpMore(state) && (
-          <li>
-            <button type="button" onClick={() => setPickingUp(true)} className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-control px-2 py-4 text-left transition-colors active:bg-surface-muted">
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-pill border-2 border-dashed border-subtle text-brand">
-                <Plus className="size-6" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold leading-snug">Pick up another challenge</span>
-                <span className="mt-0.5 block text-sm text-muted">A slot is free. Adding one is optional.</span>
-              </span>
-            </button>
-          </li>
-        )}
-      </ul>
+      {(inProgress.length > 0 || showPickUp) && (
+        <div>
+          {done > 0 && <h2 className="mb-2 font-display text-lg leading-tight">In progress</h2>}
+          <ul className="divide-y divide-subtle border-y border-subtle">
+            {inProgress.map((a) => (
+              <li key={a.challenge.id}>
+                <ChallengeRow item={a} />
+              </li>
+            ))}
+            {showPickUp && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setPickingUp(true)}
+                  className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-control px-2 py-4 text-left transition-colors active:bg-surface-muted"
+                >
+                  <span className="flex size-16 shrink-0 items-center justify-center rounded-pill border-2 border-dashed border-subtle text-brand">
+                    <Plus className="size-6" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold leading-snug">Pick up another challenge</span>
+                    <span className="mt-0.5 block text-sm text-muted">
+                      {done >= MONTHLY_GOAL ? 'Go for a bonus. Totally optional.' : 'A slot is free. Adding one is optional.'}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
+
+      {allDone && <p className="text-sm text-muted">You've done every challenge on offer this month.</p>}
+
+      {done > 0 && (
+        <div>
+          <h2 className="mb-2 font-display text-lg leading-tight">Completed this month</h2>
+          <ul className="divide-y divide-subtle border-y border-subtle">
+            {completed.map((a) => (
+              <li key={a.challenge.id}>
+                <ChallengeRow item={a} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <PickUpDrawer open={pickingUp} onOpenChange={setPickingUp} />
     </section>
   )
 }
 
-function ChallengeRow({ item: { challenge, visitedSpotIds, completed } }: { item: ActiveChallenge }) {
+function ChallengeRow({ item: { challenge, visitedSpotIds, completed, completedAt } }: { item: ActiveChallenge }) {
   const count = visitedSpotIds.size
   const target = challenge.targetVisits
-  const status = challengeStatus(count, target)
+  const status =
+    completed && completedAt && count === target
+      ? `Completed ${new Date(completedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`
+      : challengeStatus(count, target)
 
   return (
     <Link
@@ -97,7 +150,7 @@ function ChallengeRow({ item: { challenge, visitedSpotIds, completed } }: { item
       </TallyRing>
       <div className="min-w-0 flex-1">
         <p className="font-semibold leading-snug">{challenge.title}</p>
-        <p className={cn('mt-0.5 text-sm', completed ? 'font-medium text-foreground' : 'text-muted')}>{status}</p>
+        <p className="mt-0.5 text-sm text-muted">{status}</p>
       </div>
       <ChevronRight className="size-5 shrink-0 text-muted" />
     </Link>

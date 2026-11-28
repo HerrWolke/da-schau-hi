@@ -5,6 +5,8 @@ import { availableChallenges, CURRENT_MONTH, getChallenge, type Challenge } from
 export const PICKS_PER_MONTH = 3
 /** Unfinished challenges you can run at once. Completing or dropping one frees a slot. */
 export const MAX_IN_PROGRESS = 3
+/** Challenges to complete per month. More than this counts as bonus. */
+export const MONTHLY_GOAL = 3
 export const ASSIGNED_SPOTS_PER_CHALLENGE = 5
 const STORAGE_KEY = 'daschauhi:v1'
 
@@ -81,6 +83,8 @@ export interface ActiveChallenge {
   /** Unique spots visited in this challenge (assigned or extra pool). */
   visitedSpotIds: Set<string>
   completed: boolean
+  /** When the visit that completed it was logged. */
+  completedAt?: number
 }
 
 /** Picked challenges that still exist in challenges.json, with their progress. */
@@ -88,8 +92,11 @@ export function activeChallenges(state: AppState): ActiveChallenge[] {
   return state.picks.flatMap((pick) => {
     const challenge = getChallenge(pick.challengeId)
     if (!challenge) return []
-    const visitedSpotIds = new Set(state.visits.filter((v) => v.challengeId === challenge.id).map((v) => v.spotId))
-    return [{ challenge, pick, visitedSpotIds, completed: visitedSpotIds.size >= challenge.targetVisits }]
+    const visits = state.visits.filter((v) => v.challengeId === challenge.id).sort((a, b) => a.at - b.at)
+    const visitedSpotIds = new Set(visits.map((v) => v.spotId))
+    const completed = visitedSpotIds.size >= challenge.targetVisits
+    const completedAt = completed ? visits[challenge.targetVisits - 1].at : undefined
+    return [{ challenge, pick, visitedSpotIds, completed, completedAt }]
   })
 }
 
