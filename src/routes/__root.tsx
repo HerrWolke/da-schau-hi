@@ -1,6 +1,7 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
 import { AppHeader } from '@/components/AppHeader'
 import { BottomNav } from '@/components/BottomNav'
+import { CheckInDialog } from '@/components/CheckInDialog'
 import { AppProvider } from '@/state/AppProvider'
 
 export const Route = createRootRoute({
@@ -19,6 +20,7 @@ function RootLayout() {
         </main>
         <BottomNav />
       </div>
+      <CheckInDialog />
     </AppProvider>
   )
 }

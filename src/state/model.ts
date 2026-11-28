@@ -1,9 +1,12 @@
 // App state shape, persistence and pure helpers. No React in here.
-import { CURRENT_MONTH, getChallenge, type Challenge } from '@/data'
+import { availableChallenges, CURRENT_MONTH, getChallenge, type Challenge } from '@/data'
 
+/** Most challenges you can pick at the start of a month (at least 1). */
 export const PICKS_PER_MONTH = 3
+/** Unfinished challenges you can run at once. Completing or dropping one frees a slot. */
+export const MAX_IN_PROGRESS = 3
 export const ASSIGNED_SPOTS_PER_CHALLENGE = 5
-const STORAGE_KEY = 'umananda:v1'
+const STORAGE_KEY = 'daschauhi:v1'
 
 /** A challenge the user picked this month, with the spots randomly dealt to them. */
 export interface ActivePick {
@@ -56,7 +59,7 @@ export function saveState(state: AppState): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
   } catch (err) {
     // Quota exceeded (too many photos) or storage blocked: keep running in memory.
-    console.warn('UmanandDa: could not persist state', err)
+    console.warn('DaSchauHi: could not persist state', err)
   }
 }
 
@@ -88,4 +91,27 @@ export function activeChallenges(state: AppState): ActiveChallenge[] {
     const visitedSpotIds = new Set(state.visits.filter((v) => v.challengeId === challenge.id).map((v) => v.spotId))
     return [{ challenge, pick, visitedSpotIds, completed: visitedSpotIds.size >= challenge.targetVisits }]
   })
+}
+
+/** One-line progress text for a challenge, e.g. "2 more visits to go". */
+export function challengeStatus(count: number, target: number): string {
+  if (count >= target) {
+    const extra = count - target
+    return extra > 0 ? `Complete, plus ${extra} extra ${extra === 1 ? 'visit' : 'visits'}` : 'Complete'
+  }
+  if (count === 0) return `Visit ${target} spots to complete`
+  const left = target - count
+  return `${left} more ${left === 1 ? 'visit' : 'visits'} to go`
+}
+
+/** Challenges available this month that you haven't picked up yet. */
+export function pickableChallenges(state: AppState): Challenge[] {
+  const picked = new Set(state.picks.map((p) => p.challengeId))
+  return availableChallenges().filter((c) => !picked.has(c.id))
+}
+
+/** True when a slot is free (fewer than MAX_IN_PROGRESS unfinished) and something is left to pick. */
+export function canPickUpMore(state: AppState): boolean {
+  const inProgress = activeChallenges(state).filter((a) => !a.completed).length
+  return state.picks.length > 0 && inProgress < MAX_IN_PROGRESS && pickableChallenges(state).length > 0
 }

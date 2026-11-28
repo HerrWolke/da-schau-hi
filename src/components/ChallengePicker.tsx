@@ -7,13 +7,13 @@ import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import { ASSIGNED_SPOTS_PER_CHALLENGE, PICKS_PER_MONTH } from '@/state/model'
 
-/** Onboarding: pick 3 of the N challenges available this month. */
+/** Onboarding: pick 1 to 3 of the N challenges available this month. */
 export function ChallengePicker() {
   const { startMonth } = useApp()
   const options = availableChallenges()
-  const required = Math.min(PICKS_PER_MONTH, options.length)
+  const max = Math.min(PICKS_PER_MONTH, options.length)
   const [selected, setSelected] = useState<string[]>([])
-  const full = selected.length >= required
+  const full = selected.length >= max
 
   const toggle = (id: string) =>
     setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : full ? s : [...s, id]))
@@ -21,9 +21,9 @@ export function ChallengePicker() {
   return (
     <section className="space-y-section">
       <div>
-        <h1 className="font-display text-[28px] leading-[1.1]">Pick {required} challenges</h1>
+        <h1 className="font-display text-[28px] leading-[1.1]">Pick up to {max} challenges</h1>
         <p className="mt-2 text-[15px] text-muted">
-          Each one comes with {ASSIGNED_SPOTS_PER_CHALLENGE} spots picked at random. Visit any 3 to complete it.
+          Start small if you like. You can pick up more later. Each challenge comes with {ASSIGNED_SPOTS_PER_CHALLENGE} random spots: visit any 3 to complete it.
         </p>
       </div>
 
@@ -39,7 +39,7 @@ export function ChallengePicker() {
                 disabled={disabled}
                 onClick={() => toggle(c.id)}
                 className={cn(
-                  'flex w-full items-start gap-4 rounded-card border bg-surface p-card text-left transition',
+                  'flex w-full items-start gap-4 rounded-card border bg-surface p-card text-left transition active:scale-[0.98]',
                   isSelected ? 'border-brand ring-1 ring-brand' : 'border-subtle',
                   disabled && 'opacity-45',
                 )}
@@ -78,10 +78,12 @@ export function ChallengePicker() {
       <div className="sticky bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom))] -mx-page bg-surface/90 px-page py-3 backdrop-blur">
         <Button
           className="h-12 w-full rounded-control text-base font-semibold"
-          disabled={!full}
+          disabled={selected.length === 0}
           onClick={() => startMonth(selected)}
         >
-          {full ? 'Start challenges' : `Pick ${required - selected.length} more`}
+          {selected.length === 0
+            ? 'Pick at least 1'
+            : `Start with ${selected.length} ${selected.length === 1 ? 'challenge' : 'challenges'}`}
         </Button>
       </div>
     </section>

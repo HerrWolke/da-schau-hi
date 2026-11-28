@@ -1,14 +1,17 @@
+import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Plus } from 'lucide-react'
+import { PickUpDrawer } from '@/components/PickUpDrawer'
 import { Pictogram } from '@/components/Pictogram'
 import { TallyRing } from '@/components/TallyRing'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
-import { activeChallenges, type ActiveChallenge } from '@/state/model'
+import { activeChallenges, canPickUpMore, challengeStatus, type ActiveChallenge } from '@/state/model'
 
 /** The active month: one tally ring for the whole month, then a ring per challenge. */
 export function MonthDashboard() {
-  const { state, resetPicks } = useApp()
+  const { state } = useApp()
+  const [pickingUp, setPickingUp] = useState(false)
   const active = activeChallenges(state)
   const done = active.filter((a) => a.completed).length
   const visitsLeft = active.reduce((n, a) => n + Math.max(0, a.challenge.targetVisits - a.visitedSpotIds.size), 0)
@@ -34,7 +37,7 @@ export function MonthDashboard() {
           <p className="mt-1.5 text-sm text-muted">
             {visitsLeft === 0
               ? 'All challenges complete. Extra visits still go into your recap.'
-              : `${visitsLeft} more ${visitsLeft === 1 ? 'visit' : 'visits'} to finish your challenges.`}
+              : `${visitsLeft} more ${visitsLeft === 1 ? 'visit' : 'visits'} to finish your ${active.length === 1 ? 'challenge' : 'challenges'}.`}
           </p>
           {discoveries > 0 && (
             <p className="mt-1 text-sm text-muted">
@@ -50,13 +53,22 @@ export function MonthDashboard() {
             <ChallengeRow item={a} />
           </li>
         ))}
+        {canPickUpMore(state) && (
+          <li>
+            <button type="button" onClick={() => setPickingUp(true)} className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-4 rounded-control px-2 py-4 text-left transition-colors active:bg-surface-muted">
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-pill border-2 border-dashed border-subtle text-brand">
+                <Plus className="size-6" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold leading-snug">Pick up another challenge</span>
+                <span className="mt-0.5 block text-sm text-muted">A slot is free. Adding one is optional.</span>
+              </span>
+            </button>
+          </li>
+        )}
       </ul>
 
-      {visits === 0 && (
-        <button type="button" onClick={resetPicks} className="mx-auto block text-sm text-muted underline">
-          Change my picks
-        </button>
-      )}
+      <PickUpDrawer open={pickingUp} onOpenChange={setPickingUp} />
     </section>
   )
 }
@@ -64,22 +76,13 @@ export function MonthDashboard() {
 function ChallengeRow({ item: { challenge, visitedSpotIds, completed } }: { item: ActiveChallenge }) {
   const count = visitedSpotIds.size
   const target = challenge.targetVisits
-  const extra = Math.max(0, count - target)
-  const left = target - count
-
-  const status = completed
-    ? extra > 0
-      ? `Complete, plus ${extra} extra ${extra === 1 ? 'visit' : 'visits'}`
-      : 'Complete'
-    : count === 0
-      ? `Visit ${target} spots to complete`
-      : `${left} more ${left === 1 ? 'visit' : 'visits'} to go`
+  const status = challengeStatus(count, target)
 
   return (
     <Link
       to="/challenge/$challengeId"
       params={{ challengeId: challenge.id }}
-      className="flex items-center gap-4 py-4"
+      className="-mx-2 flex items-center gap-4 rounded-control px-2 py-4 transition-colors active:bg-surface-muted"
     >
       <TallyRing
         size={64}
