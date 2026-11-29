@@ -1,5 +1,5 @@
-import { MapPin } from 'lucide-react'
-import { formatDay } from '@/lib/format'
+import { Check, MapPin } from 'lucide-react'
+import { formatDay, monthName } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import { SceneCard } from './MunichScene'
@@ -8,13 +8,13 @@ import { useRecap } from './useRecap'
 
 export function PlacesSlide() {
   const { toggleRecapPlace } = useApp()
-  const { places } = useRecap()
+  const { places, month } = useRecap()
 
   return (
     <div className="space-y-section">
       <SlideHeading
         title="New places you found"
-        subtitle="Spots outside your challenges that you passed by. Keep the ones that belong in your recap."
+        subtitle={`You also passed by these spots along the way! Every place you keep joins your ${monthName(month)} memories and your share card. Tap Kept to leave one out.`}
       />
       {places.length === 0 ? (
         <SceneCard scene="route" title="No new places this time">
@@ -36,11 +36,17 @@ export function PlacesSlide() {
                 onClick={() => toggleRecapPlace(bonusSpotId)}
                 aria-pressed={kept}
                 className={cn(
-                  'shrink-0 rounded-pill px-3.5 py-1.5 text-sm font-semibold transition-colors',
+                  'flex shrink-0 items-center gap-1 rounded-pill px-3.5 py-1.5 text-sm font-semibold transition-colors',
                   kept ? 'bg-reward text-on-reward' : 'border border-subtle text-muted',
                 )}
               >
-                {kept ? 'Keep' : 'Removed'}
+                {kept ? (
+                  <>
+                    <Check className="size-4" strokeWidth={3} /> Kept
+                  </>
+                ) : (
+                  'Keep'
+                )}
               </button>
             </li>
           ))}

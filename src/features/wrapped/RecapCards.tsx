@@ -6,7 +6,7 @@ import { formatDay, monthLabel, monthName, pluralWord, withCount } from '@/lib/f
 import { cn } from '@/lib/utils'
 import { goalRingGroups, type ActiveChallenge } from '@/state/selectors'
 import { MunichSkyline } from './MunichScene'
-import { photoCaption } from './PhotoCarousel'
+import { photoCaption } from './PhotoStory'
 import type { TopSpot } from './topSpots'
 import type { VisitPhoto } from './useVisitPhotos'
 

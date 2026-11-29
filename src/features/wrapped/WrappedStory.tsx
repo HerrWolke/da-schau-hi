@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import { KindlSlide, type KindlPicks } from './KindlSlide'
 import { PlacesSlide } from './PlacesSlide'
-import { photoCaption } from './PhotoCarousel'
+import { photoCaption } from './PhotoStory'
 import { RecapSlide } from './RecapSlide'
 import { ShareSlide } from './ShareSlide'
 import { recapResult } from '@/state/recap'
@@ -72,14 +72,9 @@ function Story() {
 
       <div
         key={slide}
-        className="min-h-0 flex-1 overflow-y-auto px-page pt-2 pb-section duration-300 animate-in fade-in slide-in-from-right-4 motion-reduce:animate-none"
+        className="min-h-0 flex-1 overflow-y-auto px-page pt-3 pb-section duration-300 animate-in fade-in slide-in-from-right-4 motion-reduce:animate-none"
       >
-        {slide === 0 && (
-          <RecapSlide
-            visitPhotos={visitPhotos}
-            onOpenPhoto={(startIndex) => setLightbox({ photos: visitPhotos.photos, startIndex })}
-          />
-        )}
+        {slide === 0 && <RecapSlide visitPhotos={visitPhotos} />}
         {slide === 1 && <PlacesSlide />}
         {slide === KINDL_SLIDE && (
           <KindlSlide
