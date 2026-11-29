@@ -13,7 +13,7 @@ interface FavouritesProps {
   standings: SpotStanding[]
   showPremise: boolean
   onOpenSpot: (standing: SpotStanding) => void
-  onOpenPremise: (challengeId: string) => void
+  onOpenPremise: (challengeKey: string) => void
 }
 
 export function Favourites({ title, intro, standings, showPremise, onOpenSpot, onOpenPremise }: FavouritesProps) {
@@ -31,7 +31,7 @@ export function Favourites({ title, intro, standings, showPremise, onOpenSpot, o
             <StandingRow
               standing={standing}
               rank={index + 1}
-              yourKindl={gaveKindl(state.communitySubmissions, standing.challenge.id, standing.spot.id)}
+              yourKindl={gaveKindl(state.communitySubmissions, standing.challenge.key, standing.spot.id)}
               showPremise={showPremise}
               onOpen={onOpenSpot}
               onOpenPremise={onOpenPremise}

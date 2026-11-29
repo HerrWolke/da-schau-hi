@@ -5,12 +5,13 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
-import { activeChallenges } from '@/state/selectors'
 import { KindlSlide, type KindlPicks } from './KindlSlide'
 import { PlacesSlide } from './PlacesSlide'
 import { photoCaption } from './PhotoCarousel'
 import { RecapSlide } from './RecapSlide'
 import { ShareSlide } from './ShareSlide'
+import { recapResult } from '@/state/recap'
+import { useRecap } from './useRecap'
 import { useVisitPhotos, type VisitPhoto } from './useVisitPhotos'
 
 const SLIDE_COUNT = 4
@@ -31,14 +32,15 @@ function Story() {
   const { state, closeWrapped, submitKindls } = useApp()
   const [slide, setSlide] = useState(0)
   const [kindlPicks, setKindlPicks] = useState<KindlPicks>({})
-  const visitPhotos = useVisitPhotos(state.visits)
+  const recap = useRecap()
+  const visitPhotos = useVisitPhotos(recap.month, recap.visits)
   const [lightbox, setLightbox] = useState<{ photos: VisitPhoto[]; startIndex: number } | null>(null)
   const closeLightbox = useCallback(() => setLightbox(null), [])
-  const awards = Object.entries(kindlPicks).flatMap(([challengeId, spotIds]) =>
-    spotIds.map((spotId) => ({ challengeId, spotId })),
+  const awards = Object.entries(kindlPicks).flatMap(([challengeKey, spotIds]) =>
+    spotIds.map((spotId) => ({ challengeKey, spotId })),
   )
-  const hasVisits = activeChallenges(state).some((entry) => entry.visitedSpotIds.size > 0)
-  const voting = slide === KINDL_SLIDE && hasVisits && !state.wrapped
+  const hasVisits = recap.challenges.some((entry) => entry.visitedSpotIds.size > 0)
+  const voting = slide === KINDL_SLIDE && hasVisits && !recapResult(state)
   const lastSlide = slide === SLIDE_COUNT - 1
 
   const onPrimary = () => {

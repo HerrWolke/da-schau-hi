@@ -2,24 +2,31 @@ import achievementsJson from './achievements.json'
 import bonusSpotsJson from './bonusSpots.json'
 import challengesJson from './challenges.json'
 import communityVotesJson from './communityVotes.json'
-import type { AchievementsFile, BonusSpot, Challenge, CommunityVote, Spot } from './types'
+import recapJson from './recap.json'
+import type { AchievementsFile, BonusSpot, Challenge, ChallengeData, CommunityVote, RecapSeed, Spot } from './types'
 
 export type * from './types'
 
 export const CURRENT_MONTH = '2026-12'
 
-export const challenges = challengesJson as Challenge[]
+export const challengeKey = ({ id, month }: Pick<ChallengeData, 'id' | 'month'>) => `${id}:${month}`
+
+export const challenges: Challenge[] = (challengesJson as ChallengeData[]).map((challenge) => ({
+  ...challenge,
+  key: challengeKey(challenge),
+}))
 export const bonusSpots = bonusSpotsJson as BonusSpot[]
 export const badges = (achievementsJson as AchievementsFile).badges
 export const seedHistory = (achievementsJson as AchievementsFile).seedHistory
 export const communitySeed = communityVotesJson as CommunityVote[]
+export const recapSeed = recapJson as RecapSeed
 
-export function getChallenge(id: string): Challenge | undefined {
-  return challenges.find((challenge) => challenge.id === id)
+export function getChallenge(key: string): Challenge | undefined {
+  return challenges.find((challenge) => challenge.key === key)
 }
 
-export function getSpot(challengeId: string, spotId: string): Spot | undefined {
-  return getChallenge(challengeId)?.spots.find((spot) => spot.id === spotId)
+export function getSpot(challengeKey: string, spotId: string): Spot | undefined {
+  return getChallenge(challengeKey)?.spots.find((spot) => spot.id === spotId)
 }
 
 export function getBonusSpot(id: string): BonusSpot | undefined {

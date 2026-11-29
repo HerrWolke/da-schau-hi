@@ -9,7 +9,7 @@ interface ArrivalNotificationsPlugin {
     id: number
     title: string
     body: string
-    challengeId: string
+    challengeKey: string
     spotId: string
     source: VisitSource
     arrivedAt: number
@@ -22,7 +22,7 @@ interface ArrivalNotificationsPlugin {
 
 export interface ArrivalAnswer {
   action: 'yes' | 'no'
-  challengeId: string
+  challengeKey: string
   spotId: string
   source: VisitSource
   arrivedAt: number
@@ -31,7 +31,7 @@ export interface ArrivalAnswer {
 export interface Arrival {
   spotName: string
   challengeTitle: string
-  challengeId: string
+  challengeKey: string
   spotId: string
   source: VisitSource
   arrivedAt: number
@@ -60,7 +60,7 @@ export function notifyArrival(arrival: Arrival): void {
     id: Date.now() % 1_000_000_000,
     title: `You're at "${arrival.spotName}"!`,
     body: `Did we catch that correctly? Just tap yes to log to "${arrival.challengeTitle}".`,
-    challengeId: arrival.challengeId,
+    challengeKey: arrival.challengeKey,
     spotId: arrival.spotId,
     source: arrival.source,
     arrivedAt: arrival.arrivedAt,

@@ -1,12 +1,10 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ChevronRight, MapPinOff, Plus } from 'lucide-react'
-import { CURRENT_MONTH } from '@/data'
 import { ChallengeRing } from '@/components/ChallengeRing'
-import { KindlIcon } from '@/components/KindlIcon'
 import { TallyRing } from '@/components/TallyRing'
 import { openLocationSettings } from '@/features/tracking/location'
-import { formatDay, monthName, pluralWord, withCount } from '@/lib/format'
+import { formatDay, pluralWord, withCount } from '@/lib/format'
 import { isNativeApp } from '@/lib/platform'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
@@ -19,6 +17,7 @@ import {
   pickableChallenges,
   type ActiveChallenge,
 } from '@/state/selectors'
+import { WrappedEntry } from '@/features/wrapped/WrappedEntry'
 import { PickUpDrawer } from './PickUpDrawer'
 
 function goalCopy(done: number): { title: string; subtitle: string } {
@@ -33,7 +32,7 @@ function goalCopy(done: number): { title: string; subtitle: string } {
 }
 
 export function MonthDashboard() {
-  const { state, geoStatus, openWrapped } = useApp()
+  const { state, geoStatus } = useApp()
   const [pickingUp, setPickingUp] = useState(false)
   const active = activeChallenges(state)
   const inProgress = active.filter((entry) => !entry.completed)
@@ -74,7 +73,7 @@ export function MonthDashboard() {
           {done > 0 && <h2 className="mb-2 font-display text-lg leading-tight">In progress</h2>}
           <ul className="row-list">
             {inProgress.map((entry) => (
-              <li key={entry.challenge.id}>
+              <li key={entry.challenge.key}>
                 <ChallengeRow entry={entry} />
               </li>
             ))}
@@ -104,7 +103,7 @@ export function MonthDashboard() {
           <h2 className="mb-2 font-display text-lg leading-tight">Completed this month</h2>
           <ul className="row-list">
             {completed.map((entry) => (
-              <li key={entry.challenge.id}>
+              <li key={entry.challenge.key}>
                 <ChallengeRow entry={entry} />
               </li>
             ))}
@@ -112,20 +111,7 @@ export function MonthDashboard() {
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={openWrapped}
-        className="surface-inverse flex w-full items-center gap-4 rounded-card bg-rauten p-card text-left transition-transform active:scale-[0.99]"
-      >
-        <KindlIcon className="size-10 shrink-0 text-reward" />
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg leading-tight">Your {monthName(CURRENT_MONTH)} Wrapped</span>
-          <span className="mt-0.5 block text-sm text-muted">
-            {state.wrapped ? 'Your recap and Kindl votes.' : 'Your month in review, and your Kindl votes to hand out.'}
-          </span>
-        </span>
-        <ChevronRight className="size-5 shrink-0 text-muted" />
-      </button>
+      <WrappedEntry />
 
       <PickUpDrawer open={pickingUp} onOpenChange={setPickingUp} />
     </section>
@@ -159,8 +145,8 @@ function ChallengeRow({ entry: { challenge, visitedSpotIds, completed, completed
 
   return (
     <Link
-      to="/challenge/$challengeId"
-      params={{ challengeId: challenge.id }}
+      to="/challenge/$challengeKey"
+      params={{ challengeKey: challenge.key }}
       className="tap-row flex items-center gap-4 py-4"
     >
       <ChallengeRing challenge={challenge} visitedCount={visitedCount} />

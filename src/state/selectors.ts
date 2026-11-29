@@ -1,6 +1,6 @@
 import { archivedChallenges, availableChallenges, getChallenge, type Challenge } from '@/data'
 import { withCount } from '@/lib/format'
-import { MAX_IN_PROGRESS, MONTHLY_GOAL, type ActivePick, type AppState } from './model'
+import { MAX_IN_PROGRESS, MONTHLY_GOAL, type ActivePick, type AppState, type Visit } from './model'
 
 export interface ActiveChallenge {
   challenge: Challenge
@@ -10,12 +10,13 @@ export interface ActiveChallenge {
   completedAt?: number
 }
 
-export function activeChallenges(state: AppState): ActiveChallenge[] {
-  return state.picks.flatMap((pick) => {
-    const challenge = getChallenge(pick.challengeId)
+/** Progress of each picked challenge from the visits logged for it. */
+export function challengeProgress(picks: ActivePick[], allVisits: Visit[]): ActiveChallenge[] {
+  return picks.flatMap((pick) => {
+    const challenge = getChallenge(pick.challengeKey)
     if (!challenge) return []
-    const visits = state.visits
-      .filter((visit) => visit.challengeId === challenge.id)
+    const visits = allVisits
+      .filter((visit) => visit.challengeKey === challenge.key)
       .sort((earlier, later) => earlier.at - later.at)
     const visitedSpotIds = new Set(visits.map((visit) => visit.spotId))
     const completed = visitedSpotIds.size >= challenge.targetVisits
@@ -24,8 +25,12 @@ export function activeChallenges(state: AppState): ActiveChallenge[] {
   })
 }
 
-export function findActiveChallenge(state: AppState, challengeId: string): ActiveChallenge | undefined {
-  return activeChallenges(state).find((active) => active.challenge.id === challengeId)
+export function activeChallenges(state: AppState): ActiveChallenge[] {
+  return challengeProgress(state.picks, state.visits)
+}
+
+export function findActiveChallenge(state: AppState, challengeKey: string): ActiveChallenge | undefined {
+  return activeChallenges(state).find((active) => active.challenge.key === challengeKey)
 }
 
 export function challengeStatus(visitedCount: number, target: number): string {
@@ -38,13 +43,13 @@ export function challengeStatus(visitedCount: number, target: number): string {
 }
 
 export function offeredChallenges(state: AppState): Challenge[] {
-  const activated = archivedChallenges().filter((challenge) => state.activatedChallengeIds.includes(challenge.id))
+  const activated = archivedChallenges().filter((challenge) => state.activatedChallengeKeys.includes(challenge.key))
   return [...availableChallenges(), ...activated]
 }
 
 export function pickableChallenges(state: AppState): Challenge[] {
-  const picked = new Set(state.picks.map((pick) => pick.challengeId))
-  return offeredChallenges(state).filter((challenge) => !picked.has(challenge.id))
+  const picked = new Set(state.picks.map((pick) => pick.challengeKey))
+  return offeredChallenges(state).filter((challenge) => !picked.has(challenge.key))
 }
 
 /** Onboarding is over and fewer than the maximum challenges are still unfinished. */

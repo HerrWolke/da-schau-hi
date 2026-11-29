@@ -5,15 +5,16 @@ import type { AppState, CheckInRequest, KindlAward } from './model'
 export interface AppContextValue {
   state: AppState
   startMonth: (challengeIds: string[]) => void
-  addChallenge: (challengeId: string) => void
-  dropChallenge: (challengeId: string) => void
+  addChallenge: (challengeKey: string) => void
+  dropChallenge: (challengeKey: string) => void
   logVisit: (request: CheckInRequest & { photo?: string }) => void
-  markLeft: (challengeId: string, spotId: string, leftAt: number) => void
+  markLeft: (challengeKey: string, spotId: string, leftAt: number) => void
   logDiscovery: (bonusSpotId: string) => void
-  toggleDiscoveryKept: (bonusSpotId: string) => void
+  toggleRecapPlace: (bonusSpotId: string) => void
   submitKindls: (kindls: KindlAward[]) => void
-  activateChallenge: (challengeId: string) => void
+  activateChallenge: (challengeKey: string) => void
   resetMonth: () => void
+  redoWrapped: () => void
 
   checkIn: CheckInRequest | null
   openCheckIn: (request: CheckInRequest) => void

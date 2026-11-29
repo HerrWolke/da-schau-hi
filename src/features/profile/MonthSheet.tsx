@@ -53,9 +53,9 @@ function MonthDetail({ past }: { past: PastMonth }) {
       {done > 0 ? (
         <ul className="mt-2 row-list">
           {past.completed.map((completed) => {
-            const challenge = completed.challengeId ? getChallenge(completed.challengeId) : undefined
+            const challenge = completed.challengeKey ? getChallenge(completed.challengeKey) : undefined
             return (
-              <li key={completed.challengeId ?? completed.title} className="flex items-center gap-3 py-3">
+              <li key={completed.challengeKey ?? completed.title} className="flex items-center gap-3 py-3">
                 <Pictogram category={challenge?.category ?? ''} className="size-6 shrink-0 text-reward" />
                 <span className="min-w-0 flex-1 font-semibold">{completed.title}</span>
                 <Check className="size-5 shrink-0 text-success" strokeWidth={3} />

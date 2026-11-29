@@ -44,7 +44,7 @@ function SpotRow({ spot, visit, onLog }: { spot: Spot; visit?: Visit; onLog?: (s
       <div className="min-w-0 flex-1">
         <p className="leading-snug font-semibold">{spot.name}</p>
         <p className="text-sm text-muted">{spot.district}</p>
-        <p className="mt-1.5 text-sm">{spot.hint}</p>
+        {spot.hint && <p className="mt-1.5 text-sm">{spot.hint}</p>}
 
         <div className="mt-3 flex items-center gap-4">
           {visit ? (

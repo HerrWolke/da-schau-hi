@@ -1,11 +1,13 @@
-import { MapPin, RotateCcw, Satellite } from 'lucide-react'
-import { bonusSpots } from '@/data'
+import { MapPin, RotateCcw, Satellite, Undo2 } from 'lucide-react'
+import { bonusSpots, recapSeed } from '@/data'
 import { KindlIcon } from '@/components/KindlIcon'
 import { Pictogram } from '@/components/Pictogram'
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import type { GeoStatus, SimulatedPosition } from '@/features/tracking/location'
+import { monthName } from '@/lib/format'
 import { isNativeApp } from '@/lib/platform'
 import { useApp } from '@/state/context'
+import { recapResult } from '@/state/recap'
 import { activeChallenges } from '@/state/selectors'
 
 const statusText: Record<GeoStatus, string> = {
@@ -19,7 +21,7 @@ const statusText: Record<GeoStatus, string> = {
 const isHackaTum = (name: string) => Number(name.includes('HackaTUM'))
 
 export function DemoDrawer({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const { state, geoStatus, simulated, setSimulated, resetMonth, openWrapped } = useApp()
+  const { state, geoStatus, simulated, setSimulated, resetMonth, openWrapped, redoWrapped } = useApp()
   const active = activeChallenges(state)
   const discovered = new Set(state.discoveries.map((discovery) => discovery.bonusSpotId))
   const undiscoveredPlaces = bonusSpots
@@ -64,7 +66,7 @@ export function DemoDrawer({ open, onOpenChange }: { open: boolean; onOpenChange
                 const unvisited = challenge.spots.filter((spot) => !visitedSpotIds.has(spot.id))
                 if (unvisited.length === 0) return null
                 return (
-                  <div key={challenge.id} className="mt-3">
+                  <div key={challenge.key} className="mt-3">
                     <p className="flex items-center gap-2 text-sm font-semibold">
                       <Pictogram category={challenge.category} className="size-4 text-brand" />
                       {challenge.title}
@@ -110,17 +112,25 @@ export function DemoDrawer({ open, onOpenChange }: { open: boolean; onOpenChange
             </section>
           )}
 
-          {active.length > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              close()
+              openWrapped()
+            }}
+            className="flex w-full items-center gap-3 rounded-control bg-surface-muted px-4 py-3 text-left text-sm font-semibold"
+          >
+            <KindlIcon className="size-5 text-brand" />
+            Open {monthName(recapSeed.month)} Wrapped
+          </button>
+          {recapResult(state) && (
             <button
               type="button"
-              onClick={() => {
-                close()
-                openWrapped()
-              }}
+              onClick={redoWrapped}
               className="flex w-full items-center gap-3 rounded-control bg-surface-muted px-4 py-3 text-left text-sm font-semibold"
             >
-              <KindlIcon className="size-5 text-brand" />
-              Jump to Month-End Wrapped
+              <Undo2 className="size-5 text-brand" />
+              Redo {monthName(recapSeed.month)} Wrapped (vote again)
             </button>
           )}
 

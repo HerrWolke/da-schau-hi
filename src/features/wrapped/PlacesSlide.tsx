@@ -1,17 +1,14 @@
 import { MapPin } from 'lucide-react'
-import { getBonusSpot } from '@/data'
 import { formatDay } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import { SceneCard } from './MunichScene'
 import { SlideHeading } from './SlideHeading'
+import { useRecap } from './useRecap'
 
 export function PlacesSlide() {
-  const { state, toggleDiscoveryKept } = useApp()
-  const places = state.discoveries.flatMap((discovery) => {
-    const spot = getBonusSpot(discovery.bonusSpotId)
-    return spot ? [{ ...discovery, spot }] : []
-  })
+  const { toggleRecapPlace } = useApp()
+  const { places } = useRecap()
 
   return (
     <div className="space-y-section">
@@ -36,7 +33,7 @@ export function PlacesSlide() {
               </div>
               <button
                 type="button"
-                onClick={() => toggleDiscoveryKept(bonusSpotId)}
+                onClick={() => toggleRecapPlace(bonusSpotId)}
                 aria-pressed={kept}
                 className={cn(
                   'shrink-0 rounded-pill px-3.5 py-1.5 text-sm font-semibold transition-colors',

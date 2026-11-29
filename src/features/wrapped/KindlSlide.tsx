@@ -6,11 +6,13 @@ import { Pictogram } from '@/components/Pictogram'
 import { withCount } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
-import { activeChallenges, kindlTokens } from '@/state/selectors'
+import { recapResult } from '@/state/recap'
+import { kindlTokens } from '@/state/selectors'
 import { SlideHeading } from './SlideHeading'
+import { useRecap } from './useRecap'
 import type { VisitPhoto } from './useVisitPhotos'
 
-/** challengeId → spot IDs that get a Kindl */
+/** challengeKey → spot IDs that get a Kindl */
 export type KindlPicks = Record<string, string[]>
 
 interface KindlSlideProps {
@@ -22,11 +24,11 @@ interface KindlSlideProps {
 
 export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlideProps) {
   const { state } = useApp()
-  const candidates = activeChallenges(state).filter((entry) => entry.visitedSpotIds.size > 0)
-  const photosOf = (challengeId: string, spotId: string) =>
-    photos.filter((photo) => photo.challengeId === challengeId && photo.spotId === spotId)
-  const photoButton = (challengeId: string, spotId: string, spotName: string) => {
-    const spotPhotos = photosOf(challengeId, spotId)
+  const candidates = useRecap().challenges.filter((entry) => entry.visitedSpotIds.size > 0)
+  const photosOf = (challengeKey: string, spotId: string) =>
+    photos.filter((photo) => photo.challengeKey === challengeKey && photo.spotId === spotId)
+  const photoButton = (challengeKey: string, spotId: string, spotName: string) => {
+    const spotPhotos = photosOf(challengeKey, spotId)
     return (
       spotPhotos.length > 0 && (
         <SpotPhotoButton photos={spotPhotos} spotName={spotName} onOpen={() => onOpenPhotos(spotPhotos)} />
@@ -43,7 +45,8 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
     )
   }
 
-  if (state.wrapped) {
+  const result = recapResult(state)
+  if (result) {
     return (
       <div className="space-y-section">
         <SlideHeading
@@ -51,18 +54,18 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
           subtitle="Your votes now count in the community ranking. Anonymous: no name, no location."
         />
         <ul className="row-list">
-          {state.wrapped.kindls.map(({ challengeId, spotId }) => {
-            const spotName = getSpot(challengeId, spotId)?.name ?? spotId
+          {result.kindls.map(({ challengeKey, spotId }) => {
+            const spotName = getSpot(challengeKey, spotId)?.name ?? spotId
             return (
-              <li key={challengeId + spotId} className="flex items-center gap-3 py-3">
+              <li key={challengeKey + spotId} className="flex items-center gap-3 py-3">
                 <KindlIcon className="size-6 shrink-0 text-reward" />
                 <div className="min-w-0 flex-1">
                   <p className="leading-snug font-semibold">{spotName}</p>
                   <p className="text-sm text-muted">
-                    {candidates.find((entry) => entry.challenge.id === challengeId)?.challenge.title}
+                    {candidates.find((entry) => entry.challenge.key === challengeKey)?.challenge.title}
                   </p>
                 </div>
-                {photoButton(challengeId, spotId, spotName)}
+                {photoButton(challengeKey, spotId, spotName)}
               </li>
             )
           })}
@@ -72,14 +75,14 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
   }
 
   // Functional update: quick successive taps must not overwrite each other.
-  const toggle = (challengeId: string, spotId: string, tokens: number) =>
+  const toggle = (challengeKey: string, spotId: string, tokens: number) =>
     onChange((previous) => {
-      const chosen = previous[challengeId] ?? []
+      const chosen = previous[challengeKey] ?? []
       let next = chosen
       if (chosen.includes(spotId)) next = chosen.filter((id) => id !== spotId)
       else if (chosen.length < tokens) next = [...chosen, spotId]
       else if (tokens === 1) next = [spotId]
-      return { ...previous, [challengeId]: next }
+      return { ...previous, [challengeKey]: next }
     })
 
   return (
@@ -90,10 +93,10 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
       />
       {candidates.map(({ challenge, visitedSpotIds }) => {
         const tokens = kindlTokens(visitedSpotIds.size)
-        const chosen = picks[challenge.id] ?? []
+        const chosen = picks[challenge.key] ?? []
         const visitedSpots = challenge.spots.filter((spot) => visitedSpotIds.has(spot.id))
         return (
-          <div key={challenge.id}>
+          <div key={challenge.key}>
             <div className="flex items-center gap-2">
               <Pictogram category={challenge.category} className="size-5 shrink-0 text-reward" />
               <h3 className="min-w-0 flex-1 font-semibold">{challenge.title}</h3>
@@ -103,6 +106,7 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
                 ))}
               </span>
             </div>
+            <p className="mt-1 text-sm text-muted">{challenge.question}</p>
             <ul className="mt-2 row-list">
               {visitedSpots.map((spot) => {
                 const given = chosen.includes(spot.id)
@@ -113,7 +117,7 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
                       type="button"
                       aria-pressed={given}
                       disabled={blocked}
-                      onClick={() => toggle(challenge.id, spot.id, tokens)}
+                      onClick={() => toggle(challenge.key, spot.id, tokens)}
                       className="-ml-2 flex min-w-0 flex-1 items-center gap-3 rounded-control py-3 pl-2 text-left transition-colors active:bg-surface-muted disabled:opacity-45"
                     >
                       <span
@@ -127,7 +131,7 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
                       <span className={cn('min-w-0 flex-1 leading-snug', given && 'font-semibold')}>{spot.name}</span>
                       {given && <Check className="size-5 shrink-0 text-reward" />}
                     </button>
-                    {photoButton(challenge.id, spot.id, spot.name)}
+                    {photoButton(challenge.key, spot.id, spot.name)}
                   </li>
                 )
               })}

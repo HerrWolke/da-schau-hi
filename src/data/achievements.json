@@ -75,22 +75,6 @@
       "placesDiscovered": 1,
       "kindlsGiven": 2,
       "highlight": "Foggy morning in the Westpark"
-    },
-    {
-      "month": "2026-11",
-      "completed": [
-        {
-          "challengeId": "kaffee-kuchen",
-          "title": "Kaffee & Kuchen Classics"
-        },
-        {
-          "title": "Hidden Courtyards"
-        }
-      ],
-      "totalVisits": 9,
-      "placesDiscovered": 3,
-      "kindlsGiven": 3,
-      "highlight": "Baumkuchen at Kreutzkamm on a rainy Sunday"
     }
   ]
 }

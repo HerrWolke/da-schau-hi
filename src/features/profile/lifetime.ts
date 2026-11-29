@@ -2,6 +2,7 @@ import { CURRENT_MONTH, seedHistory, type Achievement, type AchievementMetric } 
 import type { TallyGroup } from '@/components/TallyRing'
 import { shiftMonth } from '@/lib/format'
 import type { AppState } from '@/state/model'
+import { recapOf, recapResult } from '@/state/recap'
 import { activeChallenges } from '@/state/selectors'
 
 export type LifetimeMetrics = Record<AchievementMetric, number> & { totalVisits: number }
@@ -12,6 +13,8 @@ function completedByMonth(state: AppState): Map<string, number> {
   const byMonth = new Map(
     [...seedHistory].sort((older, newer) => older.month.localeCompare(newer.month)).map((past) => [past.month, past.completed.length]),
   )
+  const recap = recapOf(state)
+  byMonth.set(recap.month, recap.challenges.filter((entry) => entry.completed).length)
   byMonth.set(CURRENT_MONTH, completedThisMonth)
   return byMonth
 }
@@ -38,8 +41,8 @@ export function lifetimeMetrics(state: AppState): LifetimeMetrics {
     totalCompleted: sum([...byMonth.values()]),
     monthlyStreak,
     maxInOneMonth: Math.max(...byMonth.values()),
-    kindlKingmaker: sum(seedHistory.map((past) => past.kindlsGiven)) + (state.wrapped?.kindls.length ?? 0),
-    totalVisits: sum(seedHistory.map((past) => past.totalVisits)) + state.visits.length,
+    kindlKingmaker: sum(seedHistory.map((past) => past.kindlsGiven)) + (recapResult(state)?.kindls.length ?? 0),
+    totalVisits: sum(seedHistory.map((past) => past.totalVisits)) + recapOf(state).visits.length + state.visits.length,
   }
 }
 

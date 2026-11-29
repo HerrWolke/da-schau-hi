@@ -12,7 +12,7 @@ export function DropChallenge({ challenge, visitedCount }: { challenge: Challeng
   const [confirming, setConfirming] = useState(false)
 
   const drop = () => {
-    dropChallenge(challenge.id)
+    dropChallenge(challenge.key)
     setConfirming(false)
     navigate({ to: '/' })
   }

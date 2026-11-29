@@ -1,16 +1,18 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
+import { getSpot } from '@/data'
 import type { Visit } from '@/state/model'
 
 export type GalleryAccess = 'granted' | 'limited' | 'prompt' | 'denied'
 
-interface PhotoWindow {
+interface PhotoPlace {
   id: string
-  from: number
-  to: number
+  lat: number
+  lng: number
+  radiusM: number
 }
 
 interface GalleryPhoto {
-  windowId: string
+  placeId: string
   uri: string
   takenAt: number
   thumbnail: string | null
@@ -20,23 +22,12 @@ interface GalleryPhoto {
 interface VisitPhotosPlugin {
   checkAccess(): Promise<{ access: GalleryAccess }>
   requestAccess(): Promise<{ access: GalleryAccess }>
-  findPhotos(options: { windows: PhotoWindow[] }): Promise<{ photos: GalleryPhoto[] }>
+  findPhotos(options: { from: number; to: number; places: PhotoPlace[] }): Promise<{ photos: GalleryPhoto[] }>
 }
 
 const VisitPhotos = registerPlugin<VisitPhotosPlugin>('VisitPhotos')
 
-const MINUTE = 60_000
-const MARGIN = 15 * MINUTE
-/** Visits without a known departure (manual, demo, or still there) count as one hour long. */
-const ASSUMED_STAY = 60 * MINUTE
-
-export const visitKey = (visit: Pick<Visit, 'challengeId' | 'spotId'>) => `${visit.challengeId}:${visit.spotId}`
-
-function photoWindow(visit: Visit): PhotoWindow {
-  const arrivedAt = visit.arrivedAt ?? visit.at
-  const leftAt = visit.leftAt ?? arrivedAt + ASSUMED_STAY
-  return { id: visitKey(visit), from: arrivedAt - MARGIN, to: leftAt + MARGIN }
-}
+export const visitKey = (visit: Pick<Visit, 'challengeKey' | 'spotId'>) => `${visit.challengeKey}:${visit.spotId}`
 
 export const supportsGallery = Capacitor.isPluginAvailable('VisitPhotos')
 
@@ -48,11 +39,16 @@ export async function requestGalleryAccess(): Promise<GalleryAccess> {
   return (await VisitPhotos.requestAccess()).access
 }
 
-export async function findVisitPhotos(visits: Visit[]) {
-  if (visits.length === 0) return []
-  const { photos } = await VisitPhotos.findPhotos({ windows: visits.map(photoWindow) })
-  return photos.map((photo) => ({
-    ...photo,
-    url: Capacitor.convertFileSrc(photo.uri),
-  }))
+/** Photos taken during the month whose GPS position lies at one of the visited spots. */
+export async function findVisitPhotos(month: string, visits: Visit[]) {
+  const places = visits.flatMap((visit) => {
+    const spot = getSpot(visit.challengeKey, visit.spotId)
+    return spot ? [{ id: visitKey(visit), lat: spot.lat, lng: spot.lng, radiusM: spot.radiusM }] : []
+  })
+  if (places.length === 0) return []
+  const [year, monthNumber] = month.split('-').map(Number)
+  const from = new Date(year, monthNumber - 1, 1).getTime()
+  const to = new Date(year, monthNumber, 1).getTime() - 1
+  const { photos } = await VisitPhotos.findPhotos({ from, to, places })
+  return photos.map((photo) => ({ ...photo, url: Capacitor.convertFileSrc(photo.uri) }))
 }

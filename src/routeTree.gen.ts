@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as ChallengeChallengeIdRouteImport } from './routes/challenge.$challengeId'
+import { Route as ChallengeChallengeKeyRouteImport } from './routes/challenge.$challengeKey'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,9 +29,9 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ChallengeChallengeIdRoute = ChallengeChallengeIdRouteImport.update({
-  id: '/challenge/$challengeId',
-  path: '/challenge/$challengeId',
+const ChallengeChallengeKeyRoute = ChallengeChallengeKeyRouteImport.update({
+  id: '/challenge/$challengeKey',
+  path: '/challenge/$challengeKey',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -39,34 +39,34 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
   '/profile': typeof ProfileRoute
-  '/challenge/$challengeId': typeof ChallengeChallengeIdRoute
+  '/challenge/$challengeKey': typeof ChallengeChallengeKeyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
   '/profile': typeof ProfileRoute
-  '/challenge/$challengeId': typeof ChallengeChallengeIdRoute
+  '/challenge/$challengeKey': typeof ChallengeChallengeKeyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/explore': typeof ExploreRoute
   '/profile': typeof ProfileRoute
-  '/challenge/$challengeId': typeof ChallengeChallengeIdRoute
+  '/challenge/$challengeKey': typeof ChallengeChallengeKeyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/explore' | '/profile' | '/challenge/$challengeId'
+  fullPaths: '/' | '/explore' | '/profile' | '/challenge/$challengeKey'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explore' | '/profile' | '/challenge/$challengeId'
-  id: '__root__' | '/' | '/explore' | '/profile' | '/challenge/$challengeId'
+  to: '/' | '/explore' | '/profile' | '/challenge/$challengeKey'
+  id: '__root__' | '/' | '/explore' | '/profile' | '/challenge/$challengeKey'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ExploreRoute: typeof ExploreRoute
   ProfileRoute: typeof ProfileRoute
-  ChallengeChallengeIdRoute: typeof ChallengeChallengeIdRoute
+  ChallengeChallengeKeyRoute: typeof ChallengeChallengeKeyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,11 +92,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/challenge/$challengeId': {
-      id: '/challenge/$challengeId'
-      path: '/challenge/$challengeId'
-      fullPath: '/challenge/$challengeId'
-      preLoaderRoute: typeof ChallengeChallengeIdRouteImport
+    '/challenge/$challengeKey': {
+      id: '/challenge/$challengeKey'
+      path: '/challenge/$challengeKey'
+      fullPath: '/challenge/$challengeKey'
+      preLoaderRoute: typeof ChallengeChallengeKeyRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -106,7 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ExploreRoute: ExploreRoute,
   ProfileRoute: ProfileRoute,
-  ChallengeChallengeIdRoute: ChallengeChallengeIdRoute,
+  ChallengeChallengeKeyRoute: ChallengeChallengeKeyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

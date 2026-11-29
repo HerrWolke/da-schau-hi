@@ -18,11 +18,11 @@ export function PickUpDrawer({ open, onOpenChange }: { open: boolean; onOpenChan
         </DrawerHeader>
         <ul className="mt-2 row-list overflow-y-auto border-b-0 px-page pb-[calc(1rem+env(safe-area-inset-bottom))]">
           {pickableChallenges(state).map((challenge) => (
-            <li key={challenge.id}>
+            <li key={challenge.key}>
               <button
                 type="button"
                 onClick={() => {
-                  addChallenge(challenge.id)
+                  addChallenge(challenge.key)
                   onOpenChange(false)
                 }}
                 className="tap-row flex items-center gap-4 py-4"

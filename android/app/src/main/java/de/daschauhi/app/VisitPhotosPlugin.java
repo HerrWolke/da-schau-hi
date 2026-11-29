@@ -6,6 +6,8 @@ import android.content.ContentUris;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.location.Location;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.MediaStore;
@@ -28,17 +30,19 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-// Finds gallery photos taken during visits. Photos stay in MediaStore: JS gets a content:// URI
-// and a small thumbnail, never a copy of the image.
+// Finds gallery photos taken at visited spots, by the GPS position in their EXIF data.
+// Photos stay in MediaStore: JS gets a content:// URI and a small thumbnail, never a copy of the image.
 @CapacitorPlugin(
     name = "VisitPhotos",
     permissions = {
         @Permission(alias = VisitPhotosPlugin.MEDIA, strings = { Manifest.permission.READ_MEDIA_IMAGES }),
         @Permission(alias = VisitPhotosPlugin.SELECTED, strings = { Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED }),
         @Permission(alias = VisitPhotosPlugin.STORAGE, strings = { Manifest.permission.READ_EXTERNAL_STORAGE }),
+        @Permission(alias = VisitPhotosPlugin.LOCATION, strings = { Manifest.permission.ACCESS_MEDIA_LOCATION }),
     }
 )
 public class VisitPhotosPlugin extends Plugin {
@@ -46,12 +50,18 @@ public class VisitPhotosPlugin extends Plugin {
     static final String MEDIA = "media";
     static final String SELECTED = "selected";
     static final String STORAGE = "storage";
+    static final String LOCATION = "location";
     private static final int THUMBNAIL_SIDE = 320;
     private static final int MAX_PHOTOS = 60;
+    private static final int MAX_SCANNED = 1000;
+    /** Phone GPS in a photo is often 20-50 m off, more between buildings. */
+    private static final float GPS_SLACK_M = 60f;
+    private static final boolean LOCATION_IS_REDACTED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
 
     private static String[] accessAliases() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return new String[] { MEDIA, SELECTED };
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return new String[] { MEDIA };
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return new String[] { MEDIA, SELECTED, LOCATION };
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return new String[] { MEDIA, LOCATION };
+        if (LOCATION_IS_REDACTED) return new String[] { STORAGE, LOCATION };
         return new String[] { STORAGE };
     }
 
@@ -60,6 +70,16 @@ public class VisitPhotosPlugin extends Plugin {
     }
 
     private String access() {
+        String photos = photoAccess();
+        boolean readable = photos.equals("granted") || photos.equals("limited");
+        // Without media location Android strips GPS from EXIF, so no photo could be matched.
+        if (readable && LOCATION_IS_REDACTED && !granted(Manifest.permission.ACCESS_MEDIA_LOCATION)) {
+            return getPermissionState(LOCATION) == PermissionState.DENIED ? "denied" : "prompt";
+        }
+        return photos;
+    }
+
+    private String photoAccess() {
         String fullPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
             ? Manifest.permission.READ_MEDIA_IMAGES
             : Manifest.permission.READ_EXTERNAL_STORAGE;
@@ -104,29 +124,22 @@ public class VisitPhotosPlugin extends Plugin {
             return;
         }
 
-        List<long[]> windows = new ArrayList<>();
-        List<String> windowIds = new ArrayList<>();
+        long from = call.getLong("from", 0L);
+        long to = call.getLong("to", Long.MAX_VALUE);
+        List<Place> places = new ArrayList<>();
         try {
-            JSArray requested = call.getArray("windows", new JSArray());
+            JSArray requested = call.getArray("places", new JSArray());
             for (int index = 0; index < requested.length(); index++) {
-                JSONObject window = requested.getJSONObject(index);
-                windowIds.add(window.getString("id"));
-                windows.add(new long[] { window.getLong("from"), window.getLong("to") });
+                JSONObject place = requested.getJSONObject(index);
+                places.add(new Place(place.getString("id"), place.getDouble("lat"), place.getDouble("lng"), (float) place.getDouble("radiusM")));
             }
         } catch (JSONException error) {
-            call.reject("Invalid windows", error);
+            call.reject("Invalid places", error);
             return;
         }
-        if (windows.isEmpty()) {
+        if (places.isEmpty()) {
             call.resolve(resultWith(found));
             return;
-        }
-
-        long earliest = Long.MAX_VALUE;
-        long latest = Long.MIN_VALUE;
-        for (long[] window : windows) {
-            earliest = Math.min(earliest, window[0]);
-            latest = Math.max(latest, window[1]);
         }
 
         Uri collection = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
@@ -138,10 +151,7 @@ public class VisitPhotosPlugin extends Plugin {
         // Files without EXIF (screenshots, copied images) have no DATE_TAKEN; DATE_ADDED is in seconds.
         String selection = "(" + MediaStore.Images.Media.DATE_TAKEN + " BETWEEN ? AND ?) OR ("
             + MediaStore.Images.Media.DATE_TAKEN + " IS NULL AND " + MediaStore.Images.Media.DATE_ADDED + " BETWEEN ? AND ?)";
-        String[] arguments = {
-            String.valueOf(earliest), String.valueOf(latest),
-            String.valueOf(earliest / 1000), String.valueOf(latest / 1000),
-        };
+        String[] arguments = { String.valueOf(from), String.valueOf(to), String.valueOf(from / 1000), String.valueOf(to / 1000) };
 
         ContentResolver resolver = getContext().getContentResolver();
         try (Cursor cursor = resolver.query(collection, projection, selection, arguments, MediaStore.Images.Media.DATE_TAKEN + " ASC")) {
@@ -149,16 +159,20 @@ public class VisitPhotosPlugin extends Plugin {
                 int idColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID);
                 int takenColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATE_TAKEN);
                 int addedColumn = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATE_ADDED);
-                while (cursor.moveToNext() && found.length() < MAX_PHOTOS) {
-                    long takenAt = cursor.isNull(takenColumn) ? cursor.getLong(addedColumn) * 1000 : cursor.getLong(takenColumn);
-                    String windowId = windowContaining(windows, windowIds, takenAt);
-                    if (windowId == null) continue;
-                    Uri uri = ContentUris.withAppendedId(collection, cursor.getLong(idColumn));
+                int scanned = 0;
+                while (cursor.moveToNext() && found.length() < MAX_PHOTOS && scanned < MAX_SCANNED) {
+                    scanned += 1;
+                    long id = cursor.getLong(idColumn);
+                    Uri uri = ContentUris.withAppendedId(collection, id);
+                    double[] position = photoPosition(resolver, uri);
+                    if (position == null) continue;
+                    String placeId = nearestPlace(places, position);
+                    if (placeId == null) continue;
                     JSObject photo = new JSObject();
-                    photo.put("windowId", windowId);
+                    photo.put("placeId", placeId);
                     photo.put("uri", uri.toString());
-                    photo.put("takenAt", takenAt);
-                    photo.put("thumbnail", thumbnail(resolver, uri, cursor.getLong(idColumn)));
+                    photo.put("takenAt", cursor.isNull(takenColumn) ? cursor.getLong(addedColumn) * 1000 : cursor.getLong(takenColumn));
+                    photo.put("thumbnail", thumbnail(resolver, uri, id));
                     found.put(photo);
                 }
             }
@@ -169,11 +183,46 @@ public class VisitPhotosPlugin extends Plugin {
         call.resolve(resultWith(found));
     }
 
-    private static String windowContaining(List<long[]> windows, List<String> windowIds, long takenAt) {
-        for (int index = 0; index < windows.size(); index++) {
-            if (takenAt >= windows.get(index)[0] && takenAt <= windows.get(index)[1]) return windowIds.get(index);
+    private static final class Place {
+        final String id;
+        final double lat;
+        final double lng;
+        final float radiusM;
+
+        Place(String id, double lat, double lng, float radiusM) {
+            this.id = id;
+            this.lat = lat;
+            this.lng = lng;
+            this.radiusM = radiusM;
         }
-        return null;
+    }
+
+    /** Latitude and longitude from the photo's EXIF, or null when it has none. */
+    private static double[] photoPosition(ContentResolver resolver, Uri uri) {
+        Uri original = LOCATION_IS_REDACTED ? MediaStore.setRequireOriginal(uri) : uri;
+        try (InputStream stream = resolver.openInputStream(original)) {
+            if (stream == null) return null;
+            float[] position = new float[2];
+            if (!new ExifInterface(stream).getLatLong(position)) return null;
+            if (position[0] == 0 && position[1] == 0) return null;
+            return new double[] { position[0], position[1] };
+        } catch (Exception error) {
+            return null;
+        }
+    }
+
+    private static String nearestPlace(List<Place> places, double[] position) {
+        String nearestId = null;
+        float nearestDistance = Float.MAX_VALUE;
+        float[] distance = new float[1];
+        for (Place place : places) {
+            Location.distanceBetween(position[0], position[1], place.lat, place.lng, distance);
+            if (distance[0] <= place.radiusM + GPS_SLACK_M && distance[0] < nearestDistance) {
+                nearestDistance = distance[0];
+                nearestId = place.id;
+            }
+        }
+        return nearestId;
     }
 
     private static JSObject resultWith(JSArray photos) {

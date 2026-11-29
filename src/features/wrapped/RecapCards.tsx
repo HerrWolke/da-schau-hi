@@ -1,5 +1,4 @@
 import type { ReactNode, Ref } from 'react'
-import { CURRENT_MONTH } from '@/data'
 import { KindlIcon } from '@/components/KindlIcon'
 import { TallyRing } from '@/components/TallyRing'
 import { APP_TAGLINE, Wordmark } from '@/components/Wordmark'
@@ -11,10 +10,8 @@ import { photoCaption } from './PhotoCarousel'
 import type { TopSpot } from './topSpots'
 import type { VisitPhoto } from './useVisitPhotos'
 
-const month = monthName(CURRENT_MONTH)
-
 /** 9:16 story card; everything inside is drawn into the shared image, so it carries its own branding. */
-function CardFrame({ cardRef, children }: { cardRef: Ref<HTMLDivElement>; children: ReactNode }) {
+function CardFrame({ cardRef, month, children }: { cardRef: Ref<HTMLDivElement>; month: string; children: ReactNode }) {
   return (
     <div
       ref={cardRef}
@@ -26,7 +23,7 @@ function CardFrame({ cardRef, children }: { cardRef: Ref<HTMLDivElement>; childr
           <p className="mt-1 text-[11px] text-on-brand-muted">{APP_TAGLINE}</p>
         </div>
         <span className="rounded-pill bg-reward px-2.5 py-1 text-[11px] font-semibold text-on-reward">
-          {monthLabel(CURRENT_MONTH)}
+          {monthLabel(month)}
         </span>
       </div>
       <div className="mt-5 flex min-h-0 flex-1 flex-col">{children}</div>
@@ -40,6 +37,7 @@ function CardTitle({ children }: { children: ReactNode }) {
 
 interface NumbersCardProps {
   cardRef: Ref<HTMLDivElement>
+  month: string
   active: ActiveChallenge[]
   done: number
   visits: number
@@ -47,19 +45,23 @@ interface NumbersCardProps {
   kindlsGiven: number
 }
 
-export function NumbersCard({ cardRef, active, done, visits, newPlaces, kindlsGiven }: NumbersCardProps) {
+export function NumbersCard({ cardRef, month, active, done, visits, newPlaces, kindlsGiven }: NumbersCardProps) {
   const lines: [number, string][] = [
     [visits, pluralWord(visits, 'visit')],
     [newPlaces, pluralWord(newPlaces, 'new place')],
     [kindlsGiven, 'Kindl given'],
   ]
   return (
-    <CardFrame cardRef={cardRef}>
-      <CardTitle>My {month} in Minga</CardTitle>
+    <CardFrame cardRef={cardRef} month={month}>
+      <CardTitle>My {monthName(month)} in Minga</CardTitle>
       <div className="flex flex-1 items-center justify-center">
-        <TallyRing size={132} stroke={10} groups={goalRingGroups(active)} label={withCount(done, 'challenge') + ' done'}>
+        <TallyRing size={140} stroke={10} groups={goalRingGroups(active)} label={withCount(done, 'challenge') + ' done'}>
           <span className="font-display text-5xl leading-none tabular-nums">{done}</span>
-          <span className="mt-1 text-[11px] text-on-brand-muted">{pluralWord(done, 'challenge')} done</span>
+          <span className="mt-1 text-center text-[11px] leading-tight text-on-brand-muted">
+            {pluralWord(done, 'challenge')}
+            <br />
+            done
+          </span>
         </TallyRing>
       </div>
       <ul className="row-list">
@@ -74,9 +76,9 @@ export function NumbersCard({ cardRef, active, done, visits, newPlaces, kindlsGi
   )
 }
 
-export function TopSpotsCard({ cardRef, spots }: { cardRef: Ref<HTMLDivElement>; spots: TopSpot[] }) {
+export function TopSpotsCard({ cardRef, month, spots }: { cardRef: Ref<HTMLDivElement>; month: string; spots: TopSpot[] }) {
   return (
-    <CardFrame cardRef={cardRef}>
+    <CardFrame cardRef={cardRef} month={month}>
       <CardTitle>My top spots</CardTitle>
       {spots.length > 0 ? (
         <ol className="mt-4 row-list">
@@ -105,9 +107,9 @@ export function TopSpotsCard({ cardRef, spots }: { cardRef: Ref<HTMLDivElement>;
   )
 }
 
-export function MemoryCard({ cardRef, photo }: { cardRef: Ref<HTMLDivElement>; photo?: VisitPhoto }) {
+export function MemoryCard({ cardRef, month, photo }: { cardRef: Ref<HTMLDivElement>; month: string; photo?: VisitPhoto }) {
   return (
-    <CardFrame cardRef={cardRef}>
+    <CardFrame cardRef={cardRef} month={month}>
       {photo ? (
         <>
           <img src={photo.full} alt="" className="min-h-0 w-full flex-1 rounded-card object-cover" />
@@ -116,7 +118,7 @@ export function MemoryCard({ cardRef, photo }: { cardRef: Ref<HTMLDivElement>; p
         </>
       ) : (
         <>
-          <CardTitle>My {month} memory</CardTitle>
+          <CardTitle>My {monthName(month)} memory</CardTitle>
           <div className="-mx-5 flex flex-1 items-end">
             <MunichSkyline scene="viewfinder" />
           </div>

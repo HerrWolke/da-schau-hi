@@ -27,9 +27,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       logVisit: dispatch(actions.logVisit),
       markLeft: dispatch(actions.markLeft),
       logDiscovery: dispatch(actions.logDiscovery),
-      toggleDiscoveryKept: dispatch(actions.toggleDiscoveryKept),
+      toggleRecapPlace: dispatch(actions.toggleRecapPlace),
       submitKindls: dispatch(actions.submitKindls),
       activateChallenge: dispatch(actions.activateChallenge),
+      redoWrapped: dispatch(actions.redoWrapped),
       resetMonth: () => {
         setState(initialState())
         setSimulated(null)

@@ -4,7 +4,7 @@ import { findVisitPhotos, galleryAccess, requestGalleryAccess, supportsGallery, 
 
 export interface VisitPhoto {
   key: string
-  challengeId: string
+  challengeKey: string
   spotId: string
   takenAt: number
   /** Small image for thumbnails; falls back to the full image. */
@@ -14,22 +14,22 @@ export interface VisitPhoto {
 
 const canRead = (access: GalleryAccess) => access === 'granted' || access === 'limited'
 
-/** Check-in photos plus, in the Android app, gallery photos taken while the user was at a spot. */
-export function useVisitPhotos(visits: Visit[]) {
+/** Check-in photos plus, in the Android app, gallery photos from the month taken at one of the visited spots. */
+export function useVisitPhotos(month: string, visits: Visit[]) {
   const [access, setAccess] = useState<GalleryAccess | null>(null)
   const [galleryPhotos, setGalleryPhotos] = useState<VisitPhoto[]>([])
 
   const loadGallery = useCallback(async () => {
     const visitsByKey = new Map(visits.map((visit) => [visitKey(visit), visit]))
-    const found = await findVisitPhotos(visits)
+    const found = await findVisitPhotos(month, visits)
     setGalleryPhotos(
       found.flatMap((photo) => {
-        const visit = visitsByKey.get(photo.windowId)
+        const visit = visitsByKey.get(photo.placeId)
         if (!visit) return []
         return [
           {
             key: photo.uri,
-            challengeId: visit.challengeId,
+            challengeKey: visit.challengeKey,
             spotId: visit.spotId,
             takenAt: photo.takenAt,
             thumbnail: photo.thumbnail ?? photo.url,
@@ -38,7 +38,7 @@ export function useVisitPhotos(visits: Visit[]) {
         ]
       }),
     )
-  }, [visits])
+  }, [month, visits])
 
   useEffect(() => {
     if (!supportsGallery) return
@@ -64,7 +64,7 @@ export function useVisitPhotos(visits: Visit[]) {
       ? [
           {
             key: `checkin:${visitKey(visit)}`,
-            challengeId: visit.challengeId,
+            challengeKey: visit.challengeKey,
             spotId: visit.spotId,
             takenAt: visit.at,
             thumbnail: visit.photo,

@@ -16,7 +16,7 @@ interface PremiseCardProps {
   /** This challenge's rated spots, best first. */
   rated: SpotStanding[]
   focused: boolean
-  onOpenPremise: (challengeId: string) => void
+  onOpenPremise: (challengeKey: string) => void
 }
 
 /** A challenge's premise, its winner and how to bring it into the current month. */
@@ -44,7 +44,7 @@ export function PremiseCard({ challenge, rated, focused, onOpenPremise }: Premis
       <div className="mt-4 space-y-2">
         <PremiseAction challenge={challenge} />
         {!focused && rated.length > 0 && (
-          <Button variant="ghost" size="cta" className="text-brand" onClick={() => onOpenPremise(challenge.id)}>
+          <Button variant="ghost" size="cta" className="text-brand" onClick={() => onOpenPremise(challenge.key)}>
             See all {rated.length} rated spots
           </Button>
         )}
@@ -55,8 +55,8 @@ export function PremiseCard({ challenge, rated, focused, onOpenPremise }: Premis
 
 function PremiseAction({ challenge }: { challenge: Challenge }) {
   const { state, activateChallenge, addChallenge } = useApp()
-  const picked = state.picks.some((pick) => pick.challengeId === challenge.id)
-  const offered = offeredChallenges(state).some((offer) => offer.id === challenge.id)
+  const picked = state.picks.some((pick) => pick.challengeKey === challenge.key)
+  const offered = offeredChallenges(state).some((offer) => offer.key === challenge.key)
 
   if (picked) return <Status>You’re on it this month.</Status>
 
@@ -65,8 +65,8 @@ function PremiseAction({ challenge }: { challenge: Challenge }) {
       <Button
         size="cta"
         onClick={() => {
-          if (!offered) activateChallenge(challenge.id)
-          addChallenge(challenge.id)
+          if (!offered) activateChallenge(challenge.key)
+          addChallenge(challenge.key)
         }}
       >
         Activate challenge
@@ -108,9 +108,9 @@ export function PremiseList({
   title?: string
   intro?: string
   challenges: Challenge[]
-  ratedOf: (challengeId: string) => SpotStanding[]
+  ratedOf: (challengeKey: string) => SpotStanding[]
   focused: boolean
-  onOpenPremise: (challengeId: string) => void
+  onOpenPremise: (challengeKey: string) => void
 }) {
   const { visible, remaining, showMore } = usePaged(challenges, PREMISES_PER_PAGE)
   if (challenges.length === 0) return null
@@ -125,9 +125,9 @@ export function PremiseList({
       )}
       {visible.map((challenge) => (
         <PremiseCard
-          key={challenge.id}
+          key={challenge.key}
           challenge={challenge}
-          rated={ratedOf(challenge.id)}
+          rated={ratedOf(challenge.key)}
           focused={focused}
           onOpenPremise={onOpenPremise}
         />

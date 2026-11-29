@@ -37,7 +37,7 @@ public class ArrivalActionReceiver extends BroadcastReceiver {
 
         JSObject data = new JSObject();
         data.put("action", action);
-        data.put("challengeId", intent.getStringExtra("challengeId"));
+        data.put("challengeKey", intent.getStringExtra("challengeKey"));
         data.put("spotId", intent.getStringExtra("spotId"));
         data.put("source", intent.getStringExtra("source"));
         data.put("arrivedAt", intent.getLongExtra("arrivedAt", System.currentTimeMillis()));

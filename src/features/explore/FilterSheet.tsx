@@ -37,7 +37,7 @@ export function FilterSheet({
           {filterCount(filters) > 0 && (
             <button
               type="button"
-              onClick={() => onFiltersChange({ ...noFilters, premiseId: filters.premiseId })}
+              onClick={() => onFiltersChange({ ...noFilters, premiseKey: filters.premiseKey })}
               className="-my-2 py-2 text-sm font-semibold text-brand"
             >
               Clear all
