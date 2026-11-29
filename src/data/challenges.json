@@ -2,98 +2,1260 @@
   {
     "id": "christkindlmarkt-hopper",
     "month": "2026-12",
-    "category": "Seasonal",
-    "tags": ["Markets"],
-    "title": "Christkindlmarkt Hopper",
-    "subtitle": "Warm up with Glühwein at three different Christmas markets",
-    "dataSource": "muenchen.de · Weihnachtsmärkte 2026",
+    "category": "Seasonal Markets",
+    "season": "winter",
+    "tags": [
+      "Markets"
+    ],
+    "title": "Best decorated Christkindlmarkts",
+    "subtitle": "Hop between markets and find the prettiest one",
+    "question": "Which Christkindlmarkt had the best decorations?",
+    "dataSource": "Landeshauptstadt München · GeoPortal Weihnachtsmärkte 2026",
     "targetVisits": 3,
     "spots": [
-      { "id": "xmas-marienplatz", "name": "Christkindlmarkt am Marienplatz", "district": "Altstadt", "lat": 48.1374, "lng": 11.5755, "radiusM": 25, "hint": "The classic under the Rathaus tower: go before 5pm to beat the crowds." },
-      { "id": "xmas-mittelalter", "name": "Mittelaltermarkt Wittelsbacherplatz", "district": "Maxvorstadt", "lat": 48.1426, "lng": 11.5766, "radiusM": 25, "hint": "Medieval market with fire pits and mead in clay cups." },
-      { "id": "xmas-pink", "name": "Pink Christmas Stephansplatz", "district": "Glockenbachviertel", "lat": 48.1340, "lng": 11.5690, "radiusM": 25, "hint": "Munich's queer Christmas market: the best playlist in town." },
-      { "id": "xmas-chinaturm", "name": "Weihnachtsmarkt am Chinesischen Turm", "district": "Englischer Garten", "lat": 48.1527, "lng": 11.5920, "radiusM": 25, "hint": "Fairy lights in the park and a curling lane next to the tower." },
-      { "id": "xmas-tollwood", "name": "Tollwood Winterfestival", "district": "Theresienwiese", "lat": 48.1310, "lng": 11.5490, "radiusM": 25, "hint": "Organic food tents, circus shows and handcrafted gifts." },
-      { "id": "xmas-residenz", "name": "Weihnachtsdorf im Kaiserhof der Residenz", "district": "Altstadt", "lat": 48.1410, "lng": 11.5785, "radiusM": 25, "hint": "Cozy village inside the palace courtyard, with a nativity scene." },
-      { "id": "xmas-haidhausen", "name": "Haidhauser Weihnachtsmarkt", "district": "Haidhausen", "lat": 48.1290, "lng": 11.5960, "radiusM": 25, "hint": "Neighbourhood market at Weißenburger Platz, loved by locals." },
-      { "id": "xmas-schwabing", "name": "Schwabinger Weihnachtsmarkt", "district": "Schwabing", "lat": 48.1617, "lng": 11.5862, "radiusM": 25, "hint": "Art stalls at Münchner Freiheit: pick up a gift from a local artist." }
+      {
+        "id": "xmas-marienplatz",
+        "name": "Christkindlmarkt am Marienplatz",
+        "district": "Altstadt",
+        "lat": 48.137395,
+        "lng": 11.57515,
+        "maps_link": "https://maps.app.goo.gl/ZHUvWyNxam9uweMa9",
+        "radiusM": 150,
+        "hint": "The City's own traditional market, with nativity stalls, crafts and Bavarian music.",
+        "website": "https://www.christkindlmarkt-muenchen.de/"
+      },
+      {
+        "id": "xmas-residenz",
+        "name": "Weihnachtsdorf im Kaiserhof der Residenz",
+        "district": "Altstadt",
+        "lat": 48.141816,
+        "lng": 11.578389,
+        "maps_link": "https://maps.app.goo.gl/bQR9NMoWf37Wec4UA",
+        "radiusM": 150,
+        "hint": "Christmas village in the Residenz courtyard with a fairy-tale forest and puppet theatre.",
+        "website": "https://www.dasweihnachtsdorf.de"
+      },
+      {
+        "id": "xmas-mittelalter",
+        "name": "Mittelalterlicher Weihnachtsmarkt am Wittelsbacher Platz",
+        "district": "Maxvorstadt",
+        "lat": 48.143273,
+        "lng": 11.575812,
+        "maps_link": "https://maps.app.goo.gl/DCP4DGhs4VHuHB9w9",
+        "radiusM": 150,
+        "hint": "Medieval market with period stalls, costumes, crafts and hot drinks.",
+        "website": "https://www.mittelaltermarkt-muenchen.de/"
+      },
+      {
+        "id": "xmas-sendlinger-tor",
+        "name": "Christkindlmarkt am Sendlinger Tor",
+        "district": "Altstadt",
+        "lat": 48.134056,
+        "lng": 11.567643,
+        "maps_link": "https://maps.app.goo.gl/7YATgYXm1jLtfVKY6",
+        "radiusM": 150,
+        "hint": "Small traditional market with nativities, crafts, food and music.",
+        "website": "https://www.sendlingertor.com"
+      },
+      {
+        "id": "xmas-pink",
+        "name": "Pink Christmas am Stephansplatz",
+        "district": "Isarvorstadt",
+        "lat": 48.131101,
+        "lng": 11.56674,
+        "maps_link": "https://maps.app.goo.gl/MvKCdhXUYK8EMW8F9",
+        "radiusM": 150,
+        "hint": "Munich's queer Christmas market, with light installations and stage shows.",
+        "website": "https://www.pink-christmas.de/"
+      },
+      {
+        "id": "xmas-chinaturm",
+        "name": "Weihnachtsmarkt am Chinesischen Turm",
+        "district": "Lehel",
+        "lat": 48.152212,
+        "lng": 11.592304,
+        "maps_link": "https://maps.app.goo.gl/Gd7ZzZkoSnfqjyb58",
+        "radiusM": 150,
+        "hint": "Christmas village in the Englischer Garten with carriage rides, horn players and carol singing.",
+        "website": "https://weihnachtsmarkt-chinaturm.de/"
+      },
+      {
+        "id": "xmas-tollwood",
+        "name": "Tollwood Winterfestival",
+        "district": "Ludwigsvorstadt",
+        "lat": 48.13468,
+        "lng": 11.550971,
+        "maps_link": "https://maps.app.goo.gl/oGhwQLpAb9VGDMyL9",
+        "radiusM": 200,
+        "hint": "Alternative festival on the Theresienwiese with organic food, crafts, theatre and music.",
+        "website": "https://www.tollwood.de/"
+      },
+      {
+        "id": "xmas-haidhausen",
+        "name": "Haidhauser Weihnachtsmarkt am Weißenburger Platz",
+        "district": "Haidhausen",
+        "lat": 48.12857,
+        "lng": 11.595742,
+        "maps_link": "https://maps.app.goo.gl/QKhrY8Pz3CpCXJha8",
+        "radiusM": 150,
+        "hint": "Small market with Christmas music, a kids' program and a South Tyrolean nativity scene.",
+        "website": "https://www.haidhauser-weihnachtsmarkt.de/"
+      }
     ]
   },
   {
-    "id": "wirtshaus-classics",
-    "month": "evergreen",
-    "category": "Food & Drink",
-    "tags": ["Wirtshaus"],
-    "title": "Wirtshaus Classics",
-    "subtitle": "Schweinsbraten, Knödel and a Helles in Munich's historic taverns",
-    "dataSource": "Bayerischer Brauerbund · Traditionswirtshäuser",
+    "id": "beautiful-libraries",
+    "month": "2026-11",
+    "category": "Culture & Arts",
+    "season": "autumn",
+    "tags": [
+      "Culture",
+      "Hidden Gems",
+      "Budget-friendly"
+    ],
+    "title": "Most beautiful library",
+    "subtitle": "Find the most beautiful place to read in Munich",
+    "question": "What do you think was the most beautiful library?",
+    "dataSource": "muenchen.de · Münchner Stadtbibliothek · stadt.muenchen.de",
     "targetVisits": 3,
     "spots": [
-      { "id": "wh-augustiner-braeustuben", "name": "Augustiner Bräustuben", "district": "Schwanthalerhöhe", "lat": 48.1395, "lng": 11.5420, "radiusM": 25, "hint": "Next to the brewery's horse stables. Order the Haxn." },
-      { "id": "wh-hofbraeuhaus", "name": "Hofbräuhaus am Platzl", "district": "Altstadt", "lat": 48.1376, "lng": 11.5799, "radiusM": 25, "hint": "Touristy, yes, but the Stammtisch regulars are the real show." },
-      { "id": "wh-schneider", "name": "Schneider Bräuhaus", "district": "Altstadt", "lat": 48.1361, "lng": 11.5786, "radiusM": 25, "hint": "Home of the Weißwurst breakfast. Before noon, of course." },
-      { "id": "wh-andechser", "name": "Andechser am Dom", "district": "Altstadt", "lat": 48.1383, "lng": 11.5739, "radiusM": 25, "hint": "Monastery beer right behind the Frauenkirche." },
-      { "id": "wh-wirtshaus-au", "name": "Wirtshaus in der Au", "district": "Au", "lat": 48.1290, "lng": 11.5880, "radiusM": 25, "hint": "Famous for its Knödel: there's a whole menu of them." },
-      { "id": "wh-loewenbraeukeller", "name": "Löwenbräukeller", "district": "Maxvorstadt", "lat": 48.1497, "lng": 11.5576, "radiusM": 25, "hint": "Look for the lion on the tower at Stiglmaierplatz." },
-      { "id": "wh-nockherberg", "name": "Paulaner am Nockherberg", "district": "Au", "lat": 48.1225, "lng": 11.5850, "radiusM": 25, "hint": "Where Starkbier season kicks off every spring." },
-      { "id": "wh-augustiner-keller", "name": "Augustiner-Keller", "district": "Maxvorstadt", "lat": 48.1446, "lng": 11.5510, "radiusM": 25, "hint": "Wood-panelled cellar rooms for winter, beer garden for summer." }
+      {
+        "id": "lib-bsb",
+        "name": "Bayerische Staatsbibliothek",
+        "district": "Maxvorstadt",
+        "lat": 48.147629,
+        "lng": 11.580381,
+        "maps_link": "https://maps.app.goo.gl/qS5B8aETtheKZvws8",
+        "radiusM": 40,
+        "hint": "Germany's largest academic universal library, in a historic building with a grand staircase.",
+        "website": "https://www.bsb-muenchen.de/"
+      },
+      {
+        "id": "lib-juristische",
+        "name": "Juristische Bibliothek im Neuen Rathaus",
+        "district": "Altstadt",
+        "lat": 48.137508,
+        "lng": 11.57614,
+        "maps_link": "https://maps.app.goo.gl/imbdiiAJkbwRVHGx6",
+        "radiusM": 40,
+        "hint": "Often called Munich's 'Hogwarts': a reading room inside the City Hall with a gilded wrought-iron spiral staircase.",
+        "website": "https://www.muenchner-stadtbibliothek.de/juristische-bibliothek-im-rathaus"
+      },
+      {
+        "id": "lib-monacensia",
+        "name": "Monacensia im Hildebrandhaus",
+        "district": "Bogenhausen",
+        "lat": 48.143791,
+        "lng": 11.598986,
+        "maps_link": "https://maps.app.goo.gl/7xvfiWuSDcceM2LY6",
+        "radiusM": 40,
+        "hint": "The city's literary memory in a historic artist's villa.",
+        "website": "https://www.muenchner-stadtbibliothek.de/monacensia-im-hildebrandhaus"
+      },
+      {
+        "id": "lib-ijb",
+        "name": "Internationale Jugendbibliothek (Schloss Blutenburg)",
+        "district": "Obermenzing",
+        "lat": 48.163601,
+        "lng": 11.456966,
+        "maps_link": "https://maps.app.goo.gl/LDBdCPzMgeyzYQtTA",
+        "radiusM": 40,
+        "hint": "The world's largest library for children's and youth literature, with over 500,000 books in more than 130 languages, in a castle.",
+        "website": "https://www.ijb.de/home"
+      },
+      {
+        "id": "lib-hp8",
+        "name": "Stadtbibliothek im Gasteig HP8",
+        "district": "Sendling",
+        "lat": 48.111861,
+        "lng": 11.553865,
+        "maps_link": "https://maps.app.goo.gl/9TnvjZ5vFPyRxwVe7",
+        "radiusM": 40,
+        "hint": "Interim home of the city library's central branch, in Halle E of the Gasteig HP8.",
+        "website": "https://www.gasteig.de/"
+      }
+    ]
+  },
+  {
+    "id": "best-breze",
+    "month": "2026-11",
+    "category": "Food & Drink",
+    "season": "autumn",
+    "tags": [
+      "Cafés",
+      "Budget-friendly"
+    ],
+    "title": "Best Breze in town",
+    "subtitle": "Crisp arms, soft belly: find Munich's best Brezn",
+    "question": "Where did you eat your favorite Breze?",
+    "dataSource": "Mit Vergnügen München · 11 Bäckereien mit den besten Brezn (2026)",
+    "targetVisits": 3,
+    "spots": [
+      {
+        "id": "breze-alof",
+        "name": "Bäckerei Alof",
+        "district": "Isarvorstadt",
+        "lat": 48.129797,
+        "lng": 11.569658,
+        "maps_link": "https://maps.app.goo.gl/6ZW4ZBAKpzP8iS6N6",
+        "radiusM": 35,
+        "hint": "Glockenbach bakery known for a classic Brezn: crisp arms, a crust that cracks, soft inside.",
+        "website": "https://www.baeckereialof.de/essen-im-alof"
+      },
+      {
+        "id": "breze-karnoll",
+        "name": "Karnoll's Back- und Kaffeestandl",
+        "district": "Altstadt",
+        "lat": 48.134738,
+        "lng": 11.576641,
+        "maps_link": "https://maps.app.goo.gl/RJ7GKoU5cpKaiFEV7",
+        "radiusM": 35,
+        "hint": "Bakery stand at the Viktualienmarkt. Smells of fresh yeast; a good balance of soft and crisp.",
+        "website": "https://karnoll-standl.de/"
+      },
+      {
+        "id": "breze-ko",
+        "name": "K.O. Back-Kollektiv",
+        "district": "Schwabing",
+        "lat": 48.169287,
+        "lng": 11.594091,
+        "maps_link": "https://maps.app.goo.gl/ATG1cgJBucRnJNUY8",
+        "radiusM": 35,
+        "hint": "Schwabing bakery with fresh Brezn and a nice mix of crunchy and soft."
+      },
+      {
+        "id": "breze-brantner",
+        "name": "Julius Brantner Brothandwerk",
+        "district": "Maxvorstadt",
+        "lat": 48.15548,
+        "lng": 11.57509,
+        "maps_link": "https://maps.app.goo.gl/X4UiG9emA3bMr9pg6",
+        "radiusM": 35,
+        "hint": "Traditional bread craftsmanship; the Brezn is one of the recommendations.",
+        "website": "https://julius-brantner.de/en/"
+      },
+      {
+        "id": "breze-schmidt",
+        "name": "Brotmanufaktur Schmidt",
+        "district": "Haidhausen",
+        "lat": 48.132823,
+        "lng": 11.596282,
+        "maps_link": "https://maps.app.goo.gl/f5xJb272AcDMKMNw8",
+        "radiusM": 35,
+        "hint": "Old family recipe without additives: a rustic, chewy, crisp Brezn.",
+        "website": "https://web.bestesbrot.de/"
+      },
+      {
+        "id": "breze-gattinger",
+        "name": "Bäckerei Gattinger",
+        "district": "Mittersendling",
+        "lat": 48.113038,
+        "lng": 11.520572,
+        "maps_link": "https://maps.app.goo.gl/LCTu2BLXPEb4oUzr8",
+        "radiusM": 35,
+        "hint": "Family craft bakery: an evenly baked Brezn with a fine crumb and crisp arms.",
+        "website": "https://www.baeckerei-gattinger.de/"
+      }
+    ]
+  },
+  {
+    "id": "bouldering",
+    "month": "2026-12",
+    "category": "Sport & Wellness",
+    "season": "winter",
+    "tags": [
+      "Active"
+    ],
+    "title": "Most creative boulder routes",
+    "subtitle": "From tricky technique problems to big dynamic moves - rate the routes that make you think",
+    "question": "Which indoor boulder spot had the most creative routes?",
+    "dataSource": "Operators' websites (DAV Kletter- und Boulderzentren, Münchner Boulderwelten); coordinates: City of Munich address index",
+    "targetVisits": 2,
+    "spots": [
+      {
+        "id": "boulder-dav-thalkirchen",
+        "name": "DAV Kletter- und Boulderzentrum Thalkirchen",
+        "district": "Thalkirchen",
+        "lat": 48.107062,
+        "lng": 11.545836,
+        "maps_link": "https://maps.app.goo.gl/SNErEy7fwWepzisi8",
+        "radiusM": 40,
+        "website": "https://www.kbthalkirchen.de/"
+      },
+      {
+        "id": "boulder-dav-freimann",
+        "name": "DAV Kletter- und Boulderzentrum Freimann",
+        "district": "Freimann",
+        "lat": 48.206942,
+        "lng": 11.618013,
+        "maps_link": "https://maps.app.goo.gl/RBXCVSap1FtKkFag6",
+        "radiusM": 40,
+        "website": "https://www.kbfreimann.de/"
+      },
+      {
+        "id": "boulder-boulderwelt-ost",
+        "name": "Boulderwelt München Ost",
+        "district": "Berg am Laim",
+        "lat": 48.125965,
+        "lng": 11.611029,
+        "maps_link": "https://maps.app.goo.gl/binAhe4Y9EdngNJu5",
+        "radiusM": 40,
+        "website": "https://www.boulderwelt-muenchen-ost.de/"
+      },
+      {
+        "id": "boulder-boulderwelt-west",
+        "name": "Boulderwelt München West",
+        "district": "Aubing",
+        "lat": 48.136531,
+        "lng": 11.420458,
+        "maps_link": "https://maps.app.goo.gl/Kug6gXebsZ9GUaX87",
+        "radiusM": 40,
+        "website": "https://www.boulderwelt-muenchen-west.de/"
+      }
+    ]
+  },
+  {
+    "id": "city-pools",
+    "month": "2026-12",
+    "category": "Sport & Wellness",
+    "season": "winter",
+    "tags": [
+      "Active",
+      "Budget-friendly"
+    ],
+    "title": "Best place to swim in winter",
+    "subtitle": "Munich's public M-Bäder: from an Art Nouveau gem to a heated outdoor pool in December",
+    "question": "Which swimming spot did you like the most?",
+    "dataSource": "SWM (Stadtwerke München) bath pages and price lists, muenchen.de, muenchen.travel; coordinates: City of Munich address index",
+    "targetVisits": 3,
+    "spots": [
+      {
+        "id": "pool-volksbad",
+        "name": "Müller'sches Volksbad",
+        "district": "Au",
+        "lat": 48.132573,
+        "lng": 11.588469,
+        "maps_link": "https://maps.app.goo.gl/y5xc2fN2igWFfSH97",
+        "radiusM": 40,
+        "hint": "Munich's first public indoor pool, Art Nouveau, opened 1901, right on the Isar. Pools of 31 m and 18 m, plus a Roman-Irish sweat bath.",
+        "website": "https://www.swm.de/baeder/muellersches-volksbad"
+      },
+      {
+        "id": "pool-nordbad",
+        "name": "Nordbad",
+        "district": "Schwabing",
+        "lat": 48.160351,
+        "lng": 11.563738,
+        "maps_link": "https://maps.app.goo.gl/ptcQ8gZ6Wc9aU3Zo9",
+        "radiusM": 40,
+        "hint": "Pool hall with columns and a grandstand: 33 m sports pool and an outdoor pool with a current channel.",
+        "website": "https://www.swm.de/baeder/nordbad"
+      },
+      {
+        "id": "pool-cosima",
+        "name": "Cosimawellenbad",
+        "district": "Bogenhausen",
+        "lat": 48.155041,
+        "lng": 11.628494,
+        "maps_link": "https://maps.app.goo.gl/cLCKnNV2YHNsJdZ47",
+        "radiusM": 40,
+        "hint": "Munich's only wave pool, plus a warm outdoor pool and a 900 m² sauna area.",
+        "website": "https://www.swm.de/baeder/cosimawellenbad"
+      },
+      {
+        "id": "pool-michaelibad",
+        "name": "Michaelibad",
+        "district": "Neuperlach",
+        "lat": 48.116822,
+        "lng": 11.636376,
+        "maps_link": "https://maps.app.goo.gl/LSXs7wwceCUNzfBz7",
+        "radiusM": 40,
+        "hint": "84 m adventure slide and a warm outdoor pool by the Ostpark.",
+        "website": "https://www.swm.de/baeder/michaelibad-hallenbad"
+      },
+      {
+        "id": "pool-olympia",
+        "name": "Olympia-Schwimmhalle",
+        "district": "Olympiapark",
+        "lat": 48.174193,
+        "lng": 11.55174,
+        "maps_link": "https://maps.app.goo.gl/ryAhnXXnTn8KtqEi9",
+        "radiusM": 60,
+        "hint": "Swim under the tent roof of the 1972 Olympics: 50 m competition pool and a diving pool with a 10 m platform.",
+        "website": "https://www.swm.de/baeder/olympia-schwimmhalle"
+      },
+      {
+        "id": "pool-dantebad",
+        "name": "Dantebad (Winter-Warmfreibad)",
+        "district": "Neuhausen",
+        "lat": 48.167234,
+        "lng": 11.5321,
+        "maps_link": "https://maps.app.goo.gl/CTmCVswgMuMek6EH6",
+        "radiusM": 60,
+        "hint": "Heated outdoor pool, open in winter too: swim under the open sky while it's freezing.",
+        "website": "https://www.swm.de/baeder/freibaeder-muenchen/dantebad"
+      }
+    ]
+  },
+  {
+    "id": "cozy-cinemas",
+    "month": "2026-12",
+    "category": "Culture & Arts",
+    "season": "winter",
+    "tags": [
+      "Culture",
+      "Hidden Gems"
+    ],
+    "title": "Most romantic cinema",
+    "subtitle": "Swap the multiplex for Munich's tiny, historic, independent screens",
+    "question": "Which cinema was the most romantic one?",
+    "dataSource": "Cinema operators' websites; muenchen.travel; coordinates: City of Munich address index",
+    "targetVisits": 3,
+    "spots": [
+      {
+        "id": "kino-museum-lichtspiele",
+        "name": "Museum Lichtspiele",
+        "district": "Au",
+        "lat": 48.131055,
+        "lng": 11.587403,
+        "maps_link": "https://maps.app.goo.gl/6i36dvwh9eGo1rpF8",
+        "radiusM": 35,
+        "hint": "Munich's oldest cinema, founded 1910 as Gabriels Tonbildtheater, with four individually designed screens. Cult classic: the Rocky Horror Picture Show every Fri and Sat at 23:00.",
+        "website": "https://www.museum-lichtspiele.de/"
+      },
+      {
+        "id": "kino-werkstattkino",
+        "name": "Werkstattkino",
+        "district": "Isarvorstadt",
+        "lat": 48.131017,
+        "lng": 11.572814,
+        "maps_link": "https://maps.app.goo.gl/fmTUGkkkD6dUvd5v9",
+        "radiusM": 35,
+        "hint": "Down a staircase from a tiny backyard on Fraunhoferstraße (rear building). Shows films you won't find anywhere else in Munich.",
+        "website": "https://werkstattkino.de/"
+      },
+      {
+        "id": "kino-theatiner",
+        "name": "Theatiner Filmtheater",
+        "district": "Altstadt",
+        "lat": 48.141073,
+        "lng": 11.576725,
+        "maps_link": "https://maps.app.goo.gl/mgGjHknUxGBzpEbR9",
+        "radiusM": 35,
+        "hint": "Arthouse cinema since 13 Aug 1957, showing films in the original language with subtitles.",
+        "website": "http://www.theatiner-film.de/"
+      },
+      {
+        "id": "kino-city-atelier",
+        "name": "City & Atelier Kinos",
+        "district": "Ludwigsvorstadt",
+        "lat": 48.137096,
+        "lng": 11.563556,
+        "maps_link": "https://maps.app.goo.gl/M87gwcLyahfoqL8s8",
+        "radiusM": 35,
+        "hint": "Two cinemas reached through a quiet backyard.",
+        "website": "https://www.city-kinos.de/en"
+      },
+      {
+        "id": "kino-monopol",
+        "name": "Monopol Kino",
+        "district": "Schwabing",
+        "lat": 48.162782,
+        "lng": 11.563557,
+        "maps_link": "https://maps.app.goo.gl/6QhsbZGGWW9eARfZ7",
+        "radiusM": 35,
+        "hint": "Arthouse cinema in a former bowling alley at the Nordbad.",
+        "website": "https://neokinos.de/monopol"
+      },
+      {
+        "id": "kino-arena",
+        "name": "Arena Filmtheater",
+        "district": "Isarvorstadt",
+        "lat": 48.13026,
+        "lng": 11.570128,
+        "maps_link": "https://maps.app.goo.gl/JbqWTbeEF4QtB66A8",
+        "radiusM": 35,
+        "hint": "Glockenbach institution, open since 1912 (as Arena Lichtspiele). Two very small screens; many films are shown in the original with subtitles.",
+        "website": "https://neokinos.de/arena"
+      }
+    ]
+  },
+  {
+    "id": "golden-leaves",
+    "month": "2026-11",
+    "category": "Outdoors & Walks",
+    "season": "autumn",
+    "tags": [
+      "Outdoors",
+      "Budget-friendly"
+    ],
+    "title": "The last golden leaves",
+    "subtitle": "Catch Munich's autumn colours before they fall",
+    "question": "Where did you have the most beautiful walk?",
+    "dataSource": "muenchen.de · Herbst in München 2026",
+    "targetVisits": 3,
+    "spots": [
+      {
+        "id": "leaves-englischer-garten",
+        "name": "Englischer Garten",
+        "district": "Lehel",
+        "lat": 48.143678,
+        "lng": 11.58773,
+        "maps_link": "https://maps.app.goo.gl/bYKdPPh96Yv3UzGPA",
+        "radiusM": 200,
+        "hint": "The classic. A good autumn route goes from the Eisbachwelle past the Monopteros and the Chinesischer Turm to the Kleinhesseloher See."
+      },
+      {
+        "id": "leaves-nymphenburg",
+        "name": "Nymphenburger Schlosspark",
+        "district": "Nymphenburg",
+        "lat": 48.158418,
+        "lng": 11.503261,
+        "maps_link": "https://maps.app.goo.gl/qsB6NijmBowMH1bP8",
+        "radiusM": 200,
+        "hint": "Start at the palace and walk into the park, for example to the Apollo temple on the shore of the Badenburger See."
+      },
+      {
+        "id": "leaves-maximiliansanlagen",
+        "name": "Maximiliansanlagen (at the Maximilianeum)",
+        "district": "Haidhausen",
+        "lat": 48.136496,
+        "lng": 11.594325,
+        "maps_link": "https://maps.app.goo.gl/4BGJRE2vRAcfyJwa9",
+        "radiusM": 150,
+        "hint": "Park strip along the Isar slope. Walk from the Maximilianeum along old trees to the golden Friedensengel."
+      },
+      {
+        "id": "leaves-hirschgarten",
+        "name": "Hirschgarten",
+        "district": "Neuhausen",
+        "lat": 48.148776,
+        "lng": 11.512535,
+        "maps_link": "https://maps.app.goo.gl/UsfTeGLeAxHGqGsT8",
+        "radiusM": 200,
+        "hint": "Rustle through the leaves under old trees, on to the deer enclosure."
+      },
+      {
+        "id": "leaves-luitpoldpark",
+        "name": "Luitpoldpark",
+        "district": "Schwabing",
+        "lat": 48.171214,
+        "lng": 11.569945,
+        "maps_link": "https://maps.app.goo.gl/dEhzB9r5rdRQqwCq6",
+        "radiusM": 150,
+        "hint": "Schwabing's park with old trees and a hill with a view."
+      },
+      {
+        "id": "leaves-westpark",
+        "name": "Westpark (Mollsee)",
+        "district": "Westpark",
+        "lat": 48.1249652,
+        "lng": 11.530346,
+        "maps_link": "https://maps.app.goo.gl/DCSugPz8b6tagvHZA",
+        "radiusM": 200,
+        "hint": "Laid out for an international garden show; in autumn the swamp cypresses on the shore of the Mollsee turn bright orange."
+      },
+      {
+        "id": "leaves-aubinger-lohe",
+        "name": "Aubinger Lohe",
+        "district": "Aubing",
+        "lat": 48.165913,
+        "lng": 11.390744,
+        "maps_link": "https://maps.app.goo.gl/ofWuNDQAeXPMs6mX8",
+        "radiusM": 200,
+        "hint": "A real forest on the western edge of the city, colourful in autumn."
+      }
+    ]
+  },
+  {
+    "id": "ice-skating-tour",
+    "month": "2026-12",
+    "category": "Sport & Wellness",
+    "season": "winter",
+    "tags": [
+      "Active",
+      "Outdoors"
+    ],
+    "title": "Least overcrowded ice skating rinks",
+    "subtitle": "Lace up and find the rink with the best atmosphere",
+    "question": "What was the least overcrowded spot?",
+    "dataSource": "muenchen.de · SWM · GeoPortal München",
+    "targetVisits": 3,
+    "spots": [
+      {
+        "id": "ice-eiszauber",
+        "name": "Münchner Eiszauber am Karlsplatz (Stachus)",
+        "district": "Altstadt",
+        "lat": 48.13926,
+        "lng": 11.566077,
+        "maps_link": "Münchner Eiszauber",
+        "radiusM": 150,
+        "hint": "Big open-air rink (750 m²) right in the city centre, with a different program every day.",
+        "website": "https://www.muenchnereiszauber.de/"
+      },
+      {
+        "id": "ice-prinze",
+        "name": "Prinzregentenstadion",
+        "district": "Bogenhausen",
+        "lat": 48.140006,
+        "lng": 11.603548,
+        "maps_link": "https://maps.app.goo.gl/sjC2rC73PLHrR7AQ7",
+        "radiusM": 40,
+        "hint": "Open-air rink of the Stadtwerke München with music and floodlights.",
+        "website": "https://www.swm.de/baeder/eislaufen"
+      },
+      {
+        "id": "ice-ostpark",
+        "name": "Eis- und Funsportzentrum Ost",
+        "district": "Neuperlach",
+        "lat": 48.112167,
+        "lng": 11.632062,
+        "maps_link": "https://maps.app.goo.gl/23z3TPdS55RY6HW37",
+        "radiusM": 40,
+        "hint": "City-run open-air rink at the Ostpark.",
+        "website": "https://www.muenchen.de/freizeit/eislaufstadien/eis-und-funsportzentrum-ost"
+      },
+      {
+        "id": "ice-pasing",
+        "name": "Eis- und Funsportzentrum West",
+        "district": "Pasing",
+        "lat": 48.141789,
+        "lng": 11.476614,
+        "maps_link": "https://maps.app.goo.gl/rXSyBGCqKsDG75TQ7",
+        "radiusM": 40,
+        "hint": "City-run open-air rink next to the Westbad.",
+        "website": "https://www.muenchen.de/freizeit/eislaufstadien/eis-und-funsportzentrum-west"
+      },
+      {
+        "id": "ice-sap-garden",
+        "name": "SAP Garden (public skating)",
+        "district": "Olympiapark",
+        "lat": 48.169935,
+        "lng": 11.540879,
+        "maps_link": "https://maps.app.goo.gl/nzhyugNmTom318Tn6",
+        "radiusM": 40,
+        "hint": "Indoor rinks in the Olympiapark, so it works in any weather.",
+        "website": "https://www.sapgarden.com/de/seiten/eissport-winter"
+      },
+      {
+        "id": "ice-werksviertel",
+        "name": "WinterWunderWerk im Werksviertel",
+        "district": "Berg am Laim",
+        "lat": 48.125562,
+        "lng": 11.605154,
+        "maps_link": "https://maps.app.goo.gl/HwnaDKqXmL6Xh5SNA",
+        "radiusM": 150,
+        "hint": "Winter market with an ice rink and five curling lanes on the Knödelplatz near Ostbahnhof.",
+        "website": "https://www.eventfabrik-muenchen.de/event-series/winterwunderwerk/"
+      },
+      {
+        "id": "ice-maibaum",
+        "name": "Christkindlmarkt unterm Maibaum am Luise-Kiesselbach-Platz",
+        "district": "Mittersendling",
+        "lat": 48.111927,
+        "lng": 11.518532,
+        "maps_link": "https://maps.app.goo.gl/88Sv7vvMwxZSDj3u9",
+        "radiusM": 150,
+        "hint": "Winter village with a real-ice rink, new this season with a 70 m skate way.",
+        "website": "https://christkindlmarkt-maibaum.de/"
+      }
+    ]
+  },
+  {
+    "id": "munich-under-10",
+    "month": "2026-12",
+    "category": "Culture & Arts",
+    "season": "winter",
+    "tags": [
+      "Budget-friendly",
+      "Culture"
+    ],
+    "title": "Munich under €10",
+    "subtitle": "Five real Munich experiences with an official ticket price under ten euro",
+    "question": "Which was your favorite cheap Munich experience?",
+    "dataSource": "Prices from the operators' own pages (Landeshauptstadt München, Jüdisches Museum, Botanischer Garten/SNSB, Bayerische Schlösserverwaltung, Studierendenwerk); coordinates: City of Munich address index",
+    "targetVisits": 3,
+    "spots": [
+      {
+        "id": "u10-valentin-musaeum",
+        "name": "Valentin-Karlstadt-Musäum (Isartor)",
+        "district": "Altstadt",
+        "lat": 48.135229,
+        "lng": 11.581849,
+        "maps_link": "https://maps.app.goo.gl/jiYrCoQfsfWyXxQp6",
+        "radiusM": 40,
+        "hint": "Munich's quirkiest museum, inside the towers of the Isartor, about the comedians Karl Valentin and Liesl Karlstadt.",
+        "website": "https://www.valentin-karlstadt-musaeum.de/"
+      },
+      {
+        "id": "u10-juedisches-museum",
+        "name": "Jüdisches Museum München",
+        "district": "Altstadt",
+        "lat": 48.134528,
+        "lng": 11.572335,
+        "maps_link": "https://maps.app.goo.gl/Rbc8d3YFWWrZJmsp8",
+        "radiusM": 40,
+        "hint": "Jewish history, art and culture in Munich, on St.-Jakobs-Platz next to the Ohel Jakob synagogue.",
+        "website": "https://www.juedisches-museum-muenchen.de/"
+      },
+      {
+        "id": "u10-botanischer-garten",
+        "name": "Botanischer Garten – Gewächshäuser",
+        "district": "Nymphenburg",
+        "lat": 48.164546,
+        "lng": 11.501677,
+        "maps_link": "https://maps.app.goo.gl/kXXa7uUvuoV2Pq576",
+        "radiusM": 40,
+        "hint": "Tropics in December: palm, cactus and orchid houses.",
+        "website": "https://botmuc.snsb.de/"
+      },
+      {
+        "id": "u10-marstallmuseum",
+        "name": "Schlossanlage Nymphenburg - Marstallmuseum",
+        "district": "Nymphenburg",
+        "lat": 48.156935,
+        "lng": 11.5048,
+        "maps_link": "https://maps.app.goo.gl/oy1i7JED4LPPGDuR9",
+        "radiusM": 150,
+        "hint": "Royal coaches and sleighs, including King Ludwig II's, plus the Nymphenburg porcelain museum, at Schloss Nymphenburg.",
+        "website": "https://www.schloss-nymphenburg.de/deutsch/marstall/index.htm"
+      },
+      {
+        "id": "u10-mensa-leopoldstrasse",
+        "name": "Mensa Leopoldstraße (as a guest)",
+        "district": "Maxvorstadt",
+        "lat": 48.156558,
+        "lng": 11.582515,
+        "maps_link": "https://maps.app.goo.gl/sVChYECRyBmgGQNi9",
+        "radiusM": 40,
+        "hint": "The main Studierendenwerk canteen by the Siegestor. Check the daily menu online before you go.",
+        "website": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_411_-de.html"
+      }
+    ]
+  },
+  {
+    "id": "rodel-tour",
+    "month": "2026-12",
+    "category": "Outdoors & Walks",
+    "season": "winter",
+    "tags": [
+      "Outdoors",
+      "Active",
+      "Budget-friendly"
+    ],
+    "title": "Best sledding hill",
+    "subtitle": "When the snow comes, grab a sled and find Munich's best run",
+    "question": "What was your most fun ride down?",
+    "dataSource": "Landeshauptstadt München · Baureferat · Open Data (Spielplätze)",
+    "targetVisits": 3,
+    "spots": [
+      {
+        "id": "rodel-olympiaberg",
+        "name": "Olympiaberg – großer Rodelhang",
+        "district": "Olympiapark",
+        "lat": 48.170086,
+        "lng": 11.551456,
+        "maps_link": "https://maps.app.goo.gl/ngcB8ncqPeWYYHLz8",
+        "radiusM": 150,
+        "hint": "The longest and fastest runs in town on the roughly 50 m high Olympiaberg, plus smaller, flatter slopes lower down for kids. Trees are padded with straw bales."
+      },
+      {
+        "id": "rodel-luitpoldpark",
+        "name": "Luitpoldpark – Rodelberg",
+        "district": "Schwabing",
+        "lat": 48.171536,
+        "lng": 11.571533,
+        "maps_link": "https://maps.app.goo.gl/SA3dFNbibA41gNwQ8",
+        "radiusM": 150,
+        "hint": "The sledding run was built into the park from the start, and the descent is fun for adults too."
+      },
+      {
+        "id": "rodel-ostpark",
+        "name": "Ostpark – Rodelhügel",
+        "district": "Neuperlach",
+        "lat": 48.113958,
+        "lng": 11.640218,
+        "maps_link": "https://maps.app.goo.gl/gSsLYDUJF6zz6DJT6",
+        "radiusM": 150,
+        "hint": "One of Munich's most popular sledding slopes."
+      },
+      {
+        "id": "rodel-westpark",
+        "name": "Westpark Ost – Rodelhügel",
+        "district": "Westpark",
+        "lat": 48.124519,
+        "lng": 11.528596,
+        "maps_link": "https://maps.app.goo.gl/MYNtfu8PMUVLE3UZ9",
+        "radiusM": 150,
+        "hint": "The Westpark has three descents of different difficulty, so there's something for every level."
+      },
+      {
+        "id": "rodel-pasing",
+        "name": "Pasinger Stadtpark – Rodelhügel",
+        "district": "Pasing",
+        "lat": 48.12898,
+        "lng": 11.442124,
+        "maps_link": "https://maps.app.goo.gl/Ep4Zc7Hr1nV1LJy38",
+        "radiusM": 150,
+        "hint": "Sledding in the Pasing city park."
+      },
+      {
+        "id": "rodel-aubinger-lohe",
+        "name": "Aubinger Lohe – Rodelhang Teufelsberg",
+        "district": "Aubing",
+        "lat": 48.170921,
+        "lng": 11.400319,
+        "maps_link": "https://maps.app.goo.gl/HJcnoMZ4st21bNt68",
+        "radiusM": 150,
+        "hint": "Steeper descents on the former brickworks site, for experienced sledders."
+      },
+      {
+        "id": "rodel-riem",
+        "name": "Riemer Park – Rodelhang",
+        "district": "Riem",
+        "lat": 48.131021,
+        "lng": 11.710899,
+        "maps_link": "https://maps.app.goo.gl/xTWu4WLQq5CyXf9A9",
+        "radiusM": 150,
+        "hint": "Sledding slopes on the north and south side of the hill in the Riemer Park."
+      }
     ]
   },
   {
     "id": "sonntagsmuseen",
-    "month": "evergreen",
-    "category": "Culture",
-    "tags": ["Culture", "Budget-friendly"],
-    "title": "Sunday Museum Sprint",
-    "subtitle": "€1 Sundays: see three museums for less than a Breze",
-    "dataSource": "Bayerische Staatsgemäldesammlungen · Sonntagseintritt",
+    "month": "2026-11",
+    "category": "Culture & Arts",
+    "season": "autumn",
+    "tags": [
+      "Culture",
+      "Budget-friendly"
+    ],
+    "title": "Best €1 museum",
+    "subtitle": "World-class art and history for just one euro on Sundays",
+    "question": "Which would you recommend to your friends as a must go?",
+    "dataSource": "muenchen.de · Freier Eintritt und günstige Museumstage (Stand Juli 2026)",
     "targetVisits": 3,
     "spots": [
-      { "id": "mus-alte-pinakothek", "name": "Alte Pinakothek", "district": "Maxvorstadt", "lat": 48.1483, "lng": 11.5700, "radiusM": 25, "hint": "Dürer's self-portrait is in room II. Say hi." },
-      { "id": "mus-pinakothek-moderne", "name": "Pinakothek der Moderne", "district": "Maxvorstadt", "lat": 48.1471, "lng": 11.5720, "radiusM": 25, "hint": "Four museums under one rotunda: design, art, architecture, graphics." },
-      { "id": "mus-brandhorst", "name": "Museum Brandhorst", "district": "Maxvorstadt", "lat": 48.1482, "lng": 11.5745, "radiusM": 25, "hint": "The building with 36,000 coloured ceramic rods." },
-      { "id": "mus-lenbachhaus", "name": "Lenbachhaus", "district": "Maxvorstadt", "lat": 48.1468, "lng": 11.5637, "radiusM": 25, "hint": "Blue Rider paintings: Kandinsky, Marc, Münter." },
-      { "id": "mus-nationalmuseum", "name": "Bayerisches Nationalmuseum", "district": "Lehel", "lat": 48.1432, "lng": 11.5911, "radiusM": 25, "hint": "Don't miss the giant historic nativity collection in December." },
-      { "id": "mus-glyptothek", "name": "Glyptothek", "district": "Maxvorstadt", "lat": 48.1464, "lng": 11.5658, "radiusM": 25, "hint": "Ancient sculptures and a tiny café in the courtyard." },
-      { "id": "mus-fuenf-kontinente", "name": "Museum Fünf Kontinente", "district": "Lehel", "lat": 48.1371, "lng": 11.5866, "radiusM": 25, "hint": "World cultures on Maximilianstraße. Often overlooked, never boring." }
+      {
+        "id": "mus-alte-pinakothek",
+        "name": "Alte Pinakothek",
+        "district": "Maxvorstadt",
+        "lat": 48.148481,
+        "lng": 11.569933,
+        "maps_link": "https://maps.app.goo.gl/1HBpfG4bd6khJbSx8",
+        "radiusM": 40,
+        "hint": "Old masters in the Kunstareal.",
+        "website": "https://www.pinakothek.de/en/alte-pinakothek"
+      },
+      {
+        "id": "mus-pinakothek-moderne",
+        "name": "Pinakothek der Moderne",
+        "district": "Maxvorstadt",
+        "lat": 48.147514,
+        "lng": 11.572216,
+        "maps_link": "https://maps.app.goo.gl/8rnCfSJige7PvZABA",
+        "radiusM": 40,
+        "hint": "Four museums in one house: art, graphic art, architecture and design.",
+        "website": "https://www.pinakothek-der-moderne.de/en/"
+      },
+      {
+        "id": "mus-brandhorst",
+        "name": "Museum Brandhorst",
+        "district": "Maxvorstadt",
+        "lat": 48.148344,
+        "lng": 11.574149,
+        "maps_link": "https://maps.app.goo.gl/B4pScU1MeiwRCtwW8",
+        "radiusM": 40,
+        "hint": "Modern and contemporary art in the Kunstareal.",
+        "website": "https://www.museum-brandhorst.de/en/#"
+      },
+      {
+        "id": "mus-glyptothek",
+        "name": "Glyptothek",
+        "district": "Maxvorstadt",
+        "lat": 48.146438,
+        "lng": 11.565636,
+        "maps_link": "https://maps.app.goo.gl/mVctL4Aiu3u4PUaN8",
+        "radiusM": 40,
+        "hint": "Greek and Roman sculpture on the Königsplatz; Munich's oldest public museum.",
+        "website": "https://www.antike-am-koenigsplatz.mwn.de/en/"
+      },
+      {
+        "id": "mus-bnm",
+        "name": "Bayerisches Nationalmuseum",
+        "district": "Lehel",
+        "lat": 48.143273,
+        "lng": 11.591024,
+        "maps_link": "https://maps.app.goo.gl/ECVe985vuXzT7zpdA",
+        "radiusM": 40,
+        "hint": "Art and cultural history on Prinzregentenstraße.",
+        "website": "https://www.bayerisches-nationalmuseum.de/en"
+      },
+      {
+        "id": "mus-fuenf-kontinente",
+        "name": "Museum Fünf Kontinente",
+        "district": "Lehel",
+        "lat": 48.137681,
+        "lng": 11.585535,
+        "maps_link": "https://maps.app.goo.gl/G7aPb8emGbP3GJfP8",
+        "radiusM": 40,
+        "hint": "Cultures of the world on Maximilianstraße.",
+        "website": "https://www.museum-fuenf-kontinente.de/en"
+      },
+      {
+        "id": "mus-archaeologie",
+        "name": "Archäologische Staatssammlung",
+        "district": "Lehel",
+        "lat": 48.14437,
+        "lng": 11.591297,
+        "maps_link": "https://maps.app.goo.gl/k5oEoTg8TixJdoju7",
+        "radiusM": 40,
+        "hint": "Bavaria's state archaeology collection.",
+        "website": "https://www.archaeologie.bayern/en/"
+      }
+    ]
+  },
+  {
+    "id": "st-martin",
+    "month": "2026-11",
+    "category": "Bavarian Traditions",
+    "season": "autumn",
+    "tags": [
+      "Culture",
+      "Hidden Gems",
+      "Budget-friendly"
+    ],
+    "title": "St. Martin's lanterns",
+    "subtitle": "Grab a lantern and join a St. Martin procession",
+    "question": "Was yours worth a kindl?",
+    "dataSource": "Erzbistum München und Freising · parishes · muenchen.de",
+    "targetVisits": 1,
+    "spots": [
+      {
+        "id": "martin-frauenplatz",
+        "name": "Martinszug der Innenstadtpfarreien (Frauenplatz)",
+        "district": "Altstadt",
+        "lat": 48.138853,
+        "lng": 11.573901,
+        "maps_link": "https://maps.app.goo.gl/QVzs7K78bRynWLzD6",
+        "radiusM": 150,
+        "website": "https://www.muenchen.de/veranstaltungen/freizeit/brauchtum/martinsumzug-der-muenchner-innenstadt"
+      },
+      {
+        "id": "martin-mariahilf",
+        "name": "Martinsfest Mariahilf in der Au",
+        "district": "Au",
+        "lat": 48.125317,
+        "lng": 11.584057,
+        "maps_link": "https://maps.app.goo.gl/HHzLxybtQnTLyTqV6",
+        "radiusM": 150,
+        "website": "https://www.erzbistum-muenchen.de/glaube-und-spiritualitaet/kirchenjahr/sankt-martin"
+      },
+      {
+        "id": "martin-bairische-musik",
+        "name": "Laternenumzug der Münchner Schule für Bairische Musik",
+        "district": "Bogenhausen",
+        "lat": 48.155788,
+        "lng": 11.609118,
+        "maps_link": "https://maps.app.goo.gl/wcVasGsz598QJHe87",
+        "radiusM": 150,
+        "website": "https://volkskultur-musikschule.de/tag/laternen-und-lieder/"
+      },
+      {
+        "id": "martin-capistran",
+        "name": "Ökumenische Martinsfeier St. Johann von Capistran",
+        "district": "Bogenhausen",
+        "lat": 48.140922,
+        "lng": 11.623703,
+        "maps_link": "https://maps.app.goo.gl/pwb9C3V827eTQPvTA",
+        "radiusM": 150,
+        "website": "https://www.cosmas-damian.de/2026/einladung-zur-martinsfeier-in-st-johann/"
+      },
+      {
+        "id": "martin-st-matthaeus",
+        "name": "Martinsumzug St. Matthäus",
+        "district": "Hasenbergl",
+        "lat": 48.20783,
+        "lng": 11.550821,
+        "maps_link": "https://maps.app.goo.gl/jpaGnHGhMZwU8uMc7",
+        "radiusM": 150,
+        "website": "https://www.pv-pacem.de/aktuelles/artikel/news/martinsumzug-2026"
+      },
+      {
+        "id": "martin-st-lantpert",
+        "name": "Ökumenische Martinsfeier St. Lantpert",
+        "district": "Milbertshofen",
+        "lat": 48.180883,
+        "lng": 11.582336,
+        "maps_link": "https://maps.app.goo.gl/gTWwoMNjySBwyiuWA",
+        "radiusM": 150,
+        "website": "https://www.evangelische-termine.de/veranstaltung_im_detail8306680.html"
+      },
+      {
+        "id": "martin-versoehnungskirche",
+        "name": "Martinsumzug Versöhnungskirche",
+        "district": "Am Hart",
+        "lat": 48.202881,
+        "lng": 11.568478,
+        "maps_link": "https://maps.app.goo.gl/K6Vx4VuTGvg91Qb36",
+        "radiusM": 150,
+        "website": "https://www2.erzbistum-muenchen.de/news/PV-Milbertshofen/St-Martin-im-PV-Milbertshofen-am-11-11-2026-und-15-11-2026-47235.news"
+      }
+    ]
+  },
+  {
+    "id": "sustainable-munich",
+    "month": "2026-11",
+    "category": "Sustainable Living",
+    "season": "autumn",
+    "tags": [
+      "Hidden Gems",
+      "Budget-friendly"
+    ],
+    "title": "Good news: Sustainable Munich",
+    "subtitle": "Repair, reuse, make: Find the most inspiring place",
+    "question": "Where would you go again to make your life better and also more sustainable?",
+    "dataSource": "AWM (Abfallwirtschaftsbetrieb München) · stadt.muenchen.de · IN München event calendar",
+    "targetVisits": 3,
+    "spots": [
+      {
+        "id": "sus-halle2",
+        "name": "Halle 2 – Gebrauchtwarenkaufhaus der Stadt",
+        "district": "Pasing",
+        "lat": 48.153405,
+        "lng": 11.479203,
+        "maps_link": "https://maps.app.goo.gl/FGCKZhLA7CKfr1pM7",
+        "radiusM": 35,
+        "hint": "The city's own second-hand department store, run by the AWM, with about 1,000 m² of used goods.",
+        "website": "https://www.awm-muenchen.de/vermeiden/halle-2"
+      },
+      {
+        "id": "sus-hei",
+        "name": "Haus der Eigenarbeit (HEi)",
+        "district": "Haidhausen",
+        "lat": 48.129184,
+        "lng": 11.602378,
+        "maps_link": "https://maps.app.goo.gl/Bv74m3SCRhjqdtxcA",
+        "radiusM": 35,
+        "hint": "Open workshops for wood, metal, jewellery, ceramics, textiles and more. The HEi brought the Repair Café idea to Munich.",
+        "website": "https://www.hei-muenchen.de/"
+      },
+      {
+        "id": "sus-kap37",
+        "name": "Repair Café KAP 37",
+        "district": "Isarvorstadt",
+        "lat": 48.124345,
+        "lng": 11.564992,
+        "maps_link": "https://maps.app.goo.gl/hYQmBD23rZZKe5NBA",
+        "radiusM": 35,
+        "hint": "Repair Café on Mondays. Free; bring your broken item along.",
+        "website": "https://www.in-muenchen.de/?p=1079176"
+      },
+      {
+        "id": "sus-neuperlach",
+        "name": "Repair Café Neuperlach",
+        "district": "Neuperlach",
+        "lat": 48.101488,
+        "lng": 11.639663,
+        "maps_link": "https://maps.app.goo.gl/FwVov8JVnSKZioKf9",
+        "radiusM": 35,
+        "hint": "Repair Café in the parish hall of St. Stephan. Free; bring your broken item along.",
+        "website": "https://repair-muc.de/"
+      },
+      {
+        "id": "sus-blumenau",
+        "name": "Repair Café im Nachbarschaftstreff Blumenau",
+        "district": "Hadern",
+        "lat": 48.126313,
+        "lng": 11.476657,
+        "maps_link": "https://maps.app.goo.gl/PiQBd4Y2Ki6hKZKR9",
+        "radiusM": 35,
+        "hint": "Repair Café. Free; bring your broken item along.",
+        "website": "https://www.in-muenchen.de/?p=1098807"
+      }
     ]
   },
   {
     "id": "winter-viewpoints",
-    "month": "evergreen",
-    "category": "Outdoors",
-    "tags": ["Views", "Outdoors"],
-    "seasons": ["winter"],
-    "title": "Winter Viewpoints",
-    "subtitle": "Catch the Alps on a clear Föhn day from Munich's best lookouts",
-    "dataSource": "OpenStreetMap · tourism=viewpoint (München)",
+    "month": "2026-12",
+    "category": "Outdoors & Walks",
+    "season": "winter",
+    "tags": [
+      "Views",
+      "Outdoors"
+    ],
+    "title": "Best hillside view",
+    "subtitle": "Towers and hills with the best views over the city - on a clear day all the way to the Alps",
+    "question": "Where would you go on the next clear day?",
+    "dataSource": "muenchen.de (official city portal), muenchen.travel; coordinates: City of Munich address index, Wikidata/Wikipedia for the Monopteros and Friedensengel",
     "targetVisits": 3,
     "spots": [
-      { "id": "view-olympiaberg", "name": "Olympiaberg", "district": "Milbertshofen", "lat": 48.1690, "lng": 11.5510, "radiusM": 25, "hint": "A hill made of wartime rubble with a 360° view." },
-      { "id": "view-monopteros", "name": "Monopteros", "district": "Englischer Garten", "lat": 48.1497, "lng": 11.5918, "radiusM": 25, "hint": "Greek temple with the classic skyline postcard shot." },
-      { "id": "view-friedensengel", "name": "Friedensengel", "district": "Bogenhausen", "lat": 48.1430, "lng": 11.5950, "radiusM": 25, "hint": "Golden angel above the Isar. Best at sunset." },
-      { "id": "view-alter-peter", "name": "Alter Peter Tower", "district": "Altstadt", "lat": 48.1364, "lng": 11.5758, "radiusM": 25, "hint": "306 steps. On Föhn days you can see the Zugspitze." },
-      { "id": "view-luitpoldpark", "name": "Luitpoldhügel", "district": "Schwabing", "lat": 48.1700, "lng": 11.5730, "radiusM": 25, "hint": "A local sledding hill with a quiet view north." },
-      { "id": "view-bavaria", "name": "Bavaria Statue", "district": "Theresienwiese", "lat": 48.1302, "lng": 11.5468, "radiusM": 25, "hint": "Climb up inside her head: there's a window in it." },
-      { "id": "view-flaucher", "name": "Isar Flaucher", "district": "Thalkirchen", "lat": 48.1100, "lng": 11.5560, "radiusM": 25, "hint": "Gravel banks and wooden bridges, frosty and empty in winter." }
+      {
+        "id": "view-alter-peter",
+        "name": "Alter Peter (St. Peter tower)",
+        "district": "Altstadt",
+        "lat": 48.136616,
+        "lng": 11.575576,
+        "maps_link": "https://maps.app.goo.gl/5eMqweFP7FctNNGf7",
+        "radiusM": 40,
+        "hint": "The classic Altstadt view straight onto the Rathaus and Frauenkirche, on foot only (no lift).",
+        "website": "https://alterpeter.de/turmbesteigung-alter-peter/"
+      },
+      {
+        "id": "view-frauenkirche",
+        "name": "Frauenkirche – Südturm",
+        "district": "Altstadt",
+        "lat": 48.138794,
+        "lng": 11.572948,
+        "maps_link": "https://maps.app.goo.gl/LXRcd25Xg4A5iMB3A",
+        "radiusM": 40,
+        "hint": "About 90 steps, then a lift up to the glazed tower room at 80 m.",
+        "website": "https://www.muenchner-dom.de/"
+      },
+      {
+        "id": "view-rathausturm",
+        "name": "Neues Rathaus – tower",
+        "district": "Altstadt",
+        "lat": 48.137559,
+        "lng": 11.576063,
+        "maps_link": "https://maps.app.goo.gl/Pyi9t9hfDU5dyy8o7",
+        "radiusM": 40,
+        "hint": "A lift takes you to the viewing platform at 85 m, directly opposite the Alter Peter.",
+        "website": "https://www.muenchen.de/sehenswuerdigkeiten/bauwerke-und-denkmaeler/neues-rathaus"
+      },
+      {
+        "id": "view-olympiaberg",
+        "name": "Olympiaberg (summit cross)",
+        "district": "Olympiapark",
+        "lat": 48.170101,
+        "lng": 11.551349,
+        "maps_link": "https://maps.app.goo.gl/s8KAe3YVaT9gqox59",
+        "radiusM": 60,
+        "hint": "Free. A hill about 56 m high (565 m above sea level) over the Olympiapark, with an all-round view and the Alps on clear days. Built from WWII rubble."
+      },
+      {
+        "id": "view-monopteros",
+        "name": "Monopteros",
+        "district": "Lehel",
+        "lat": 48.149989,
+        "lng": 11.590931,
+        "maps_link": "https://maps.app.goo.gl/2BDgKoEXtDC2EErCA",
+        "radiusM": 40,
+        "hint": "Free. A 16 m Greek-style round temple by Leo von Klenze (1833–37) on an artificial hill in the Englischer Garten. Looks over the meadows to Frauenkirche, Rathaus and Theatinerkirche."
+      },
+      {
+        "id": "view-friedensengel",
+        "name": "Friedensengel – Prinzregent-Luitpold-Terrasse",
+        "district": "Bogenhausen",
+        "lat": 48.141562,
+        "lng": 11.597003,
+        "maps_link": "https://maps.app.goo.gl/DzGPEJCgUW6UtVxs5",
+        "radiusM": 40,
+        "hint": "Free. The 38 m peace monument from 1899. Its terrace looks down Prinzregentenstraße towards the Haus der Kunst and the Bayerisches Nationalmuseum."
+      },
+      {
+        "id": "view-luitpoldhuegel",
+        "name": "Luitpoldhügel (Luitpoldpark)",
+        "district": "Schwabing",
+        "lat": 48.172565,
+        "lng": 11.570642,
+        "maps_link": "https://maps.app.goo.gl/pdJJ2aHjuqRRSddk6",
+        "radiusM": 60,
+        "hint": "Free. Schwabing's rubble hill, about 37 m high, listed by the city among Munich's freely accessible viewpoints."
+      }
     ]
   },
   {
-    "id": "kaffee-kuchen",
+    "id": "wirtshaus-classics",
     "month": "2026-11",
     "category": "Food & Drink",
-    "tags": ["Cafés"],
-    "title": "Kaffee & Kuchen Classics",
-    "subtitle": "Afternoon coffee and cake in Munich's traditional cafés",
-    "dataSource": "muenchen.de · Traditionscafés",
+    "season": "autumn",
+    "tags": [
+      "Wirtshaus"
+    ],
+    "title": "Most authentic Bavarian Wirtshaus",
+    "subtitle": "Where does it still feel like real old Munich?",
+    "question": "Which made you feel the most like you just time traveled to simpler times?",
+    "dataSource": "muenchen.de · München Tourismus · oktoberfest.de (Wirtshauswiesn)",
     "targetVisits": 3,
     "spots": [
-      { "id": "cafe-frischhut", "name": "Café Frischhut (Schmalznudel)", "district": "Altstadt", "lat": 48.1352, "lng": 11.5733, "radiusM": 25, "hint": "Fresh Schmalznudeln since 1973. Go early." },
-      { "id": "cafe-luitpold", "name": "Café Luitpold", "district": "Maxvorstadt", "lat": 48.1435, "lng": 11.5740, "radiusM": 25, "hint": "A palm garden under a glass roof." },
-      { "id": "cafe-rischart", "name": "Rischart am Marienplatz", "district": "Altstadt", "lat": 48.1371, "lng": 11.5768, "radiusM": 25, "hint": "Window seats upstairs look straight at the Glockenspiel." },
-      { "id": "cafe-kreutzkamm", "name": "Café Kreutzkamm", "district": "Altstadt", "lat": 48.1400, "lng": 11.5745, "radiusM": 25, "hint": "Famous Baumkuchen, baked layer by layer." },
-      { "id": "cafe-tambosi", "name": "Café Tambosi", "district": "Altstadt", "lat": 48.1424, "lng": 11.5778, "radiusM": 25, "hint": "Munich's oldest café, right on Odeonsplatz." },
-      { "id": "cafe-dallmayr", "name": "Dallmayr Café-Bistro", "district": "Altstadt", "lat": 48.1385, "lng": 11.5779, "radiusM": 25, "hint": "Coffee roasted in-house in the historic delicatessen." }
+      {
+        "id": "wirt-augustiner",
+        "name": "Zum Augustiner (Augustiner Stammhaus)",
+        "district": "Altstadt",
+        "lat": 48.138557,
+        "lng": 11.568886,
+        "maps_link": "https://maps.app.goo.gl/WjttECkXtLvH32Ez7",
+        "radiusM": 40,
+        "hint": "The Augustiner brewery was based here until 1885, and the Art Nouveau rooms are preserved.",
+        "website": "https://www.augustiner-restaurant.com/"
+      },
+      {
+        "id": "wirt-hofbraeuhaus",
+        "name": "Hofbräuhaus am Platzl",
+        "district": "Altstadt",
+        "lat": 48.137809,
+        "lng": 11.579696,
+        "maps_link": "https://maps.app.goo.gl/wFa4eqz6r8cWoua76",
+        "radiusM": 40,
+        "hint": "On this site since 1607 and owned by the Bavarian state since 1852. The Schwemme seats about 1,000 people.",
+        "website": "https://www.hofbraeuhaus.de/"
+      },
+      {
+        "id": "wirt-schneider",
+        "name": "Schneider Bräuhaus im Tal",
+        "district": "Altstadt",
+        "lat": 48.136587,
+        "lng": 11.578413,
+        "maps_link": "https://maps.app.goo.gl/a7WB6HMAbxAdVAWf9",
+        "radiusM": 40,
+        "hint": "The former Weisses Bräuhaus: Schneider wheat beer since 1872, known for its Kronfleisch.",
+        "website": "https://www.weisses-brauhaus-tal.de/"
+      },
+      {
+        "id": "wirt-andechser",
+        "name": "Andechser am Dom",
+        "district": "Altstadt",
+        "lat": 48.138377,
+        "lng": 11.573626,
+        "maps_link": "https://maps.app.goo.gl/nL6ygGppmEtshQbQ6",
+        "radiusM": 40,
+        "hint": "Right by the Frauenkirche, styled after Kloster Andechs, with ceiling paintings and Gothic wood panelling.",
+        "website": "https://www.andechser-am-dom.de/"
+      },
+      {
+        "id": "wirt-bratwurstherzl",
+        "name": "Bratwurstherzl am Viktualienmarkt",
+        "district": "Altstadt",
+        "lat": 48.135543,
+        "lng": 11.577515,
+        "maps_link": "https://maps.app.goo.gl/7CaX2D2uhDa6XJvr8",
+        "radiusM": 40,
+        "hint": "Here it's all about the sausage, right next to the Viktualienmarkt.",
+        "website": "https://www.bratwurstherzl.de/"
+      },
+      {
+        "id": "wirt-pschorr",
+        "name": "Der Pschorr",
+        "district": "Altstadt",
+        "lat": 48.134959,
+        "lng": 11.575113,
+        "maps_link": "https://maps.app.goo.gl/D44L7xKsMKz4fVZg8",
+        "radiusM": 40,
+        "hint": "Hacker-Pschorr beer at the Viktualienmarkt, with beef from Murnau-Werdenfels cattle.",
+        "website": "https://www.der-pschorr.de/"
+      },
+      {
+        "id": "wirt-nockherberg",
+        "name": "Paulaner am Nockherberg",
+        "district": "Au",
+        "lat": 48.121715,
+        "lng": 11.583236,
+        "maps_link": "https://maps.app.goo.gl/xGwwtqFBKecRYEfW8",
+        "radiusM": 40,
+        "hint": "Beer brewed on site, with two copper kettles right in the dining room.",
+        "website": "https://paulaner-nockherberg.com/en/"
+      }
     ]
   }
 ]

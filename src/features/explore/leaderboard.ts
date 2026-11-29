@@ -21,16 +21,16 @@ export interface SpotStanding {
   hiddenGem: boolean
 }
 
-const spotKey = (challengeId: string, spotId: string) => `${challengeId}:${spotId}`
+const spotKey = (challengeKey: string, spotId: string) => `${challengeKey}:${spotId}`
 
-export const standingKey = (standing: SpotStanding) => spotKey(standing.challenge.id, standing.spot.id)
+export const standingKey = (standing: SpotStanding) => spotKey(standing.challenge.key, standing.spot.id)
 
 /** Seed totals plus every anonymous Wrapped vote sent from this phone. */
 function communityTotals(submissions: CommunitySubmission[]): Map<string, CommunityVote> {
-  const totals = new Map(communitySeed.map((vote) => [spotKey(vote.challengeId, vote.spotId), { ...vote }]))
-  for (const { challengeId, spotId, gotKindl } of submissions) {
-    const key = spotKey(challengeId, spotId)
-    const total = totals.get(key) ?? { challengeId, spotId, totalVisits: 0, kindls: 0 }
+  const totals = new Map(communitySeed.map((vote) => [spotKey(vote.challengeKey, vote.spotId), { ...vote }]))
+  for (const { challengeKey, spotId, gotKindl } of submissions) {
+    const key = spotKey(challengeKey, spotId)
+    const total = totals.get(key) ?? { challengeKey, spotId, totalVisits: 0, kindls: 0 }
     total.totalVisits += 1
     if (gotKindl) total.kindls += 1
     totals.set(key, total)
@@ -55,7 +55,7 @@ export function spotStandings(submissions: CommunitySubmission[], challenges: Ch
   const standings: SpotStanding[] = challenges
     .flatMap((challenge) =>
       challenge.spots.map((spot) => {
-        const total = totals.get(spotKey(challenge.id, spot.id))
+        const total = totals.get(spotKey(challenge.key, spot.id))
         const totalVisits = total?.totalVisits ?? 0
         const kindls = total?.kindls ?? 0
         return {
@@ -76,16 +76,16 @@ export function spotStandings(submissions: CommunitySubmission[], challenges: Ch
   const typicalShare = median(rated.map((standing) => standing.kindlShare))
   const ratedPerChallenge = new Map<string, number>()
   for (const standing of rated) {
-    const rank = (ratedPerChallenge.get(standing.challenge.id) ?? 0) + 1
-    ratedPerChallenge.set(standing.challenge.id, rank)
+    const rank = (ratedPerChallenge.get(standing.challenge.key) ?? 0) + 1
+    ratedPerChallenge.set(standing.challenge.key, rank)
     standing.premiseRank = rank
     standing.hiddenGem = standing.totalVisits < typicalVisits && standing.kindlShare >= typicalShare
   }
   return standings
 }
 
-export function gaveKindl(submissions: CommunitySubmission[], challengeId: string, spotId: string): boolean {
+export function gaveKindl(submissions: CommunitySubmission[], challengeKey: string, spotId: string): boolean {
   return submissions.some(
-    (submission) => submission.gotKindl && submission.challengeId === challengeId && submission.spotId === spotId,
+    (submission) => submission.gotKindl && submission.challengeKey === challengeKey && submission.spotId === spotId,
   )
 }

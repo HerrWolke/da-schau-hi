@@ -27,7 +27,7 @@ function spotsWithinRadius(position: LatLng, app: AppContextValue): Map<string, 
     for (const spot of challenge.spots) {
       const distance = distanceM(position, spot)
       if (distance <= spot.radiusM) {
-        nearby.set(`${challenge.id}:${spot.id}`, { challenge, spot, distance, visited: visitedSpotIds.has(spot.id) })
+        nearby.set(`${challenge.key}:${spot.id}`, { challenge, spot, distance, visited: visitedSpotIds.has(spot.id) })
       }
     }
   }
@@ -87,8 +87,8 @@ export function useVisitDetection(): { dwell: Dwell | null; discovered: string |
       const nearby = spotsWithinRadius(position, current)
       for (const key of [...enteredAt.current.keys()]) {
         if (nearby.has(key)) continue
-        const [challengeId, spotId] = key.split(':')
-        current.markLeft(challengeId, spotId, now)
+        const [challengeKey, spotId] = key.split(':')
+        current.markLeft(challengeKey, spotId, now)
         enteredAt.current.delete(key)
         promptedDuringStay.current.delete(key)
       }
@@ -115,12 +115,12 @@ export function useVisitDetection(): { dwell: Dwell | null; discovered: string |
       promptedDuringStay.current.add(key)
       setDwell(null)
       const source = current.simulated ? 'demo' : 'gps'
-      current.openCheckIn({ challengeId: challenge.id, spotId: spot.id, source, arrivedAt })
-      const visitedCount = findActiveChallenge(current.state, challenge.id)?.visitedSpotIds.size ?? 0
+      current.openCheckIn({ challengeKey: challenge.key, spotId: spot.id, source, arrivedAt })
+      const visitedCount = findActiveChallenge(current.state, challenge.key)?.visitedSpotIds.size ?? 0
       notifyArrival({
         spotName: spot.name,
         challengeTitle: challenge.title,
-        challengeId: challenge.id,
+        challengeKey: challenge.key,
         spotId: spot.id,
         source,
         arrivedAt,
@@ -139,10 +139,10 @@ export function useVisitDetection(): { dwell: Dwell | null; discovered: string |
 
   useEffect(
     () =>
-      onArrivalAnswer(({ action, challengeId, spotId, source, arrivedAt }) => {
+      onArrivalAnswer(({ action, challengeKey, spotId, source, arrivedAt }) => {
         const { checkIn, logVisit, closeCheckIn } = appRef.current
-        if (action === 'yes') logVisit({ challengeId, spotId, source, arrivedAt })
-        if (checkIn?.challengeId === challengeId && checkIn.spotId === spotId) closeCheckIn()
+        if (action === 'yes') logVisit({ challengeKey, spotId, source, arrivedAt })
+        if (checkIn?.challengeKey === challengeKey && checkIn.spotId === spotId) closeCheckIn()
       }),
     [],
   )

@@ -1,26 +1,24 @@
 import { useRef, useState } from 'react'
 import { Share2 } from 'lucide-react'
-import { CURRENT_MONTH } from '@/data'
 import { DialogTitle } from '@/components/ui/dialog'
 import { APP_NAME } from '@/components/Wordmark'
 import { monthName } from '@/lib/format'
 import { shareImage } from '@/lib/share'
 import { cn } from '@/lib/utils'
-import { useApp } from '@/state/context'
 import { MemoryCard, NumbersCard, TopSpotsCard } from './RecapCards'
 import { renderCard } from './renderCard'
 import { topSpots } from './topSpots'
-import { useMonthStats } from './useMonthStats'
+import { useRecap } from './useRecap'
 import type { VisitPhotos } from './useVisitPhotos'
 
-const month = monthName(CURRENT_MONTH)
 const CARD_NAMES = ['numbers', 'top-spots', 'memory']
 const MEMORY_CARD = 2
 const TOP_SPOTS_SHOWN = 5
 
 export function ShareSlide({ visitPhotos: { photos } }: { visitPhotos: VisitPhotos }) {
-  const { state } = useApp()
-  const { active, completed, visits, keptPlaces, kindlsGiven } = useMonthStats()
+  const recap = useRecap()
+  const { challenges: active, completed, keptPlaces, kindlsGiven } = recap
+  const month = monthName(recap.month)
   const scroller = useRef<HTMLDivElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const [current, setCurrent] = useState(0)
@@ -46,7 +44,7 @@ export function ShareSlide({ visitPhotos: { photos } }: { visitPhotos: VisitPhot
     setStatus('rendering')
     try {
       const image = await renderCard(card)
-      const outcome = await shareImage(image, `${APP_NAME}-${CURRENT_MONTH}-${CARD_NAMES[current]}.jpg`, `My ${month} on ${APP_NAME}`)
+      const outcome = await shareImage(image, `${APP_NAME}-${recap.month}-${CARD_NAMES[current]}.jpg`, `My ${month} on ${APP_NAME}`)
       setStatus(outcome === 'downloaded' ? 'downloaded' : 'idle')
     } catch {
       setStatus('failed')
@@ -66,12 +64,13 @@ export function ShareSlide({ visitPhotos: { photos } }: { visitPhotos: VisitPhot
           cardRef={cardRef(0)}
           active={active}
           done={completed.length}
-          visits={visits}
+          visits={recap.visits.length}
+          month={recap.month}
           newPlaces={keptPlaces}
           kindlsGiven={kindlsGiven}
         />
-        <TopSpotsCard cardRef={cardRef(1)} spots={topSpots(state, photos, TOP_SPOTS_SHOWN)} />
-        <MemoryCard cardRef={cardRef(MEMORY_CARD)} photo={memory} />
+        <TopSpotsCard cardRef={cardRef(1)} month={recap.month} spots={topSpots(recap.visits, recap.result?.kindls ?? [], photos, TOP_SPOTS_SHOWN)} />
+        <MemoryCard cardRef={cardRef(MEMORY_CARD)} month={recap.month} photo={memory} />
       </div>
 
       <div className="flex justify-center gap-1" role="group" aria-label="Recap cards">

@@ -8,12 +8,8 @@ export const seasons: { id: Season; label: string }[] = [
   { id: 'winter', label: 'Winter' },
 ]
 
-const SEASON_BY_MONTH: Season[] = [
-  'winter', 'winter', 'spring', 'spring', 'spring', 'summer',
-  'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter',
-]
-
-export const HIDDEN_GEMS = 'Hidden gems'
+/** Also a data tag; the votes add spots that earn it on their own. */
+export const HIDDEN_GEMS = 'Hidden Gems'
 
 export interface ExploreFilters {
   seasons: Season[]
@@ -23,7 +19,7 @@ export interface ExploreFilters {
   districts: string[]
   vibes: string[]
   /** A challenge tapped from a spot's tag: show its premise and only its spots. */
-  premiseId: string | null
+  premiseKey: string | null
 }
 
 export const noFilters: ExploreFilters = {
@@ -32,7 +28,7 @@ export const noFilters: ExploreFilters = {
   toMonth: '',
   districts: [],
   vibes: [],
-  premiseId: null,
+  premiseKey: null,
 }
 
 export function explorableChallenges(): Challenge[] {
@@ -46,9 +42,9 @@ export function districtsOf(challenges: Challenge[]): string[] {
 
 /** Every tag used in the data, plus hidden gems once the votes reveal any. */
 export function vibesOf(challenges: Challenge[], standings: SpotStanding[]): string[] {
-  const tags = new Set(challenges.flatMap((challenge) => challenge.tags ?? []))
-  const vibes = [...tags].sort((first, second) => first.localeCompare(second, 'de'))
-  return standings.some((standing) => standing.hiddenGem) ? [...vibes, HIDDEN_GEMS] : vibes
+  const tags = new Set(challenges.flatMap((challenge) => challenge.tags))
+  if (standings.some((standing) => standing.hiddenGem)) tags.add(HIDDEN_GEMS)
+  return [...tags].sort((first, second) => first.localeCompare(second, 'de'))
 }
 
 /** Months that dated challenges ran in, for the month range bounds. */
@@ -57,9 +53,8 @@ export function datedMonths(challenges: Challenge[]): string[] {
 }
 
 export function seasonsOf(challenge: Challenge): Season[] {
-  if (challenge.seasons) return challenge.seasons
   if (challenge.month === 'evergreen') return seasons.map((season) => season.id)
-  return [SEASON_BY_MONTH[Number(challenge.month.slice(5)) - 1]]
+  return [challenge.season]
 }
 
 /** Sheet filters only; the premise focus shows as its own pill. */
@@ -69,7 +64,7 @@ export function filterCount(filters: ExploreFilters): number {
 }
 
 export function isNarrowed(filters: ExploreFilters, search: string): boolean {
-  return search !== '' || filterCount(filters) > 0 || filters.premiseId !== null
+  return search !== '' || filterCount(filters) > 0 || filters.premiseKey !== null
 }
 
 export function toggled<Value>(selected: Value[], value: Value): Value[] {
@@ -87,7 +82,7 @@ function inMonthRange(challenge: Challenge, { fromMonth, toMonth }: ExploreFilte
 
 export function challengeMatches(challenge: Challenge, filters: ExploreFilters): boolean {
   return (
-    (filters.premiseId === null || challenge.id === filters.premiseId) &&
+    (filters.premiseKey === null || challenge.key === filters.premiseKey) &&
     allowsAny(filters.seasons, seasonsOf(challenge)) &&
     inMonthRange(challenge, filters)
   )
@@ -99,7 +94,7 @@ export function searchText(text: string): string {
 }
 
 function premiseTexts(challenge: Challenge): string[] {
-  return [challenge.title, challenge.subtitle, challenge.category, ...(challenge.tags ?? [])]
+  return [challenge.title, challenge.subtitle, challenge.question, challenge.category, ...challenge.tags]
 }
 
 export function premiseMatchesSearch(challenge: Challenge, search: string): boolean {
@@ -107,12 +102,12 @@ export function premiseMatchesSearch(challenge: Challenge, search: string): bool
 }
 
 function vibesOfStanding(standing: SpotStanding): string[] {
-  const tags = standing.challenge.tags ?? []
+  const { tags } = standing.challenge
   return standing.hiddenGem ? [...tags, HIDDEN_GEMS] : tags
 }
 
 export function premiseHasVibe(challenge: Challenge, vibes: string[]): boolean {
-  return allowsAny(vibes, challenge.tags ?? [])
+  return allowsAny(vibes, challenge.tags)
 }
 
 export function standingMatches(standing: SpotStanding, filters: ExploreFilters, search: string): boolean {
@@ -120,6 +115,6 @@ export function standingMatches(standing: SpotStanding, filters: ExploreFilters,
   if (filters.districts.length > 0 && !filters.districts.includes(standing.spot.district)) return false
   if (!allowsAny(filters.vibes, vibesOfStanding(standing))) return false
   if (!search) return true
-  const spotTexts = [standing.spot.name, standing.spot.district, standing.spot.hint]
+  const spotTexts = [standing.spot.name, standing.spot.district, standing.spot.hint ?? '']
   return spotTexts.some((text) => searchText(text).includes(search)) || premiseMatchesSearch(standing.challenge, search)
 }

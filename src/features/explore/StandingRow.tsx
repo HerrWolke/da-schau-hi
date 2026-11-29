@@ -29,7 +29,7 @@ interface StandingRowProps {
   yourKindl: boolean
   showPremise: boolean
   onOpen: (standing: SpotStanding) => void
-  onOpenPremise: (challengeId: string) => void
+  onOpenPremise: (challengeKey: string) => void
 }
 
 export function StandingRow({ standing, rank, yourKindl, showPremise, onOpen, onOpenPremise }: StandingRowProps) {
@@ -69,7 +69,7 @@ export function StandingRow({ standing, rank, yourKindl, showPremise, onOpen, on
         {showPremise && (
           <button
             type="button"
-            onClick={() => onOpenPremise(challenge.id)}
+            onClick={() => onOpenPremise(challenge.key)}
             className="relative mt-2 inline-flex max-w-full items-center gap-1.5 rounded-pill bg-surface-muted py-1 pr-3 pl-2 text-sm font-semibold text-brand"
           >
             <Pictogram category={challenge.category} className="size-4 shrink-0" />

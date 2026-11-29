@@ -50,12 +50,12 @@ function ExplorePage() {
 
   const search = searchText(query)
   const narrowed = isNarrowed(filters, search)
-  const focused = filters.premiseId ? getChallenge(filters.premiseId) : undefined
+  const focused = filters.premiseKey ? getChallenge(filters.premiseKey) : undefined
   const matching = standings.filter(
     (standing) => (standing.ranked || narrowed) && standingMatches(standing, filters, search),
   )
-  const ratedOf = (challengeId: string) =>
-    standings.filter((standing) => standing.ranked && standing.challenge.id === challengeId)
+  const ratedOf = (challengeKey: string) =>
+    standings.filter((standing) => standing.ranked && standing.challenge.key === challengeKey)
 
   let premises: Challenge[] = []
   if (focused) premises = [focused]
@@ -65,7 +65,7 @@ function ExplorePage() {
         challengeMatches(challenge, filters) &&
         premiseHasVibe(challenge, filters.vibes) &&
         (!search || premiseMatchesSearch(challenge, search)) &&
-        (filters.districts.length === 0 || matching.some((standing) => standing.challenge.id === challenge.id)),
+        (filters.districts.length === 0 || matching.some((standing) => standing.challenge.key === challenge.key)),
     )
   }
   const resultsKey = JSON.stringify([search, filters])
@@ -75,9 +75,9 @@ function ExplorePage() {
     setSpotOpen(true)
   }
 
-  function openPremise(challengeId: string) {
+  function openPremise(challengeKey: string) {
     setQuery('')
-    setFilters({ ...noFilters, premiseId: challengeId })
+    setFilters({ ...noFilters, premiseKey: challengeKey })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 

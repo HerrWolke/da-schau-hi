@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 const shapes: Record<string, ReactNode> = {
   // Christmas tree
-  Seasonal: (
+  'Seasonal Markets': (
     <>
       <path d="M12 2 17 8h-2l4 5.5h-2.5l4 5.5h-17l4-5.5H5L9 8H7Z" />
       <rect x="10.75" y="19" width="2.5" height="3.5" />
@@ -25,7 +25,7 @@ const shapes: Record<string, ReactNode> = {
     </>
   ),
   // Museum portico
-  Culture: (
+  'Culture & Arts': (
     <>
       <path d="M12 2 22 7.5H2Z" />
       <rect x="3" y="8.5" width="18" height="1.6" />
@@ -37,11 +37,39 @@ const shapes: Record<string, ReactNode> = {
     </>
   ),
   // Alps with sun
-  Outdoors: (
+  'Outdoors & Walks': (
     <>
       <circle cx="18" cy="5.5" r="2.5" />
       <path d="M1.5 21 9 8.5l4.2 7 2.6-3.8L22.5 21Z" />
     </>
+  ),
+  // Ice skate
+  'Sport & Wellness': (
+    <>
+      <path d="M5 3h6.5v7.2l6.3 3.1c1.7.9 2.7 2.3 2.7 4V19H5Z" />
+      <path d="M7 19.8h1.8v1.4H7Zm9.4 0h1.8v1.4h-1.8Z" />
+      <rect x="2.5" y="20.6" width="19.5" height="1.9" rx=".95" />
+    </>
+  ),
+  // St. Martin lantern on its stick
+  'Bavarian Traditions': (
+    <>
+      <path d="m1.5 4.6 13.6-3.1.4 1.6L1.9 6.2Z" />
+      <path d="M11.3 3h1.4v4.2h-1.4Z" />
+      <rect x="8.2" y="6.6" width="7.6" height="1.8" rx=".5" />
+      <path
+        fillRule="evenodd"
+        d="M12 8.2c4.1 0 7 2.6 7 6.2s-2.9 6.2-7 6.2-7-2.6-7-6.2 2.9-6.2 7-6.2Zm0 2.4c-1.6 1.8-2.4 3.1-2.4 4.3a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.5-2.4-4.3Z"
+      />
+      <rect x="8.2" y="20.4" width="7.6" height="1.8" rx=".5" />
+    </>
+  ),
+  // Leaf
+  'Sustainable Living': (
+    <path
+      fillRule="evenodd"
+      d="M21 2.5c-9.6 0-16.8 4.6-16.8 12 0 1.6.4 3 1.1 4.2L2.8 21.2l1.5 1.5 2.4-2.4c1.3.8 2.9 1.3 4.6 1.3 8 0 10.6-8.6 9.7-19.1ZM8.4 18.4l7.9-9.6 1.2 1-7.9 9.5Z"
+    />
   ),
 }
 

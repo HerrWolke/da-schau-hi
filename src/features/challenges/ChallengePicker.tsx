@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import { ASSIGNED_SPOTS_PER_CHALLENGE, PICKS_PER_MONTH } from '@/state/model'
 import { offeredChallenges } from '@/state/selectors'
+import { WrappedEntry } from '@/features/wrapped/WrappedEntry'
 
 export function ChallengePicker() {
   const { state, startMonth } = useApp()
@@ -16,14 +17,15 @@ export function ChallengePicker() {
   const [selected, setSelected] = useState<string[]>([])
   const full = selected.length >= maxPicks
 
-  const toggle = (challengeId: string) =>
+  const toggle = (challengeKey: string) =>
     setSelected((current) => {
-      if (current.includes(challengeId)) return current.filter((id) => id !== challengeId)
-      return full ? current : [...current, challengeId]
+      if (current.includes(challengeKey)) return current.filter((id) => id !== challengeKey)
+      return full ? current : [...current, challengeKey]
     })
 
   return (
     <section className="space-y-section">
+      <WrappedEntry />
       <div>
         <h1 className="font-display text-[28px] leading-[1.1]">Pick up to {maxPicks} challenges</h1>
         <p className="mt-2 text-[15px] text-muted">
@@ -34,15 +36,15 @@ export function ChallengePicker() {
 
       <ul className="space-y-3">
         {options.map((challenge) => {
-          const isSelected = selected.includes(challenge.id)
+          const isSelected = selected.includes(challenge.key)
           const disabled = full && !isSelected
           return (
-            <li key={challenge.id}>
+            <li key={challenge.key}>
               <button
                 type="button"
                 aria-pressed={isSelected}
                 disabled={disabled}
-                onClick={() => toggle(challenge.id)}
+                onClick={() => toggle(challenge.key)}
                 className={cn(
                   'flex w-full items-start gap-4 rounded-card border bg-surface p-card text-left transition active:scale-[0.98]',
                   isSelected ? 'border-brand ring-1 ring-brand' : 'border-subtle',

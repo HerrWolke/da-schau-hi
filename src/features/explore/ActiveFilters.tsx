@@ -18,10 +18,10 @@ export function ActiveFilters({
   const without = <Key extends 'seasons' | 'districts' | 'vibes'>(key: Key, value: string) => () =>
     onFiltersChange({ ...filters, [key]: (filters[key] as string[]).filter((item) => item !== value) })
 
-  const premise = filters.premiseId ? getChallenge(filters.premiseId) : undefined
+  const premise = filters.premiseKey ? getChallenge(filters.premiseKey) : undefined
   const pills = [
     ...(premise
-      ? [{ key: 'premise', label: premise.title, remove: () => onFiltersChange({ ...filters, premiseId: null }) }]
+      ? [{ key: 'premise', label: premise.title, remove: () => onFiltersChange({ ...filters, premiseKey: null }) }]
       : []),
     ...filters.vibes.map((vibe) => ({ key: `vibe:${vibe}`, label: vibe, remove: without('vibes', vibe) })),
     ...filters.seasons.map((id) => ({

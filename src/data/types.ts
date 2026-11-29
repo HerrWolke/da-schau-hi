@@ -3,29 +3,40 @@
 export interface Spot {
   id: string
   name: string
+  /** Munich Viertel, e.g. "Haidhausen", not the official Stadtbezirk "Au-Haidhausen". */
   district: string
   lat: number
   lng: number
   radiusM: number
-  hint: string
+  hint?: string
+  /** Google Maps share link; without one the app searches the coordinates. */
+  maps_link?: string
+  website?: string
 }
 
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter'
 
-export interface Challenge {
+/** One month's run of a challenge, as stored in challenges.json. */
+export interface ChallengeData {
   id: string
   /** "YYYY-MM", or "evergreen" for every month. */
   month: string
   category: string
+  season: Season
   /** Vibes for Explore filters and search, e.g. "Cafés", "Views". */
-  tags?: string[]
-  /** Evergreen challenges that only make sense in some seasons; dated ones derive it from their month. */
-  seasons?: Season[]
+  tags: string[]
   title: string
   subtitle: string
+  /** Asked at month end when handing out Kindl. */
+  question: string
   dataSource: string
   targetVisits: number
   spots: Spot[]
+}
+
+/** The same premise can return in later months, so a run is identified by its key: "id:month". */
+export interface Challenge extends ChallengeData {
+  key: string
 }
 
 export interface BonusSpot {
@@ -50,7 +61,7 @@ export interface Achievement {
 
 export interface PastMonth {
   month: string
-  completed: { challengeId?: string; title: string }[]
+  completed: { challengeKey?: string; title: string }[]
   totalVisits: number
   placesDiscovered: number
   kindlsGiven: number
@@ -64,7 +75,7 @@ export interface AchievementsFile {
 }
 
 export interface CommunityVote {
-  challengeId: string
+  challengeKey: string
   spotId: string
   totalVisits: number
   kindls: number
@@ -72,7 +83,15 @@ export interface CommunityVote {
 
 /** Sent anonymously from the Month-End Wrapped: no user ID, no location. */
 export interface CommunitySubmission {
-  challengeId: string
+  challengeKey: string
   spotId: string
   gotKindl: boolean
+}
+
+/** Last month's activity, shown in the Month-End Wrapped. Times are ISO strings with their offset. */
+export interface RecapSeed {
+  month: string
+  visits: { challengeKey: string; spotId: string; arrivedAt: string; leftAt: string }[]
+  /** Bonus spots passed outside any challenge. */
+  places: { bonusSpotId: string; at: string }[]
 }

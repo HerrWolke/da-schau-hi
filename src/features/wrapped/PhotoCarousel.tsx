@@ -3,7 +3,7 @@ import { formatDay } from '@/lib/format'
 import type { VisitPhoto } from './useVisitPhotos'
 
 export function photoCaption(photo: VisitPhoto): string {
-  return getSpot(photo.challengeId, photo.spotId)?.name ?? 'Your visit'
+  return getSpot(photo.challengeKey, photo.spotId)?.name ?? 'Your visit'
 }
 
 export function PhotoCarousel({ photos, onOpen }: { photos: VisitPhoto[]; onOpen: (index: number) => void }) {

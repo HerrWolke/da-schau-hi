@@ -29,11 +29,11 @@ function CheckInBody({ request }: { request: CheckInRequest }) {
   const [logged, setLogged] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
 
-  const challenge = getChallenge(request.challengeId)
-  const spot = getSpot(request.challengeId, request.spotId)
+  const challenge = getChallenge(request.challengeKey)
+  const spot = getSpot(request.challengeKey, request.spotId)
   if (!challenge || !spot) return null
 
-  const visitedCount = findActiveChallenge(state, challenge.id)?.visitedSpotIds.size ?? 0
+  const visitedCount = findActiveChallenge(state, challenge.key)?.visitedSpotIds.size ?? 0
   const justCompleted = logged && visitedCount === challenge.targetVisits
 
   const onFile = async (event: ChangeEvent<HTMLInputElement>) => {

@@ -10,17 +10,17 @@ import { SpotList } from './SpotList'
 
 export function ChallengeDetail({ challenge }: { challenge: Challenge }) {
   const { state, openCheckIn } = useApp()
-  const active = findActiveChallenge(state, challenge.id)
+  const active = findActiveChallenge(state, challenge.key)
   const visitedCount = active?.visitedSpotIds.size ?? 0
   const visitsBySpot = new Map<string, Visit>(
-    state.visits.filter((visit) => visit.challengeId === challenge.id).map((visit) => [visit.spotId, visit]),
+    state.visits.filter((visit) => visit.challengeKey === challenge.key).map((visit) => [visit.spotId, visit]),
   )
   const assignedIds = active?.pick.assignedSpotIds ?? []
   const assigned = assignedIds.flatMap((spotId) => challenge.spots.find((spot) => spot.id === spotId) ?? [])
   const others = challenge.spots.filter((spot) => !assignedIds.includes(spot.id))
 
   const onLog = active
-    ? (spot: Spot) => openCheckIn({ challengeId: challenge.id, spotId: spot.id, source: 'manual' })
+    ? (spot: Spot) => openCheckIn({ challengeKey: challenge.key, spotId: spot.id, source: 'manual' })
     : undefined
 
   return (

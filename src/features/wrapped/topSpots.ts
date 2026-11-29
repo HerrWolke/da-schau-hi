@@ -1,5 +1,5 @@
 import { getChallenge, getSpot, type Challenge, type Spot } from '@/data'
-import type { AppState } from '@/state/model'
+import type { KindlAward, Visit } from '@/state/model'
 import type { VisitPhoto } from './useVisitPhotos'
 
 export interface TopSpot {
@@ -12,15 +12,15 @@ export interface TopSpot {
 }
 
 /** Spots that got the user's Kindl first, then the ones they photographed most, then earliest visits. */
-export function topSpots(state: AppState, photos: VisitPhoto[], limit: number): TopSpot[] {
-  const kindls = new Set(state.wrapped?.kindls.map((award) => `${award.challengeId}:${award.spotId}`))
-  return state.visits
+export function topSpots(visits: Visit[], awards: KindlAward[], photos: VisitPhoto[], limit: number): TopSpot[] {
+  const kindls = new Set(awards.map((award) => `${award.challengeKey}:${award.spotId}`))
+  return visits
     .flatMap((visit) => {
-      const challenge = getChallenge(visit.challengeId)
-      const spot = getSpot(visit.challengeId, visit.spotId)
+      const challenge = getChallenge(visit.challengeKey)
+      const spot = getSpot(visit.challengeKey, visit.spotId)
       if (!challenge || !spot) return []
-      const key = `${visit.challengeId}:${visit.spotId}`
-      const photoCount = photos.filter((photo) => photo.challengeId === visit.challengeId && photo.spotId === visit.spotId).length
+      const key = `${visit.challengeKey}:${visit.spotId}`
+      const photoCount = photos.filter((photo) => photo.challengeKey === visit.challengeKey && photo.spotId === visit.spotId).length
       return [{ key, spot, challenge, gotKindl: kindls.has(key), photoCount, visitedAt: visit.at }]
     })
     .sort(

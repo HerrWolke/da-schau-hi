@@ -14,7 +14,7 @@ interface SpotSheetProps {
   standing: SpotStanding | null
   open: boolean
   onOpenChange: (open: boolean) => void
-  onOpenPremise: (challengeId: string) => void
+  onOpenPremise: (challengeKey: string) => void
 }
 
 export function SpotSheet({ standing, open, onOpenChange, onOpenPremise }: SpotSheetProps) {
@@ -24,9 +24,9 @@ export function SpotSheet({ standing, open, onOpenChange, onOpenPremise }: SpotS
         {standing && (
           <SpotDetail
             standing={standing}
-            onOpenPremise={(challengeId) => {
+            onOpenPremise={(challengeKey) => {
               onOpenChange(false)
-              onOpenPremise(challengeId)
+              onOpenPremise(challengeKey)
             }}
           />
         )}
@@ -35,10 +35,10 @@ export function SpotSheet({ standing, open, onOpenChange, onOpenPremise }: SpotS
   )
 }
 
-function SpotDetail({ standing, onOpenPremise }: { standing: SpotStanding; onOpenPremise: (challengeId: string) => void }) {
+function SpotDetail({ standing, onOpenPremise }: { standing: SpotStanding; onOpenPremise: (challengeKey: string) => void }) {
   const { state } = useApp()
   const { spot, challenge } = standing
-  const yourKindl = gaveKindl(state.communitySubmissions, challenge.id, spot.id)
+  const yourKindl = gaveKindl(state.communitySubmissions, challenge.key, spot.id)
 
   return (
     <div className="overflow-y-auto px-page pb-[calc(1rem+env(safe-area-inset-bottom))]">
@@ -46,7 +46,7 @@ function SpotDetail({ standing, onOpenPremise }: { standing: SpotStanding; onOpe
         <DrawerTitle className="font-display text-2xl leading-tight">{spot.name}</DrawerTitle>
         <DrawerDescription className="text-[15px] text-muted">{spot.district}</DrawerDescription>
       </DrawerHeader>
-      <p className="mt-3 text-[15px]">{spot.hint}</p>
+      {spot.hint && <p className="mt-3 text-[15px]">{spot.hint}</p>}
 
       <div className="mt-section rounded-card bg-surface-muted p-card">
         <p className="flex items-center gap-2 font-semibold">
@@ -89,7 +89,7 @@ function SpotDetail({ standing, onOpenPremise }: { standing: SpotStanding; onOpe
             You gave it a Kindl
           </p>
         )}
-        <Button variant="ghost" className="mt-2 -ml-2 h-10 px-2 text-[15px] font-semibold text-brand" onClick={() => onOpenPremise(challenge.id)}>
+        <Button variant="ghost" className="mt-2 -ml-2 h-10 px-2 text-[15px] font-semibold text-brand" onClick={() => onOpenPremise(challenge.key)}>
           See the whole challenge
         </Button>
       </div>

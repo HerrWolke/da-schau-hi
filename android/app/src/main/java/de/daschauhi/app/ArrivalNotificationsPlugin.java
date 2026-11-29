@@ -86,7 +86,7 @@ public class ArrivalNotificationsPlugin extends Plugin {
         Intent intent = new Intent(context, ArrivalActionReceiver.class)
             .putExtra("action", action)
             .putExtra("notificationId", id)
-            .putExtra("challengeId", call.getString("challengeId"))
+            .putExtra("challengeKey", call.getString("challengeKey"))
             .putExtra("spotId", call.getString("spotId"))
             .putExtra("source", call.getString("source", "gps"))
             .putExtra("arrivedAt", call.getLong("arrivedAt", System.currentTimeMillis()))
