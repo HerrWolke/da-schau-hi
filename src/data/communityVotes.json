@@ -92,5 +92,9 @@
   { "challengeKey": "wirtshaus-classics:2026-11", "spotId": "wirt-andechser", "totalVisits": 8, "kindls": 2 },
   { "challengeKey": "wirtshaus-classics:2026-11", "spotId": "wirt-bratwurstherzl", "totalVisits": 103, "kindls": 36 },
   { "challengeKey": "wirtshaus-classics:2026-11", "spotId": "wirt-pschorr", "totalVisits": 67, "kindls": 19 },
-  { "challengeKey": "wirtshaus-classics:2026-11", "spotId": "wirt-nockherberg", "totalVisits": 130, "kindls": 52 }
+  { "challengeKey": "wirtshaus-classics:2026-11", "spotId": "wirt-nockherberg", "totalVisits": 130, "kindls": 52 },
+  { "challengeKey": "munich-hackathons:2026-11", "spotId": "hack-hackatum", "totalVisits": 45, "kindls": 17 },
+  { "challengeKey": "munich-hackathons:2026-11", "spotId": "hack-ml6-claude", "totalVisits": 30, "kindls": 10 },
+  { "challengeKey": "munich-hackathons:2026-11", "spotId": "hack-semicon", "totalVisits": 14, "kindls": 4 },
+  { "challengeKey": "munich-hackathons:2026-11", "spotId": "hack-healthcare-bavaria", "totalVisits": 80, "kindls": 24 }
 ]

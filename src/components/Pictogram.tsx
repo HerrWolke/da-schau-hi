@@ -64,6 +64,13 @@ const shapes: Record<string, ReactNode> = {
       <rect x="8.2" y="20.4" width="7.6" height="1.8" rx=".5" />
     </>
   ),
+  // Laptop
+  'Tech & Innovation': (
+    <>
+      <path fillRule="evenodd" d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v10h-17V6A1.5 1.5 0 0 1 5 4.5Zm1 2.2v7.1h12V6.7Zm3.2 2.1 1.3 1.1-1.8 1.6 1.8 1.6-1.3 1.1-3-2.7Zm5.6 0 3 2.7-3 2.7-1.3-1.1 1.8-1.6-1.8-1.6Z" />
+      <path d="M1.5 17.2h21l-1.2 2.3H2.7Z" />
+    </>
+  ),
   // Leaf
   'Sustainable Living': (
     <path
