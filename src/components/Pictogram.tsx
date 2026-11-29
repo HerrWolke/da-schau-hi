@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { ChallengeData } from '@/data/types'
 import { cn } from '@/lib/utils'
+import { Crest } from './Crest'
 
 const shapes: Record<string, ReactNode> = {
   // Christmas tree
@@ -121,9 +122,9 @@ function shapeFor(challenge: PictogramSubject | undefined): ReactNode {
 
 export function PictogramTile({ challenge, className }: { challenge: PictogramSubject | undefined; className?: string }) {
   return (
-    <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-control bg-brand text-on-brand', className)}>
-      <Pictogram challenge={challenge} className="size-7" />
-    </span>
+    <Crest className={cn('w-11', className)}>
+      <Pictogram challenge={challenge} className="size-6" />
+    </Crest>
   )
 }
 

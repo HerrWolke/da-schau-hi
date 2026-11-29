@@ -16,6 +16,7 @@
   --palette-ink: #0e2a47;
   --palette-slate: #586a7e;
   --palette-mist: #edf3f8;
+  --palette-frost: #f4f7fa;
   --palette-haze: #d8e5f0;
   --palette-sky: #8cc8ee;
   --palette-fog: #cfdce8;
@@ -27,6 +28,7 @@
 
   --surface: var(--palette-white);
   --surface-muted: var(--palette-mist);
+  --surface-inset: var(--palette-frost);
   --backdrop: var(--palette-fog);
   --foreground: var(--palette-ink);
   --muted: var(--palette-slate);
@@ -75,6 +77,7 @@
 
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
+  --color-surface-inset: var(--surface-inset);
   --color-backdrop: var(--backdrop);
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
@@ -107,6 +110,7 @@
 
   --spacing-page: 1rem;
   --spacing-card: 1rem;
+  --spacing-card-roomy: 1.25rem;
   --spacing-section: 1.5rem;
   --spacing-topbar: 3.5rem;
   --spacing-tabbar: 4rem;
@@ -152,6 +156,7 @@
 @utility surface-inverse {
   --surface: var(--palette-munich-blue-deep);
   --surface-muted: color-mix(in oklab, var(--palette-white) 10%, transparent);
+  --surface-inset: color-mix(in oklab, var(--palette-white) 6%, transparent);
   --foreground: var(--palette-white);
   --muted: color-mix(in oklab, var(--palette-white) 74%, transparent);
   --subtle: color-mix(in oklab, var(--palette-white) 18%, transparent);

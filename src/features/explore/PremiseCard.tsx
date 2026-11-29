@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Check } from 'lucide-react'
 import { CURRENT_MONTH, type Challenge } from '@/data'
+import { KindlIcon } from '@/components/KindlIcon'
 import { PictogramTile } from '@/components/Pictogram'
 import { Button } from '@/components/ui/button'
 import { monthLabel, monthName, withCount } from '@/lib/format'
@@ -26,22 +27,17 @@ export function PremiseCard({ challenge, rated, focused, onOpenPremise }: Premis
     challenge.month === CURRENT_MONTH ? 'This month' : challenge.month === 'evergreen' ? null : `Ran in ${monthLabel(challenge.month)}`
 
   return (
-    <article className="rounded-card bg-surface-muted p-card">
+    <article className="rounded-card border border-subtle bg-surface p-card-roomy">
       <div className="flex items-start gap-4">
         <PictogramTile challenge={challenge} />
         <div className="min-w-0 flex-1">
-          <h3 className="font-display text-lg leading-tight">{challenge.title}</h3>
+          <h3 className="pt-1 font-display text-lg leading-tight">{challenge.title}</h3>
           {when && <p className="mt-0.5 text-sm text-muted">{when}</p>}
         </div>
       </div>
-      <p className="mt-3 text-[15px]">{challenge.subtitle}</p>
-      {winner && (
-        <p className="mt-2 text-sm text-muted">
-          Munich’s pick: <span className="font-semibold text-foreground">{winner.spot.name}</span>,{' '}
-          {kindlVotesCopy(winner)}
-        </p>
-      )}
-      <div className="mt-4 space-y-2">
+      <p className="mt-4 text-[15px] leading-relaxed">{challenge.subtitle}</p>
+      {winner && <MunichsPick winner={winner} />}
+      <div className="mt-5 space-y-2">
         <PremiseAction challenge={challenge} />
         {!focused && rated.length > 0 && (
           <Button variant="ghost" size="cta" className="text-brand" onClick={() => onOpenPremise(challenge.key)}>
@@ -50,6 +46,21 @@ export function PremiseCard({ challenge, rated, focused, onOpenPremise }: Premis
         )}
       </div>
     </article>
+  )
+}
+
+function MunichsPick({ winner }: { winner: SpotStanding }) {
+  return (
+    <div className="mt-4 flex items-start gap-3 rounded-control bg-surface-inset p-3.5">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-pill bg-reward text-on-reward">
+        <KindlIcon className="size-5" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm text-muted">Munich’s pick</p>
+        <p className="leading-snug font-semibold">{winner.spot.name}</p>
+        <p className="mt-0.5 text-sm text-muted">{kindlVotesCopy(winner)}</p>
+      </div>
+    </div>
   )
 }
 
