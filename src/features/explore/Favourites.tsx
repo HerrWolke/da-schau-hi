@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { withCount } from '@/lib/format'
 import { useApp } from '@/state/context'
@@ -9,7 +10,7 @@ const SPOTS_PER_PAGE = 10
 
 interface FavouritesProps {
   title: string
-  intro?: string
+  intro?: ReactNode
   standings: SpotStanding[]
   showPremise: boolean
   onOpenSpot: (standing: SpotStanding) => void
@@ -24,7 +25,7 @@ export function Favourites({ title, intro, standings, showPremise, onOpenSpot, o
   return (
     <section>
       <h2 className="font-display text-[22px] leading-tight">{title}</h2>
-      {intro && <p className="mt-1.5 text-[15px] text-muted">{intro}</p>}
+      {intro && <div className="mt-3">{intro}</div>}
       <ol className="mt-3 row-list">
         {visible.map((standing, index) => (
           <li key={standingKey(standing)}>

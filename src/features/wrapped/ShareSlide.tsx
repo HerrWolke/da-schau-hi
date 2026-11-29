@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react'
-import { Share2 } from 'lucide-react'
+import { ImageIcon, Share2 } from 'lucide-react'
 import { DialogTitle } from '@/components/ui/dialog'
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { APP_NAME } from '@/components/Wordmark'
-import { monthName } from '@/lib/format'
+import { formatDay, monthName } from '@/lib/format'
 import { shareImage } from '@/lib/share'
 import { cn } from '@/lib/utils'
+import { photoCaption } from './PhotoStory'
 import { MemoryCard, NumbersCard, TopSpotsCard } from './RecapCards'
 import { renderCard } from './renderCard'
 import { topSpots } from './topSpots'
@@ -23,6 +25,7 @@ export function ShareSlide({ visitPhotos: { photos } }: { visitPhotos: VisitPhot
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const [current, setCurrent] = useState(0)
   const [memoryKey, setMemoryKey] = useState<string | null>(null)
+  const [pickingMemory, setPickingMemory] = useState(false)
   const [status, setStatus] = useState<'idle' | 'rendering' | 'downloaded' | 'failed'>('idle')
   const memory = photos.find((photo) => photo.key === memoryKey) ?? photos.at(-1)
 
@@ -88,43 +91,59 @@ export function ShareSlide({ visitPhotos: { photos } }: { visitPhotos: VisitPhot
         ))}
       </div>
 
-      {photos.length > 1 && (
-        <div>
-          <p className="text-sm font-semibold">Pick your memory</p>
-          <div className="-mx-page mt-2 flex gap-2 overflow-x-auto px-page py-1 [scrollbar-width:none]">
-            {photos.map((photo) => (
-              <button
-                key={photo.key}
-                type="button"
-                aria-pressed={photo.key === memory?.key}
-                aria-label={`Use photo from ${new Date(photo.takenAt).toLocaleDateString('en-GB')}`}
-                onClick={() => {
-                  setMemoryKey(photo.key)
-                  showCard(MEMORY_CARD)
-                }}
-                className={cn(
-                  'size-14 shrink-0 overflow-hidden rounded-control ring-offset-2 ring-offset-surface transition-shadow',
-                  photo.key === memory?.key && 'ring-2 ring-reward',
-                )}
-              >
-                <img src={photo.thumbnail} alt="" className="size-full object-cover" />
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <button
-        type="button"
-        onClick={share}
-        disabled={status === 'rendering'}
-        className="mx-auto flex items-center gap-2 rounded-pill border border-subtle px-5 py-2.5 font-semibold disabled:opacity-60"
-      >
-        <Share2 className="size-4" />
-        {status === 'rendering' ? 'Preparing your card' : `Share my ${month}`}
-      </button>
+      <div className="flex justify-center gap-3">
+        {current === MEMORY_CARD && photos.length > 1 && (
+          <button
+            type="button"
+            onClick={() => setPickingMemory(true)}
+            className="flex items-center gap-2 rounded-pill border border-subtle px-4 py-2.5 font-semibold transition-transform duration-100 active:scale-[0.97]"
+          >
+            <ImageIcon className="size-4" />
+            Change photo
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={share}
+          disabled={status === 'rendering'}
+          className="flex items-center gap-2 rounded-pill border border-subtle px-5 py-2.5 font-semibold transition-transform duration-100 active:scale-[0.97] disabled:opacity-60"
+        >
+          <Share2 className="size-4" />
+          {status === 'rendering' ? 'Preparing your card' : `Share my ${month}`}
+        </button>
+      </div>
       {status === 'downloaded' && <p className="text-center text-sm text-muted">Saved to your downloads</p>}
       {status === 'failed' && <p className="text-center text-sm text-muted">Couldn’t create the image. Try again.</p>}
+
+      <Drawer open={pickingMemory} onOpenChange={setPickingMemory} showSwipeHandle>
+        <DrawerContent className="mx-auto max-w-content rounded-t-sheet">
+          <DrawerHeader className="px-page group-data-[swipe-axis=y]/drawer-popup:text-left">
+            <DrawerTitle className="font-display text-xl">Pick your memory</DrawerTitle>
+            <DrawerDescription>The photo on your memory card.</DrawerDescription>
+          </DrawerHeader>
+          <ul className="grid grid-cols-3 gap-2 overflow-y-auto px-page pt-1 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+            {photos.map((photo) => (
+              <li key={photo.key}>
+                <button
+                  type="button"
+                  aria-pressed={photo.key === memory?.key}
+                  aria-label={`Use your photo from ${photoCaption(photo)}, ${formatDay(photo.takenAt)}`}
+                  onClick={() => {
+                    setMemoryKey(photo.key)
+                    setPickingMemory(false)
+                  }}
+                  className={cn(
+                    'block aspect-square w-full overflow-hidden rounded-control ring-offset-2 ring-offset-surface transition-shadow',
+                    photo.key === memory?.key && 'ring-3 ring-reward',
+                  )}
+                >
+                  <img src={photo.thumbnail} alt="" loading="lazy" className="size-full object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </DrawerContent>
+      </Drawer>
     </div>
   )
 }

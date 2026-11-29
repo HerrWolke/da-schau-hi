@@ -1,10 +1,38 @@
-import { Check, MapPin } from 'lucide-react'
+import { Check, Footprints, MapPin } from 'lucide-react'
 import { formatDay, monthName } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import { SceneCard } from './MunichScene'
 import { SlideHeading } from './SlideHeading'
+import { StepStrip, type Step } from './StepStrip'
 import { useRecap } from './useRecap'
+
+const placeSteps: Step[] = [
+  {
+    visual: (
+      <span className="flex size-11 items-center justify-center rounded-pill bg-surface-muted">
+        <Footprints className="size-5" />
+      </span>
+    ),
+    caption: 'Wander off your challenge route',
+  },
+  {
+    visual: (
+      <span className="flex size-11 items-center justify-center rounded-pill bg-reward text-on-reward">
+        <MapPin className="size-5" strokeWidth={2.5} />
+      </span>
+    ),
+    caption: 'Pass a spot worth knowing',
+  },
+  {
+    visual: (
+      <span className="flex items-center gap-1 rounded-pill bg-reward px-2.5 py-1 text-xs font-semibold text-on-reward">
+        <Check className="size-3.5" strokeWidth={3} /> Kept
+      </span>
+    ),
+    caption: 'Keep it for your recap',
+  },
+]
 
 export function PlacesSlide() {
   const { toggleRecapPlace } = useApp()
@@ -12,10 +40,17 @@ export function PlacesSlide() {
 
   return (
     <div className="space-y-section">
-      <SlideHeading
-        title="New places you found"
-        subtitle={`You also passed by these spots along the way! Every place you keep joins your ${monthName(month)} memories and your share card. Tap Kept to leave one out.`}
-      />
+      <div>
+        <SlideHeading
+          title="New places you found"
+          subtitle={places.length > 0 ? 'You also passed these spots along the way!' : undefined}
+        />
+        {places.length > 0 && (
+          <StepStrip steps={placeSteps} label="How new places work">
+            Kept places join your {monthName(month)} recap and your share card. Tap Kept to leave one out.
+          </StepStrip>
+        )}
+      </div>
       {places.length === 0 ? (
         <SceneCard scene="route" title="No new places this time">
           <p>Next month, take the long way home. Spots you pass outside your challenges show up here.</p>

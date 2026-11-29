@@ -4,18 +4,47 @@ import { getSpot, type Challenge, type Spot } from '@/data'
 import { Crest } from '@/components/Crest'
 import { KindlIcon } from '@/components/KindlIcon'
 import { Pictogram } from '@/components/Pictogram'
+import { TallyRing } from '@/components/TallyRing'
 import { Button } from '@/components/ui/button'
 import { formatDay, withCount } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
 import { recapResult } from '@/state/recap'
 import { kindlTokens } from '@/state/selectors'
+import { StepStrip, type Step } from './StepStrip'
 import { SlideHeading } from './SlideHeading'
 import { useRecap } from './useRecap'
 import type { VisitPhoto } from './useVisitPhotos'
 
 /** challengeKey → spot IDs that get a Kindl */
 export type KindlPicks = Record<string, string[]>
+
+const kindlSteps: Step[] = [
+  {
+    visual: (
+      <TallyRing size={44} stroke={5} groups={[{ total: 3, filled: 3 }]} label="">
+        <span className="font-display text-sm leading-none">3</span>
+      </TallyRing>
+    ),
+    caption: 'Visit 3 spots of a challenge',
+  },
+  {
+    visual: (
+      <span className="flex size-11 items-center justify-center rounded-pill bg-reward text-on-reward">
+        <KindlIcon className="size-6" />
+      </span>
+    ),
+    caption: 'Earn 1 Kindl',
+  },
+  {
+    visual: (
+      <Crest className="w-10">
+        <span className="font-display text-sm leading-none">#1</span>
+      </Crest>
+    ),
+    caption: 'Give it to your favourite spot',
+  },
+]
 
 interface KindlSlideProps {
   picks: KindlPicks
@@ -98,10 +127,13 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
 
   return (
     <div className="space-y-section">
-      <SlideHeading
-        title="Hand out your Kindl"
-        subtitle={`Time to crown your favourites! You earned ${withCount(earned, 'Kindl vote')} this month. Relive your stops below and tap Give Kindl on the places that made your month. Nobody sees who voted.`}
-      />
+      <div>
+        <SlideHeading title="Hand out your Kindl" subtitle="Time to crown your favourites! Here’s how it works:" />
+        <StepStrip steps={kindlSteps} label="How Kindl work">
+          You earned <span className="font-semibold text-foreground">{earned} Kindl</span> this month, at least one for every
+          challenge you visited. Nobody sees who voted.
+        </StepStrip>
+      </div>
       {candidates.map(({ challenge, visitedSpotIds }) => {
         const tokens = kindlTokens(visitedSpotIds.size)
         const chosen = picks[challenge.key] ?? []

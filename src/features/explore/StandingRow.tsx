@@ -84,8 +84,8 @@ function PremisePill({ standing: { challenge, premiseRank }, onOpen }: { standin
       type="button"
       onClick={onOpen}
       className={cn(
-        'relative mt-2.5 inline-flex max-w-full items-start gap-2 rounded-control border bg-surface py-1.5 pr-3 pl-1.5 text-left text-sm',
-        top ? 'border-reward' : 'border-subtle',
+        'relative mt-2.5 inline-flex max-w-full items-start gap-2 rounded-control border bg-surface py-1.5 pr-3 pl-1.5 text-left text-sm transition-[transform,background-color] duration-100 active:scale-[0.97]',
+        top ? 'border-reward active:bg-reward/20' : 'border-subtle active:bg-surface-muted',
       )}
     >
       <Crest tone={top ? 'reward' : 'brand'} className="w-5">

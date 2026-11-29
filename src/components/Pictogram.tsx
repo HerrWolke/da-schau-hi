@@ -4,11 +4,14 @@ import { cn } from '@/lib/utils'
 import { Crest } from './Crest'
 
 const shapes: Record<string, ReactNode> = {
-  // Christmas tree
+  // Market stall with a scalloped awning
   'Seasonal Markets': (
     <>
-      <path d="M12 2 17 8h-2l4 5.5h-2.5l4 5.5h-17l4-5.5H5L9 8H7Z" />
-      <rect x="10.75" y="19" width="2.5" height="3.5" />
+      <path d="M4 3.5h16l2.5 5.5h-21Z" />
+      <path d="M1.5 9h21v.6a2.6 2.6 0 0 1-5.25 0 2.6 2.6 0 0 1-5.25 0 2.6 2.6 0 0 1-5.25 0 2.6 2.6 0 0 1-5.25 0Z" />
+      <rect x="3" y="11" width="2.2" height="10.5" />
+      <rect x="18.8" y="11" width="2.2" height="10.5" />
+      <rect x="3" y="15" width="18" height="6.5" rx=".6" />
     </>
   ),
   // Maßkrug
@@ -36,54 +39,41 @@ const shapes: Record<string, ReactNode> = {
       <rect x="2" y="19" width="20" height="2.6" />
     </>
   ),
-  // Binoculars
-  viewpoint: (
+  // Tree
+  'Outdoors & Walks': (
     <>
-      <path d="M3.6 12 4.4 4.5a1 1 0 0 1 1-.9h2.2a1 1 0 0 1 1 .9l.8 7.5Zm11 0 .8-7.5a1 1 0 0 1 1-.9h2.2a1 1 0 0 1 1 .9l.8 7.5Z" />
-      <rect x="8.8" y="7.4" width="6.4" height="4" />
-      <path
-        fillRule="evenodd"
-        d="M6.5 10.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Zm11-2.6a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"
-      />
+      <path d="M12 1.8a5.3 5.3 0 0 1 5 3.6 4.4 4.4 0 0 1 1.2 8.6H5.6a4.2 4.2 0 0 1 .9-8.3A5.3 5.3 0 0 1 12 1.8Z" />
+      <path d="M10.9 13h2.2v9.2h-2.2Z" />
+      <path d="m12.6 16.4 3-2.4 1.2 1.4-3 2.4Z" />
     </>
   ),
-  // Wooden Rodel
-  sled: (
-    <g transform="translate(0 1.5)">
-      <rect x="3.5" y="6.5" width="13" height="3.2" rx="1" />
-      <path d="M5.2 9.5h2.6l.5 6.2H5.7Zm7.5 0h2.6l-.5 6.2h-2.6Z" />
-      <path d="M1.5 14.6h15.6a2.6 2.6 0 0 0 2.6-2.6V9.4a1.2 1.2 0 0 0-1.2-1.2h-.4V5.6h.4A3.8 3.8 0 0 1 22.3 9.4V12a5.2 5.2 0 0 1-5.2 5.2H1.5Z" />
-    </g>
-  ),
-  // Deciduous tree dropping a leaf
-  tree: (
-    <>
-      <path d="M11 2.2a5.3 5.3 0 0 1 5 3.6 4.4 4.4 0 0 1 1.2 8.6H4.6a4.2 4.2 0 0 1 .9-8.3A5.3 5.3 0 0 1 11 2.2Z" />
-      <path d="M9.9 13.5h2.2v8.7H9.9Z" />
-      <path d="m11.6 16.6 3-2.4 1.2 1.4-3 2.4Z" />
-      <path d="M16.4 22.4c-.4-3.2 1.6-5.6 5.6-6.1.4 3.3-1.7 5.7-5.6 6.1Z" />
-    </>
-  ),
-  // Ice skate
+  // Runner, Munich '72 style
   'Sport & Wellness': (
     <>
-      <path d="M5 3h6.5v7.2l6.3 3.1c1.7.9 2.7 2.3 2.7 4V19H5Z" />
-      <path d="M7 19.8h1.8v1.4H7Zm9.4 0h1.8v1.4h-1.8Z" />
-      <rect x="2.5" y="20.6" width="19.5" height="1.9" rx=".95" />
+      <circle cx="15" cy="3.8" r="2.3" />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="m13.6 8.2-2.8 5.6m2.6-5.3 3 2.3 2.6-1.3m-5.8-1.1-3.6.9-1.7 2.6m2.1 2.6 3.6 2.4-.8 4.2m-2.8-6.6-2.1 4-4 .9"
+      />
     </>
   ),
-  // St. Martin lantern on its stick
+  // Bavarian Rautenmuster: a framed lozenge checker
   'Bavarian Traditions': (
-    <>
-      <path d="m1.5 4.6 13.6-3.1.4 1.6L1.9 6.2Z" />
-      <path d="M11.3 3h1.4v4.2h-1.4Z" />
-      <rect x="8.2" y="6.6" width="7.6" height="1.8" rx=".5" />
-      <path
-        fillRule="evenodd"
-        d="M12 8.2c4.1 0 7 2.6 7 6.2s-2.9 6.2-7 6.2-7-2.6-7-6.2 2.9-6.2 7-6.2Zm0 2.4c-1.6 1.8-2.4 3.1-2.4 4.3a2.4 2.4 0 0 0 4.8 0c0-1.2-.8-2.5-2.4-4.3Z"
-      />
-      <rect x="8.2" y="20.4" width="7.6" height="1.8" rx=".5" />
-    </>
+    <g transform="rotate(45 12 12)">
+      <rect x="4.2" y="4.2" width="15.6" height="15.6" rx=".6" fill="none" stroke="currentColor" strokeWidth="1.1" />
+      <rect x="5.6" y="5.6" width="3.2" height="3.2" />
+      <rect x="12" y="5.6" width="3.2" height="3.2" />
+      <rect x="8.8" y="8.8" width="3.2" height="3.2" />
+      <rect x="15.2" y="8.8" width="3.2" height="3.2" />
+      <rect x="5.6" y="12" width="3.2" height="3.2" />
+      <rect x="12" y="12" width="3.2" height="3.2" />
+      <rect x="8.8" y="15.2" width="3.2" height="3.2" />
+      <rect x="15.2" y="15.2" width="3.2" height="3.2" />
+    </g>
   ),
   // Laptop
   'Tech & Innovation': (
@@ -108,16 +98,11 @@ const pin = (
   />
 )
 
-type PictogramSubject = Pick<ChallengeData, 'category' | 'tags' | 'season'>
+type PictogramSubject = Pick<ChallengeData, 'category'>
 
-// Tags and season refine broad categories like "Outdoors & Walks"; unknown ones fall back to a pin.
+// One glyph per category, so new challenges need no drawing; unknown categories fall back to a pin.
 function shapeFor(challenge: PictogramSubject | undefined): ReactNode {
-  if (!challenge) return pin
-  if (challenge.tags.includes('Views')) return shapes.viewpoint
-  if (challenge.category === 'Outdoors & Walks') {
-    return challenge.season === 'winter' && challenge.tags.includes('Active') ? shapes.sled : shapes.tree
-  }
-  return shapes[challenge.category] ?? pin
+  return (challenge && shapes[challenge.category]) ?? pin
 }
 
 export function PictogramTile({ challenge, className }: { challenge: PictogramSubject | undefined; className?: string }) {

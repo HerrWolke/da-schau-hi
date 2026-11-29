@@ -20,8 +20,9 @@ import {
   vibesOf,
   type ExploreFilters,
 } from '@/features/explore/filters'
-import { MIN_VISITS_TO_RANK, spotStandings, type SpotStanding } from '@/features/explore/leaderboard'
+import { spotStandings, type SpotStanding } from '@/features/explore/leaderboard'
 import { PremiseList } from '@/features/explore/PremiseCard'
+import { RankingExplainer } from '@/features/explore/RankingExplainer'
 import { SearchBar } from '@/features/explore/SearchBar'
 import { SpotSheet } from '@/features/explore/SpotSheet'
 import { monthName } from '@/lib/format'
@@ -122,11 +123,7 @@ function ExplorePage() {
           <Favourites
             key={`spots:${resultsKey}`}
             title={focused ? 'Ranked by Munich locals' : narrowed ? 'Spots' : 'Munich’s favourites'}
-            intro={
-              narrowed
-                ? undefined
-                : `Ranked by how many visitors handed one of their few Kindl to a spot, not by crowd size. A spot needs ${MIN_VISITS_TO_RANK} visits to be rated.`
-            }
+            intro={narrowed ? undefined : <RankingExplainer />}
             standings={matching}
             showPremise={!focused}
             onOpenSpot={openSpot}
