@@ -1,0 +1,56 @@
+{
+  "id": "munich-hackathons",
+  "month": "2026-11",
+  "category": "Tech",
+  "title": "Hackathons in Munich",
+  "subtitle": "Build something in a weekend at one of Munich's November hackathons",
+  "question": "Is this hackathon worth a kindl?",
+  "dataSource": "hack.tum.de · TUM Venture Labs · ML6 · Bayern Innovativ · geoportal.muenchen.de · NavigaTUM",
+  "targetVisits": 1,
+  "spots": [
+    {
+      "id": "hack-hackatum",
+      "name": "hackaTUM",
+      "district": "Garching (Forschungszentrum)",
+      "lat": 48.262663,
+      "lng": 11.668040,
+      "maps_link": "https://maps.app.goo.gl/9UMZcGctLE6HdWcG9",
+      "radiusM": 100,
+      "hint": "27–29 Nov 2026 in the TUM Mathematics & Informatics building (Boltzmannstraße 3). The official hackathon of TUM's Department of Computer Science, with free food and drinks all weekend.",
+      "website": "https://hack.tum.de/"
+    },
+    {
+      "id": "hack-ml6-claude",
+      "name": "ML6 Hackathon: Build Your Own AI Coworker with Claude",
+      "district": "Maxvorstadt",
+      "lat": 48.150055,
+      "lng": 11.576668,
+      "maps_link": "https://maps.app.goo.gl/djedoQGuMkhVVz6y9",
+      "radiusM": 25,
+      "hint": "5 Nov 2026, 15:00–19:30, at the ML6 office (Schellingstraße 21). Afternoon hackathon by ML6 with Anthropic: build a working AI app in one of three tracks. Free, by application.",
+      "website": "https://www.ml6.eu/en/events/ml6-hackathon-munich-build-your-own-ai-co-worker-with-claude"
+    },
+    {
+      "id": "hack-semicon",
+      "name": "TUM Venture Labs x SEMICON Europe Hackathon",
+      "district": "Trudering-Riem",
+      "lat": 48.135796,
+      "lng": 11.692337,
+      "maps_link": "https://maps.app.goo.gl/86ZZVcjrmtywMkjn6",
+      "radiusM": 100,
+      "hint": "Starts 10 Nov 2026, 10:00, at the ICM, Messe München. 72-hour sprint on real semiconductor challenges during the SEMICON Europe trade fair, ending with a 3-minute pitch to an industry jury.",
+      "website": "https://www.semiconeuropa.org/SEMICON_Europa_%C3%97_TUM_Venture_Labs_Hackathon_2026"
+    },
+    {
+      "id": "hack-healthcare-bavaria",
+      "name": "Healthcare Hackathon Bavaria",
+      "district": "Schwabing-Freimann",
+      "lat": 48.177868,
+      "lng": 11.593881,
+      "maps_link": "https://maps.app.goo.gl/eU4CmEUxdQarBjy46",
+      "radiusM": 40,
+      "hint": "26–28 Nov 2026 at Microsoft Deutschland (Walter-Gropius-Straße 5). 'Hack until the doctor comes!': interdisciplinary teams tackle ten healthcare challenges; pitches and awards on Saturday at 17:00. Free, meals included.",
+      "website": "https://www.bayern-innovativ.de/en/events-dates/health/detail/healthcare-hackathon-bavaria-hack-until-the-doctor-comes-november/"
+    }
+  ]
+}
