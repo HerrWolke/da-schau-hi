@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#005A9F</color>
+    <!-- The blue of the round logo, so the logo circle blends into any launcher mask. -->
+    <color name="ic_launcher_background">#146AA0</color>
+    <color name="splash_background">#FFFFFF</color>
 </resources>
