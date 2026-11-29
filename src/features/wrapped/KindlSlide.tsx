@@ -98,7 +98,7 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
         return (
           <div key={challenge.key}>
             <div className="flex items-center gap-2">
-              <Pictogram category={challenge.category} className="size-5 shrink-0 text-reward" />
+              <Pictogram challenge={challenge} className="size-5 shrink-0 text-reward" />
               <h3 className="min-w-0 flex-1 font-semibold">{challenge.title}</h3>
               <span className="flex items-center gap-0.5" aria-label={`${tokens - chosen.length} of ${tokens} Kindl left`}>
                 {Array.from({ length: tokens }, (_, index) => (

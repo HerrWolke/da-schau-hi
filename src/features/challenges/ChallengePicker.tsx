@@ -51,14 +51,11 @@ export function ChallengePicker() {
                   disabled && 'opacity-45',
                 )}
               >
-                <PictogramTile category={challenge.category} />
+                <PictogramTile challenge={challenge} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[17px] leading-snug font-semibold">{challenge.title}</span>
                   <span className="mt-1 block text-sm text-muted">{challenge.subtitle}</span>
                   <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                    {challenge.month === CURRENT_MONTH && (
-                      <span className="rounded-pill bg-reward px-2 py-0.5 font-semibold text-on-reward">This month only</span>
-                    )}
                     {challenge.month < CURRENT_MONTH && (
                       <span className="rounded-pill bg-surface-muted px-2 py-0.5 font-semibold text-brand">From the archive</span>
                     )}

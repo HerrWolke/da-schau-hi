@@ -35,14 +35,14 @@ export function RecapSlide({ visitPhotos, onOpenPhoto }: { visitPhotos: VisitPho
         <ul className="row-list">
           {completed.map(({ challenge, completedAt }) => (
             <li key={challenge.key} className="flex items-center gap-3 py-3">
-              <Pictogram category={challenge.category} className="size-6 shrink-0 text-reward" />
+              <Pictogram challenge={challenge} className="size-6 shrink-0 text-reward" />
               <span className="min-w-0 flex-1 font-semibold">{challenge.title}</span>
               {completedAt && <span className="text-sm text-muted">{formatDay(completedAt)}</span>}
             </li>
           ))}
           {started.map(({ challenge, visitedSpotIds }) => (
             <li key={challenge.key} className="flex items-center gap-3 py-3 text-muted">
-              <Pictogram category={challenge.category} className="size-6 shrink-0" />
+              <Pictogram challenge={challenge} className="size-6 shrink-0" />
               <span className="min-w-0 flex-1">{challenge.title}</span>
               <span className="text-sm">
                 {visitedSpotIds.size}/{challenge.targetVisits}

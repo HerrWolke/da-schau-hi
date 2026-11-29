@@ -56,7 +56,7 @@ function MonthDetail({ past }: { past: PastMonth }) {
             const challenge = completed.challengeKey ? getChallenge(completed.challengeKey) : undefined
             return (
               <li key={completed.challengeKey ?? completed.title} className="flex items-center gap-3 py-3">
-                <Pictogram category={challenge?.category ?? ''} className="size-6 shrink-0 text-reward" />
+                <Pictogram challenge={challenge} className="size-6 shrink-0 text-reward" />
                 <span className="min-w-0 flex-1 font-semibold">{completed.title}</span>
                 <Check className="size-5 shrink-0 text-success" strokeWidth={3} />
               </li>

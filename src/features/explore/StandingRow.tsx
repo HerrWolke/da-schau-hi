@@ -72,7 +72,7 @@ export function StandingRow({ standing, rank, yourKindl, showPremise, onOpen, on
             onClick={() => onOpenPremise(challenge.key)}
             className="relative mt-2 inline-flex max-w-full items-center gap-1.5 rounded-pill bg-surface-muted py-1 pr-3 pl-2 text-sm font-semibold text-brand"
           >
-            <Pictogram category={challenge.category} className="size-4 shrink-0" />
+            <Pictogram challenge={challenge} className="size-4 shrink-0" />
             <span className="truncate">
               {standing.premiseRank !== undefined && `#${standing.premiseRank} in `}
               {challenge.title}

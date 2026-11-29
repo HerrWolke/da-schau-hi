@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
+import type { ChallengeData } from '@/data/types'
 import { cn } from '@/lib/utils'
-
-// Solid 24px-grid pictograms in the spirit of Otl Aicher's Munich '72 set. Unknown categories get a pin.
 
 const shapes: Record<string, ReactNode> = {
   // Christmas tree
@@ -36,11 +35,32 @@ const shapes: Record<string, ReactNode> = {
       <rect x="2" y="19" width="20" height="2.6" />
     </>
   ),
-  // Alps with sun
-  'Outdoors & Walks': (
+  // Binoculars
+  viewpoint: (
     <>
-      <circle cx="18" cy="5.5" r="2.5" />
-      <path d="M1.5 21 9 8.5l4.2 7 2.6-3.8L22.5 21Z" />
+      <path d="M3.6 12 4.4 4.5a1 1 0 0 1 1-.9h2.2a1 1 0 0 1 1 .9l.8 7.5Zm11 0 .8-7.5a1 1 0 0 1 1-.9h2.2a1 1 0 0 1 1 .9l.8 7.5Z" />
+      <rect x="8.8" y="7.4" width="6.4" height="4" />
+      <path
+        fillRule="evenodd"
+        d="M6.5 10.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Zm11-2.6a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"
+      />
+    </>
+  ),
+  // Wooden Rodel
+  sled: (
+    <g transform="translate(0 1.5)">
+      <rect x="3.5" y="6.5" width="13" height="3.2" rx="1" />
+      <path d="M5.2 9.5h2.6l.5 6.2H5.7Zm7.5 0h2.6l-.5 6.2h-2.6Z" />
+      <path d="M1.5 14.6h15.6a2.6 2.6 0 0 0 2.6-2.6V9.4a1.2 1.2 0 0 0-1.2-1.2h-.4V5.6h.4A3.8 3.8 0 0 1 22.3 9.4V12a5.2 5.2 0 0 1-5.2 5.2H1.5Z" />
+    </g>
+  ),
+  // Deciduous tree dropping a leaf
+  tree: (
+    <>
+      <path d="M11 2.2a5.3 5.3 0 0 1 5 3.6 4.4 4.4 0 0 1 1.2 8.6H4.6a4.2 4.2 0 0 1 .9-8.3A5.3 5.3 0 0 1 11 2.2Z" />
+      <path d="M9.9 13.5h2.2v8.7H9.9Z" />
+      <path d="m11.6 16.6 3-2.4 1.2 1.4-3 2.4Z" />
+      <path d="M16.4 22.4c-.4-3.2 1.6-5.6 5.6-6.1.4 3.3-1.7 5.7-5.6 6.1Z" />
     </>
   ),
   // Ice skate
@@ -87,18 +107,30 @@ const pin = (
   />
 )
 
-export function PictogramTile({ category, className }: { category: string; className?: string }) {
+type PictogramSubject = Pick<ChallengeData, 'category' | 'tags' | 'season'>
+
+// Tags and season refine broad categories like "Outdoors & Walks"; unknown ones fall back to a pin.
+function shapeFor(challenge: PictogramSubject | undefined): ReactNode {
+  if (!challenge) return pin
+  if (challenge.tags.includes('Views')) return shapes.viewpoint
+  if (challenge.category === 'Outdoors & Walks') {
+    return challenge.season === 'winter' && challenge.tags.includes('Active') ? shapes.sled : shapes.tree
+  }
+  return shapes[challenge.category] ?? pin
+}
+
+export function PictogramTile({ challenge, className }: { challenge: PictogramSubject | undefined; className?: string }) {
   return (
     <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-control bg-brand text-on-brand', className)}>
-      <Pictogram category={category} className="size-7" />
+      <Pictogram challenge={challenge} className="size-7" />
     </span>
   )
 }
 
-export function Pictogram({ category, className }: { category: string; className?: string }) {
+export function Pictogram({ challenge, className }: { challenge: PictogramSubject | undefined; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      {shapes[category] ?? pin}
+      {shapeFor(challenge)}
     </svg>
   )
 }

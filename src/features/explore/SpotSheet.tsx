@@ -50,7 +50,7 @@ function SpotDetail({ standing, onOpenPremise }: { standing: SpotStanding; onOpe
 
       <div className="mt-section rounded-card bg-surface-muted p-card">
         <p className="flex items-center gap-2 font-semibold">
-          <Pictogram category={challenge.category} className="size-5 shrink-0 text-brand" />
+          <Pictogram challenge={challenge} className="size-5 shrink-0 text-brand" />
           {challenge.title}
         </p>
         <p className="mt-1 text-sm text-muted">{challenge.subtitle}</p>

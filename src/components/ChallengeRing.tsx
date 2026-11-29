@@ -30,7 +30,7 @@ export function ChallengeRing({
       label={`${shown} of ${target} visits`}
     >
       <Pictogram
-        category={challenge.category}
+        challenge={challenge}
         className={cn(dimensions.icon, visitedCount >= target ? 'text-on-reward' : 'text-brand')}
       />
       <span className={cn('mt-0.5 font-semibold tabular-nums', dimensions.count)}>

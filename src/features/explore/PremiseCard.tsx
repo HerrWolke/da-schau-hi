@@ -28,7 +28,7 @@ export function PremiseCard({ challenge, rated, focused, onOpenPremise }: Premis
   return (
     <article className="rounded-card bg-surface-muted p-card">
       <div className="flex items-start gap-4">
-        <PictogramTile category={challenge.category} />
+        <PictogramTile challenge={challenge} />
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-lg leading-tight">{challenge.title}</h3>
           {when && <p className="mt-0.5 text-sm text-muted">{when}</p>}

@@ -27,7 +27,7 @@ export function PickUpDrawer({ open, onOpenChange }: { open: boolean; onOpenChan
                 }}
                 className="tap-row flex items-center gap-4 py-4"
               >
-                <PictogramTile category={challenge.category} />
+                <PictogramTile challenge={challenge} />
                 <span className="min-w-0 flex-1">
                   <span className="block leading-snug font-semibold">{challenge.title}</span>
                   <span className="mt-0.5 block text-sm text-muted">{challenge.subtitle}</span>

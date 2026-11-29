@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ChevronRight, MapPinOff, Plus } from 'lucide-react'
 import { ChallengeRing } from '@/components/ChallengeRing'
+import { StatHero } from '@/components/StatHero'
 import { TallyRing } from '@/components/TallyRing'
 import { openLocationSettings } from '@/features/tracking/location'
 import { formatDay, pluralWord, withCount } from '@/lib/format'
@@ -49,22 +50,20 @@ export function MonthDashboard() {
 
   return (
     <section className="space-y-section">
-      <div className="flex items-center gap-5">
-        <TallyRing size={120} stroke={10} groups={goalRingGroups(active)} label={`${done} of ${MONTHLY_GOAL} challenges done this month`}>
-          <span className={cn('font-display text-4xl leading-none tabular-nums', done >= MONTHLY_GOAL && 'text-brand')}>{done}</span>
-          <span className="mt-1 text-xs text-muted">{done > MONTHLY_GOAL ? 'done' : `of ${MONTHLY_GOAL} done`}</span>
-        </TallyRing>
-        <div className="min-w-0">
-          <h1 className="font-display text-[28px] leading-none">{title}</h1>
-          <p className="mt-1.5 text-sm text-muted">{subtitle}</p>
-          {(visits > 0 || discoveries > 0) && (
-            <p className="mt-1 text-sm text-muted">
-              {withCount(visits, 'visit')}
-              {discoveries > 0 && `, ${discoveries} new ${pluralWord(discoveries, 'place')}`} so far
-            </p>
-          )}
-        </div>
-      </div>
+      <StatHero
+        title={title}
+        subtitle={subtitle}
+        stats={[
+          { count: visits, label: `${pluralWord(visits, 'visit')} so far` },
+          { count: discoveries, label: `new ${pluralWord(discoveries, 'place')}` },
+        ]}
+        ring={
+          <TallyRing size={128} stroke={10} groups={goalRingGroups(active)} label={`${done} of ${MONTHLY_GOAL} challenges done this month`}>
+            <span className={cn('font-display text-5xl leading-none tabular-nums', done >= MONTHLY_GOAL && 'text-reward')}>{done}</span>
+            <span className="mt-1 text-xs text-muted">{done > MONTHLY_GOAL ? 'done' : `of ${MONTHLY_GOAL} done`}</span>
+          </TallyRing>
+        }
+      />
 
       {locationOff && <LocationNotice />}
 

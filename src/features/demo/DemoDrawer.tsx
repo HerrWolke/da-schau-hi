@@ -68,7 +68,7 @@ export function DemoDrawer({ open, onOpenChange }: { open: boolean; onOpenChange
                 return (
                   <div key={challenge.key} className="mt-3">
                     <p className="flex items-center gap-2 text-sm font-semibold">
-                      <Pictogram category={challenge.category} className="size-4 text-brand" />
+                      <Pictogram challenge={challenge} className="size-4 text-brand" />
                       {challenge.title}
                     </p>
                     <ul className="mt-1 row-list">
