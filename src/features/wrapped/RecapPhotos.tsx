@@ -5,7 +5,7 @@ import { PhotoCarousel } from './PhotoCarousel'
 import type { VisitPhotos } from './useVisitPhotos'
 
 export function RecapPhotos({
-  visitPhotos: { photos, access, requestAccess },
+  visitPhotos: { photos, access, searching, requestAccess },
   onOpenPhoto,
 }: {
   visitPhotos: VisitPhotos
@@ -16,6 +16,20 @@ export function RecapPhotos({
       {label}
     </Button>
   )
+
+  if (photos.length === 0 && searching) {
+    return (
+      <div aria-busy="true">
+        <h3 className="mb-3 font-display text-lg">Your photos</h3>
+        <div className="-mx-page flex gap-3 overflow-hidden px-page">
+          {[0, 1].map((index) => (
+            <div key={index} className="aspect-[4/5] w-[72%] shrink-0 animate-pulse rounded-card bg-surface-muted motion-reduce:animate-none" />
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-muted">Finding your photos from these spots…</p>
+      </div>
+    )
+  }
 
   if (photos.length > 0) {
     return (

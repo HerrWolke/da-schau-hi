@@ -9,6 +9,9 @@ interface PhotoPlace {
   lat: number
   lng: number
   radiusM: number
+  /** The visit's days: a photo only counts if it was taken on one of them. */
+  from: number
+  to: number
 }
 
 interface GalleryPhoto {
@@ -39,11 +42,23 @@ export async function requestGalleryAccess(): Promise<GalleryAccess> {
   return (await VisitPhotos.requestAccess()).access
 }
 
-/** Photos taken during the month whose GPS position lies at one of the visited spots. */
+const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0)
+const endOfDay = (time: number) => new Date(time).setHours(23, 59, 59, 999)
+
+/** Photos whose GPS position lies at a visited spot, taken on a day of that visit. */
 export async function findVisitPhotos(month: string, visits: Visit[]) {
   const places = visits.flatMap((visit) => {
     const spot = getSpot(visit.challengeKey, visit.spotId)
-    return spot ? [{ id: visitKey(visit), lat: spot.lat, lng: spot.lng, radiusM: spot.radiusM }] : []
+    if (!spot) return []
+    const arrivedAt = visit.arrivedAt ?? visit.at
+    return [{
+      id: visitKey(visit),
+      lat: spot.lat,
+      lng: spot.lng,
+      radiusM: spot.radiusM,
+      from: startOfDay(arrivedAt),
+      to: endOfDay(visit.leftAt ?? arrivedAt),
+    }]
   })
   if (places.length === 0) return []
   const [year, monthNumber] = month.split('-').map(Number)

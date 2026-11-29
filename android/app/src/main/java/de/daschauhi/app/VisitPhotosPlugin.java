@@ -34,7 +34,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-// Finds gallery photos taken at visited spots, by the GPS position in their EXIF data.
+// Finds gallery photos taken at visited spots on the days of those visits, by the GPS position in their EXIF data.
 // Photos stay in MediaStore: JS gets a content:// URI and a small thumbnail, never a copy of the image.
 @CapacitorPlugin(
     name = "VisitPhotos",
@@ -131,7 +131,9 @@ public class VisitPhotosPlugin extends Plugin {
             JSArray requested = call.getArray("places", new JSArray());
             for (int index = 0; index < requested.length(); index++) {
                 JSONObject place = requested.getJSONObject(index);
-                places.add(new Place(place.getString("id"), place.getDouble("lat"), place.getDouble("lng"), (float) place.getDouble("radiusM")));
+                places.add(new Place(
+                    place.getString("id"), place.getDouble("lat"), place.getDouble("lng"), (float) place.getDouble("radiusM"),
+                    place.getLong("from"), place.getLong("to")));
             }
         } catch (JSONException error) {
             call.reject("Invalid places", error);
@@ -163,15 +165,17 @@ public class VisitPhotosPlugin extends Plugin {
                 while (cursor.moveToNext() && found.length() < MAX_PHOTOS && scanned < MAX_SCANNED) {
                     scanned += 1;
                     long id = cursor.getLong(idColumn);
+                    long takenAt = cursor.isNull(takenColumn) ? cursor.getLong(addedColumn) * 1000 : cursor.getLong(takenColumn);
+                    if (!anyPlaceOn(places, takenAt)) continue;
                     Uri uri = ContentUris.withAppendedId(collection, id);
                     double[] position = photoPosition(resolver, uri);
                     if (position == null) continue;
-                    String placeId = nearestPlace(places, position);
+                    String placeId = nearestPlace(places, position, takenAt);
                     if (placeId == null) continue;
                     JSObject photo = new JSObject();
                     photo.put("placeId", placeId);
                     photo.put("uri", uri.toString());
-                    photo.put("takenAt", cursor.isNull(takenColumn) ? cursor.getLong(addedColumn) * 1000 : cursor.getLong(takenColumn));
+                    photo.put("takenAt", takenAt);
                     photo.put("thumbnail", thumbnail(resolver, uri, id));
                     found.put(photo);
                 }
@@ -188,13 +192,27 @@ public class VisitPhotosPlugin extends Plugin {
         final double lat;
         final double lng;
         final float radiusM;
+        final long from;
+        final long to;
 
-        Place(String id, double lat, double lng, float radiusM) {
+        Place(String id, double lat, double lng, float radiusM, long from, long to) {
             this.id = id;
             this.lat = lat;
             this.lng = lng;
             this.radiusM = radiusM;
+            this.from = from;
+            this.to = to;
         }
+
+        boolean visitedOn(long takenAt) {
+            return takenAt >= from && takenAt <= to;
+        }
+    }
+
+    // Skips the EXIF read for photos taken on days without any visit.
+    private static boolean anyPlaceOn(List<Place> places, long takenAt) {
+        for (Place place : places) if (place.visitedOn(takenAt)) return true;
+        return false;
     }
 
     /** Latitude and longitude from the photo's EXIF, or null when it has none. */
@@ -211,11 +229,12 @@ public class VisitPhotosPlugin extends Plugin {
         }
     }
 
-    private static String nearestPlace(List<Place> places, double[] position) {
+    private static String nearestPlace(List<Place> places, double[] position, long takenAt) {
         String nearestId = null;
         float nearestDistance = Float.MAX_VALUE;
         float[] distance = new float[1];
         for (Place place : places) {
+            if (!place.visitedOn(takenAt)) continue;
             Location.distanceBetween(position[0], position[1], place.lat, place.lng, distance);
             if (distance[0] <= place.radiusM + GPS_SLACK_M && distance[0] < nearestDistance) {
                 nearestDistance = distance[0];
