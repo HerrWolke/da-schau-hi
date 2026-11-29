@@ -4,6 +4,7 @@ import { formatDay, monthName, pluralWord, withCount } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { MONTHLY_GOAL } from '@/state/model'
 import { goalRingGroups } from '@/state/selectors'
+import { inRecapOrder } from './photoOrder'
 import { PhotoStory } from './PhotoStory'
 import { GalleryNote, RecapPhotos } from './RecapPhotos'
 import { SlideHeading } from './SlideHeading'
@@ -11,7 +12,7 @@ import { useRecap } from './useRecap'
 import type { VisitPhotos } from './useVisitPhotos'
 
 export function RecapSlide({ visitPhotos }: { visitPhotos: VisitPhotos }) {
-  const { month } = useRecap()
+  const { month, challenges } = useRecap()
   const hasPhotos = visitPhotos.photos.length > 0
 
   return (
@@ -20,7 +21,7 @@ export function RecapSlide({ visitPhotos }: { visitPhotos: VisitPhotos }) {
       <RecapSummary />
       {hasPhotos ? (
         <>
-          <PhotoStory photos={visitPhotos.photos} className="-mx-page min-h-80 flex-1" />
+          <PhotoStory photos={inRecapOrder(visitPhotos.photos, challenges)} className="-mx-page min-h-80 flex-1" />
           <GalleryNote visitPhotos={visitPhotos} />
         </>
       ) : (

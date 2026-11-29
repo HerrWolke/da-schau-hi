@@ -124,7 +124,8 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
 
 function PremiseHeader({ challenge, left }: { challenge: Challenge; left: number }) {
   return (
-    <header className="sticky top-0 z-10 -mx-page bg-surface px-page pt-2 pb-3">
+    // Sticky offsets start below the scroller's pt-3, so -top-3 pins the header flush under the top bar.
+    <header className="sticky -top-3 z-10 -mx-page bg-surface px-page pt-1 pb-3">
       <div className="flex items-start gap-3">
         <Crest className="w-8">
           <Pictogram challenge={challenge} className="size-4" />
