@@ -25,8 +25,11 @@ export function ChallengeDetail({ challenge }: { challenge: Challenge }) {
 
   return (
     <section className="space-y-section">
-      <Link to="/" className="-ml-1 inline-flex items-center gap-0.5 text-sm text-muted">
-        <ChevronLeft className="size-4" />
+      <Link
+        to="/"
+        className="-my-2 -ml-2 inline-flex h-11 items-center gap-1 rounded-control pr-3 pl-1 text-[15px] font-semibold text-brand active:bg-surface-muted"
+      >
+        <ChevronLeft className="size-6" />
         All challenges
       </Link>
 

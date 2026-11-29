@@ -4,6 +4,7 @@ import { getSpot, type Challenge, type Spot } from '@/data'
 import { Crest } from '@/components/Crest'
 import { KindlIcon } from '@/components/KindlIcon'
 import { Pictogram } from '@/components/Pictogram'
+import { Button } from '@/components/ui/button'
 import { formatDay, withCount } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useApp } from '@/state/context'
@@ -24,7 +25,7 @@ interface KindlSlideProps {
 }
 
 export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlideProps) {
-  const { state } = useApp()
+  const { state, redoWrapped } = useApp()
   const { challenges, visits } = useRecap()
   const candidates = challenges.filter((entry) => entry.visitedSpotIds.size > 0)
   const photosOf = (challengeKey: string, spotId: string) =>
@@ -43,6 +44,15 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
 
   const result = recapResult(state)
   if (result) {
+    const changeVotes = () => {
+      onChange(
+        result.kindls.reduce<KindlPicks>(
+          (grouped, { challengeKey, spotId }) => ({ ...grouped, [challengeKey]: [...(grouped[challengeKey] ?? []), spotId] }),
+          {},
+        ),
+      )
+      redoWrapped()
+    }
     return (
       <div className="space-y-section">
         <SlideHeading title="Kindl sent" subtitle="Your anonymous votes are in and now help crown Munich’s favourites." />
@@ -66,6 +76,9 @@ export function KindlSlide({ picks, onChange, photos, onOpenPhotos }: KindlSlide
             )
           })}
         </ul>
+        <Button variant="ghost" size="cta" className="text-reward hover:bg-surface-muted hover:text-reward" onClick={changeVotes}>
+          Change my votes
+        </Button>
       </div>
     )
   }

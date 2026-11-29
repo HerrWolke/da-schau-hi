@@ -77,7 +77,7 @@ export function submitKindls(state: AppState, kindls: KindlAward[]): AppState {
   }
 }
 
-/** Demo rehearsals: forget the votes and the anonymous records they sent, so the Wrapped can be voted again. */
+/** Takes back the votes and the anonymous records they sent, so the Wrapped can be voted again. */
 export function redoWrapped(state: AppState): AppState {
   return {
     ...state,

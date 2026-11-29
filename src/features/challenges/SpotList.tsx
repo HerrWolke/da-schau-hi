@@ -1,9 +1,8 @@
-import { Check, Navigation } from 'lucide-react'
+import { Check, MapPin, Navigation, Plus } from 'lucide-react'
 import type { Spot } from '@/data'
 import { Button } from '@/components/ui/button'
 import { formatDay } from '@/lib/format'
 import { mapsLinkTarget, mapsUrl } from '@/lib/maps'
-import { cn } from '@/lib/utils'
 import type { Visit } from '@/state/model'
 
 interface SpotListProps {
@@ -32,14 +31,7 @@ export function SpotList({ title, note, spots, visitsBySpot, onLog }: SpotListPr
 function SpotRow({ spot, visit, onLog }: { spot: Spot; visit?: Visit; onLog?: (spot: Spot) => void }) {
   return (
     <li className="flex gap-3 py-4">
-      <span
-        className={cn(
-          'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill',
-          visit ? 'bg-reward text-on-reward' : 'border-2 border-subtle',
-        )}
-      >
-        {visit && <Check className="size-3.5" strokeWidth={3.5} />}
-      </span>
+      <VisitMark spot={spot} visit={visit} onLog={onLog} />
 
       <div className="min-w-0 flex-1">
         <p className="leading-snug font-semibold">{spot.name}</p>
@@ -72,5 +64,33 @@ function SpotRow({ spot, visit, onLog }: { spot: Spot; visit?: Visit; onLog?: (s
         <img src={visit.photo} alt={`Your photo at ${spot.name}`} className="size-16 shrink-0 rounded-control object-cover" />
       )}
     </li>
+  )
+}
+
+// A bare circle reads as a checkbox, so it logs the visit like the button does.
+function VisitMark({ spot, visit, onLog }: { spot: Spot; visit?: Visit; onLog?: (spot: Spot) => void }) {
+  if (visit) {
+    return (
+      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill bg-reward text-on-reward">
+        <Check className="size-3.5" strokeWidth={3.5} />
+      </span>
+    )
+  }
+  if (!onLog) {
+    return (
+      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center text-muted">
+        <MapPin className="size-5" />
+      </span>
+    )
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => onLog(spot)}
+      aria-label={`Log visit at ${spot.name}`}
+      className="relative mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-pill border-2 border-brand text-brand after:absolute after:-inset-2.5 active:bg-surface-muted"
+    >
+      <Plus className="size-3.5" strokeWidth={3} />
+    </button>
   )
 }
